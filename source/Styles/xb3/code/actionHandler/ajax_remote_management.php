@@ -37,7 +37,7 @@ function array_trim($arr){
 }
 $modelName= getStr("Device.DeviceInfo.ModelName");
 $validation = true;
-if (($modelName != "CGA4131COM") && ($modelName != "CGA4332COM")) { 
+if (($modelName != "CGA4131COM") && ($modelName != "CGA4332COM") && ($modelName != "DPC3941B") && ($modelName != "DPC3939B")) { 
 	if($validation) $validation = isValInArray($_POST['telnet'], array('true', 'false', 'notset'));
 }
 //if($validation) $validation = isValInArray($_POST['ssh'], array('true', 'false', 'notset'));
