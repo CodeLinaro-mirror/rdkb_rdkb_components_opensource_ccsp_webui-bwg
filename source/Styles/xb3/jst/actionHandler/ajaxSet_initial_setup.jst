@@ -57,7 +57,7 @@ if (array_key_exists('enableDHCP', $ip_config)) {
 
 function isValidIP($ip, $ipRange){
 	$longIP = ip2long($ip);
-	if ($longIP == -1 || $longIP === FALSE) return false;
+	if ($longIP == -1 || $longIP === false) return false;
 	else return ($longIP >= ip2long($ipRange[0]) && $longIP <= ip2long($ipRange[1]));
 }
 function ipRange($gwAddress, $subnetMask){
@@ -75,7 +75,7 @@ function isValidGW($gwAddress, $subnetMask, $beginAddress, $endAddress){
 	//RFC1918 >> valid private IP range [10.0.0.1 ~ 10.255.255.253,\n172.16.0.1 ~ 172.31.255.253,\n192.168.0.1 ~ 192.168.255.253]
 	//subnetMask
 	$exp="/^(((255\.){3}(255|254|252|248|240|224|192|128|0+))|((255\.){2}(255|254|252|248|240|224|192|128|0+)\.0)|((255\.)(255|254|252|248|240|224|192|128|0+)(\.0+){2})|((255|254|252|248|240|224|192|128|0+)(\.0+){3}))$/";
-	if (ip2long($gwAddress) == -1 || ip2long($gwAddress) === FALSE) return false;
+	if (ip2long($gwAddress) == -1 || ip2long($gwAddress) === false) return false;
 	if (explode('.', $gwAddress)[0] == '10') {
                 if(!preg_match($exp, $subnetMask)) return false;
 		if(!valid_GW_IP('10.0.0.1', '10.255.255.253', $gwAddress)) return false;
