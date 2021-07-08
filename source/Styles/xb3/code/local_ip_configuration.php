@@ -1710,27 +1710,14 @@ $('#restore_ipv6').click(function(e) {
 				
 				</div> 		
 
-    		<div class="form-row odd" id="ipv6_dhcp_lease_time">
-    			<label for="ipv6_dhcp_lease_time_amount">DHCPv6 Lease Time:</label>
-    			<input type="text" size="3" maxlength="3" id="ipv6_dhcp_lease_time_amount" name="ipv6_dhcp_lease_time_amount" class="smallInput" />
-                <label for="ipv6_dhcp_lease_time_measure" class="acs-hide"></label>
-                <select id="ipv6_dhcp_lease_time_measure" name="ipv6_dhcp_lease_time_measure">
-    	            <option value="seconds">Seconds</option>
-    	            <option value="minutes">Minutes</option>
-    	            <option value="hours">Hours</option>
-    	            <option value="days">Days</option>
-    	            <option selected value="weeks">Weeks</option>
-    	            <option value="forever">Forever</option>
-    	        </select>
-    		</div>
-    		 <div class="form-row" id="assign_dns_manually_ipv6">
+    		 <div class="form-row odd" id="assign_dns_manually_ipv6">
 				<?php
 					$checked_ipv6= (($ipv6_dns_enable_1=="true") && ($ipv6_dns_enable_2=="true"))?"checked=checked":"";
 				?>
 				<input type="checkbox"  name="dns_manually_ipv6" id="dns_manually_ipv6"  onclick="return disablevalipv6();" <?php echo $checked_ipv6;?> />
 				<label for="DnsManual" class="acs-hide"></label> <b>Assign DNS Manually</b>
 			</div>
-				<div class="form-row odd">
+				<div class="form-row ">
 					<label for="primary_dns_ipv6_1">Primary DNS:</label>
 					<?php
 						$ipv6_primary_dns = $ipv6_primary_dns;
@@ -1752,7 +1739,7 @@ $('#restore_ipv6').click(function(e) {
 					<label for="primary_dns_ipv6_8" class="acs-hide"></label>
 					:<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_8" name="ipv6_primary_dns_8" class="ipv6-input" value="<?php echo $ipv6dns[7]; ?>" />
 				</div>
-				<div class="form-row">
+				<div class="form-row odd">
 					<label for="secondary_dns_ipv6_1">Secondary DNS:</label>
 					<?php  
 						$ipv6_secondary_dns = $ipv6_secondary_dns;
