@@ -60,6 +60,8 @@ if($validation)
 if($validation) $validation = isValInArray($_POST['https'], array('true', 'false', 'notset'));
 //httpsport can only be 1025 ~ 65535
 if($validation && ($_POST['httpsport'] != 'notset') && !($_POST['httpsport'] >= 1025 && $_POST['httpsport'] <= 65535)) $validation = false;
+if($validation && ($_POST['startIP'] == "0.0.0.0" || $_POST['endIP'] == "0.0.0.0"))
+        $validation = false;
 //if($validation) $validation = isValInArray($_POST['http'], array('true', 'false', 'notset'));
 //httpsport can only be 1025 ~ 65535
 /*if($validation && ($_POST['httpsport'] != 'notset') && !($_POST['httpport'] >= 1025 && $_POST['httpport'] <= 65535)) $validation = false;*/

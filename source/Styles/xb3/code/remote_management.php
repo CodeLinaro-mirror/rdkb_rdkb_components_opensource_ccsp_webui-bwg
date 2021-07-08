@@ -681,7 +681,7 @@ $(".btn").click(function(){
 		var startIP_Compare=$("#rangeip_address_1").val()+"."+$("#rangeip_address_2").val()+"."+$("#rangeip_address_3").val()+"."+$("#rangeip_address_4").val();
 		var endIP_Compare=$("#endip_address_1").val()+"."+$("#endip_address_2").val()+"."+$("#endip_address_3").val()+"."+$("#endip_address_4").val();
 
-		if(allowtype_Compare == "single"){
+		/*if(allowtype_Compare == "single"){
 			if( (snetCal.toDeci(startIP_single) > snetCal.toDeci(ipv4_rlow)) && (snetCal.toDeci(startIP_single) < snetCal.toDeci(ipv4_rhigh)) ){
 				jAlert("Invalid IPv4 Address.");
 				return;
@@ -696,7 +696,7 @@ $(".btn").click(function(){
 				return;
 			}
 				
-		}
+		}*/
 	}
 
 	// if($("#pageForm").valid()) {	
