@@ -30,6 +30,7 @@ $local_ip_config  	= TRUE;
 $firewall         	= TRUE;
 $content_control 	= TRUE;
 $dmz              	= TRUE;
+$port_management	= TRUE;
 $port_forwarding  	= TRUE;
 $port_triggering  	= TRUE;
 $MoCA             	= TRUE;
@@ -46,6 +47,8 @@ $nat		        = TRUE;  //for mso/cusadmin
 $password_change	= FALSE;  //for admin only
 $isCusadmin 		= FALSE;
 $advanced_tab		= TRUE;
+$static_routing		= TRUE;
+$device_discovery	= TRUE;
 $wan_static			= TRUE;//for mso only
 $WAN_TYPE               = "NOT_EPON";
 $devicemodel = array();
@@ -64,7 +67,12 @@ foreach ($devicemodel as $i)
  */
 if (isset($_SESSION['lanMode']) && $_SESSION["lanMode"] != "router") {
 	$wan_static 		= FALSE;
-	$advanced_tab		= FALSE;	
+	$advanced_tab		= TRUE;	
+	$port_management 	= FALSE;
+	$static_routing         = FALSE;
+	$device_discovery       = FALSE;
+	$nat                    = FALSE;
+	$dynamic_dns            = FALSE;
 	$local_ip_config  	= FALSE;
 	$firewall         	= FALSE;
 	$content_control 	= FALSE;
@@ -167,20 +175,20 @@ echo '</li>';
 
 if($advanced_tab) {
 echo '<li class="nav-advanced">';
-	if ($_SESSION["lanMode"] != "router") echo '<a role="menuitem"  title="click to toggle sub menu"  class="top-level" href="dynamic_dns.php">Advanced</a>';
+	if ($_SESSION["lanMode"] != "router") echo '<a role="menuitem"  title="click to toggle sub menu"  class="top-level" href="remote_management.php">Advanced</a>';
 		else echo '<a role="menuitem"  title="click to toggle sub menu"  class="top-level" href="port_forwarding.php">Advanced</a>';
 	echo '<ul>';
 	if($port_forwarding) echo '<li class="nav-port-forwarding"><a role="menuitem"  href="port_forwarding.php">Port Forwarding</a></li>';
 	if($port_triggering) echo '<li class="nav-port-triggering"><a role="menuitem"  href="port_triggering.php">Port Triggering</a></li>';
-	echo '<li class="nav-port-management"><a role="menuitem"  href="port_management.php">Port Management</a></li>';
+	if($port_management) echo '<li class="nav-port-management"><a role="menuitem"  href="port_management.php">Port Management</a></li>';
 		if($remote_management) echo '<li class="nav-remote-management"><a role="menuitem"  href="remote_management.php">Remote Management</a></li>';
 	echo '<!--li class="nav-qos1"><a role="menuitem"  href="qos1.php">QoS</a></li-->';
 	if($dmz) echo '<li class="nav-dmz"><a role="menuitem"  href="dmz.php">DMZ</a></li>';
 	if($nat) echo '<li class="nav-nat"><a role="menuitem"  href="nat.php">NAT</a></li>';
-	echo '<li class="nav-staticrouting"><a role="menuitem"  href="staticrouting.php">Static Routing</a></li>';
+	if($static_routing) echo '<li class="nav-staticrouting"><a role="menuitem"  href="staticrouting.php">Static Routing</a></li>';
 	if($routing) echo '<li class="nav-routing"><a role="menuitem"  href="routing.php">Routing</a></li>';
 	if($dynamic_dns) echo '<li class="nav-Dynamic-dns"><a role="menuitem"  href="dynamic_dns.php">Dynamic DNS</a></li>';
-	echo '<li class="nav-device-discovery"><a role="menuitem"  href="device_discovery.php">Device Discovery</a></li>';
+	if($device_discovery) echo '<li class="nav-device-discovery"><a role="menuitem"  href="device_discovery.php">Device Discovery</a></li>';
 	if($radius_servers) echo '<li class="nav-radius-servers"><a role="menuitem"  href="radius_servers.php">Radius Servers</a></li>';
 	if($local_users)  echo '<li class="nav-local-users"><a role="menuitem"  href="local_users.php">Local Users</a></li>';
 	echo '</ul>';
