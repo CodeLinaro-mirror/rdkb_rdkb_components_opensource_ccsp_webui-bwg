@@ -242,7 +242,7 @@ function ajaxDo(mode,timef){
 	}
 	jProgress('This may take several seconds.',180);
 	$.ajax({
-		type:"POST",
+		type:"GET",
 		url:"actionHandler/ajax_troubleshooting_logs.jst",
 		data:{mode:mode,timef:timef},
 		dataType:"json",

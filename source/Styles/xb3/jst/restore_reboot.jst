@@ -74,11 +74,10 @@ $('#btn1').click(function(e) {
 	,function(ret) {
 	if(ret) {
 		jProgress('Check telephony line status, please wait...', 60);
-		$.post(
+		$.get(
 			"actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
 			{"get_statusx":"true",
-			 "restore_reboot":"true",
-                         "csrfp_token":token},
+			 "restore_reboot":"true"},
 			function(msg)
 			{
 				jHide();
@@ -170,11 +169,10 @@ $('#btn5').click(function(e) {
 	,function(ret) {
 	if(ret) {
 		jProgress('Check telephony line status, please wait...', 60);
-		$.post(
+		$.get(
 			"actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
 			{"get_statusx":"true",
-			 "restore_reboot":"true",
-                         "csrfp_token": token},
+			 "restore_reboot":"true"},
 			function(msg)
 			{
 				jHide();
@@ -244,13 +242,15 @@ $('#btn7').click(function(e) {
 
 function setResetInfo(info) {
 //	alert(info);
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	var jsonInfo = '["' + info[0] + '","' + info[1]+ '","' + "<?% echo( $_SESSION["loginuser"]); ?>" + '"]';
 	
 	jProgress('This may take several seconds...', 60);
 	$.ajax({
 		type: "POST",
 		url: "actionHandler/ajaxSet_Reset_Restore.jst",
-		data: { resetInfo: jsonInfo },
+		data: { resetInfo: jsonInfo,
+			csrfp_token: token },
 		success: function(data){
 			jHide();
 			if (JSON.parse(data).reboot) {

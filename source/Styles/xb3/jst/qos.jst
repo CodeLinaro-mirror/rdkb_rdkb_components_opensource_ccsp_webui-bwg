@@ -104,12 +104,13 @@ function save_config(target)
 
 function set_config(jsConfig)
 {
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	// alert(jsConfig);
 	jProgress('This may take several seconds...', 60);
 	$.ajax({
 		type: "POST",
 		url: "actionHandler/ajaxSet_qos.jst",
-		data: { configInfo: jsConfig },
+		data: { configInfo: jsConfig,csrfp_token: token },
 		success: function(msg) {
 			location.reload();
 			jHide();

@@ -176,13 +176,14 @@ $(document).ready(function() {
             var blockInfo = '{"URL": "'+URL+'", "alwaysBlock": "'+alwaysBlock+'", "StartTime": "'+StartTime+'", "EndTime": "'+EndTime+'", "blockedDays": "'+blockedDays+'"}';
         //alert(blockInfo);
 
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
         if($("#pageForm").valid()){
 
             jProgress('This may take several seconds', 60); 
             $.ajax({
                 type: "POST",
                 url: "actionHandler/ajaxSet_add_blockedSite.jst",
-                data: { BlockInfo: blockInfo },
+                data: { BlockInfo: blockInfo,csrfp_token: token },
                 success: function(data){            
                     jHide();
                     var status = JSON.parse(data).status;

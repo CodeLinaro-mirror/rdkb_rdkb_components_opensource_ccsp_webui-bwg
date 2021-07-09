@@ -64,6 +64,7 @@ $.validator.addMethod("allowed_char_HostName", function(value, element, param) {
 		}
 	});
 	$("#btn-save").click(function() {
+	   var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	   if($("#pageForm").valid())
 	   {
 		var sp = $("#Service_Provider1").val();
@@ -121,7 +122,7 @@ $.validator.addMethod("allowed_char_HostName", function(value, element, param) {
 				$.ajax({
 					type:"POST",
 					url:"actionHandler/ajax_ddns.jst",
-					data:{add:"true",sp:sp,username:username,password:password,hostname:hostname},
+					data:{add:"true",sp:sp,username:username,password:password,hostname:hostname,csrfp_token: token},
 					success:function(results){
 					//jAlert(results);
 					jHide();

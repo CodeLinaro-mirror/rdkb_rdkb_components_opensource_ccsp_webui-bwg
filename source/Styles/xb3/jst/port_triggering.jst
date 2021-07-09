@@ -44,6 +44,7 @@ $PTEnable=getStr("Device.NAT.X_CISCO_COM_PortTriggers.Enable");
 
 <script type="text/javascript">
 $(document).ready(function() {
+var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
     comcast.page.init("Advanced > Port Triggering", "nav-port-triggering");
 
 	$("#pt_switch").radioswitch({
@@ -76,7 +77,7 @@ $(document).ready(function() {
 						$.ajax({
 							type:"POST",
 							url:"actionHandler/ajax_port_triggering.jst",
-							data:{del:delVal},
+							data:{del:delVal,csrfp_token: token},
 							success:function(){
 								jHide();
 								window.location.reload();
@@ -124,7 +125,7 @@ $(document).ready(function() {
 		$.ajax({
 			type:"POST",
 			url:"actionHandler/ajax_port_triggering.jst",
-			data:{set:"true",UPTRStatus:UPTRStatus},
+			data:{set:"true",UPTRStatus:UPTRStatus,csrfp_token: token},
 			success:function(){
 				jHide();
 				/*results=eval("("+result+")");
@@ -164,9 +165,10 @@ $(document).ready(function() {
 		$.ajax({
 			type:"POST",
 			url:"actionHandler/ajax_port_triggering.jst",
-			data:{active:"true",isChecked:isChecked,id:id},
+			data:{active:"true",isChecked:isChecked,id:id,csrfp_token: token},
 			success:function(){
 				jHide();
+                                window.location.href="port_triggering.jst";
 			},
 			error:function(){
 				jHide();

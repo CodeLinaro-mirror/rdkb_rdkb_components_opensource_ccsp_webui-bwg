@@ -211,6 +211,7 @@ function validateIpRange(publicIp, privateIp) {
 }
 
 function onsave() {
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	if ($('#pageForm').valid()) {
 		var errMsg = '';
 		var postData = {};
@@ -244,6 +245,7 @@ function onsave() {
 		postData.startport = 0;
 		postData.endport = 0;	// set to 0 since we don't care about the range
 		postData.type = 'TCP/UDP';
+                postData.csrfp_token =token;
 
 		jProgress('This may take several seconds', 60);
 		$.ajax({

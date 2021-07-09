@@ -89,6 +89,7 @@ $(document).ready(function() {
     	window.location.href = "port_triggering.jst";
     });
 	$("#btn-save").click(function(){
+		var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
  	        var name=$('#service_name').val().replace(/^\s+|\s+$/g, '');
                 if (name.length == 0){
                         jAlert("Please input a service name !");
@@ -108,7 +109,7 @@ $(document).ready(function() {
 		$.ajax({
 			type:"POST",
 			url:"actionHandler/ajax_port_triggering.jst",
-			data:{edit:"true",ID:ID,name:name,type:type,fsp:fsp,fep:fep,tsp:tsp,tep:tep},
+			data:{edit:"true",ID:ID,name:name,type:type,fsp:fsp,fep:fep,tsp:tsp,tep:tep,csrfp_token: token},
 			dataType: "json",
 			success:function(results){
 				jHide();

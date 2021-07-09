@@ -160,6 +160,7 @@ function initValidation() {
 }
 
 function onsave() {
+var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	if ($('#pageForm').valid()) {
 		var postData = {};
 		postData.ip = $('#public_ip_address_1').val() + '.' +
@@ -180,7 +181,7 @@ function onsave() {
 			postData.op = 'edit';
 			postData.id = o_id;
 		}
-
+		postData.csrfp_token =token;
 		jProgress('This may take several seconds', 60);
 		$.ajax({
 			type: 'POST',

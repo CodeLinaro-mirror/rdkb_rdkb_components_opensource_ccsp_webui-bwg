@@ -115,6 +115,7 @@ else
 </style>
 
 <script type="text/javascript">
+var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 $(document).ready(function() {
 	comcast.page.init("Gateway > At a Glance", "nav-at-a-glance");
 
@@ -166,7 +167,7 @@ $(document).ready(function() {
 			$.ajax({
 			type:"POST",
 			url:"actionHandler/ajax_at_a_glance.jst",
-			data:{Bridge:"true",bridgeMode:bridgeMode},
+			data:{Bridge:"true",bridgeMode:bridgeMode,csrfp_token: token},
 			success:function(){
 					// don't do jHide, with latest firmware, switch bridge will return before httpd restart, GUI reload at return will cause 500 error. So wait until http restored. 
 					var hCnt = setInterval(function(){
@@ -234,7 +235,7 @@ $(document).ready(function() {
 		$.ajax({
 			type:"POST",
 			url:"actionHandler/ajax_at_a_glance.jst",
-			data:{IGMP:"true",IGMPEnable:IGMPEnable},
+			data:{IGMP:"true",IGMPEnable:IGMPEnable,csrfp_token: token},
 			success:function(results){
 				jHide();
 				if(IGMPEnable!=results){

@@ -289,6 +289,8 @@ function validateIpRange(ipStart, ipEnd) {
 	return msg;
 }
 
+var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
+
 function onsave() {
 	if ($('#pageForm').valid()) {
 		var errMsg = '';
@@ -321,6 +323,7 @@ function onsave() {
 		postData.protocol = $('#protocol').comboVal();
 		postData.portStart = $('#start_port').val();
 		postData.portEnd = $('#end_port').val();
+	        postData.csrfp_token =token;
 
 		jProgress('This may take several seconds', 60);
 		$.ajax({
@@ -385,7 +388,7 @@ function onRefreshConnectedDev() {
 	$.ajax({
 		type: "POST",
 		url: "actionHandler/ajax_port_management.jst",
-		data: {op: 'refreshConnDev'},
+		data: {op: 'refreshConnDev',csrfp_token: token},
 		success: function(data) {
 			if (data.status !== 'success') {
 				return;

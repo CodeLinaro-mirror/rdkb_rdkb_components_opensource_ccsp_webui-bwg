@@ -309,7 +309,7 @@ function ajaxDo(mode,timef){
 	}
 	jProgress('This may take several seconds.',120);
 	ajaxrequest=$.ajax({
-		type:"POST",
+		type:"GET",
 		url:"actionHandler/ajax_parental_reports.jst",
 		data:{mode:mode,timef:timef},
 		dataType:"json",

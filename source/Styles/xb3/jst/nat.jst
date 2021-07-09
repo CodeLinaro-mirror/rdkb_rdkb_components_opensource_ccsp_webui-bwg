@@ -58,6 +58,7 @@ for ($i = count($natArray) - 1; $i >= 0; --$i) {
 <script type="text/javascript">
 var o_natEnabled = <?% echo( $natEnabled ? 'true' : 'false'); ?>;
 var oneToOneNAT = ("<?% echo( $OneToOneNAT); ?>"=="true") ? true : false;
+var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 function ondelete() {
 	var $this = $(this);
 	var id = $this.closest('tr').attr('eid');
@@ -67,6 +68,7 @@ function ondelete() {
 
 	postData.toOneOneNat = true;
 	postData.del = id;
+        postData.csrfp_token =token;
 
 	jProgress('This may take several seconds', 60);
 	$.ajax({
@@ -104,6 +106,7 @@ function onenable(isEnabling) {
 	postData.active = true;
 	postData.id = id;
 	postData.isChecked = isEnabling;
+        postData.csrfp_token =token;
 
 	jProgress('This may take several seconds', 60);
 	$.ajax({
@@ -143,6 +146,7 @@ function ondisableAll(isDisabling) {
 
 	postData.toOneOneNat = true;
 	postData.disableAllNat = isDisabling;
+        postData.csrfp_token =token;
 
 	jProgress('This may take several seconds', 60);
 	$.ajax({

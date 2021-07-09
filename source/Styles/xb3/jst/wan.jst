@@ -97,6 +97,7 @@ var o_trueStaticIpInfo = {
 };
 var o_staticDnsEnabled = <?% echo( $staticDnsEnabled ? 'true' : 'false'); ?>;
 var o_nameServer = [<?% echo( "\""+$nameServer1+"\""); ?>, <?% echo( "\""+$nameServer2+"\""); ?>];
+var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 
 function onchangeWanMode(mode, preFill) {
 	if (mode === undefined) {
@@ -159,6 +160,7 @@ function onenableSubnet(isEnabling) {
 
 	postData.op = isEnabling ? 'enable' : 'disable';
 	postData.id = id;
+        postData.csrfp_token =token;
 
 	jProgress('This may take several seconds', 60);
 	$.ajax({
@@ -199,6 +201,7 @@ function ondeleteSubnet() {
 
 	postData.op = 'del';
 	postData.id = id;
+        postData.csrfp_token =token;
 
 	jProgress('This may take several seconds', 60);
 	$.ajax({
@@ -331,7 +334,7 @@ function saveWAN(information, reboot){
 		type: 'POST',
 		url: "actionHandler/ajaxSet_WAN_configuration.jst",
 		dataType: 'json',
-		data: {wanInfo: information},
+		data: {wanInfo: information, csrfp_token: token},
 		success: function(data) {
 			jHide();
 			if (data.status != 'success') {
@@ -376,7 +379,7 @@ function setResetInfo(info) {
 		type: 'POST',
 		url: "actionHandler/ajaxSet_Reset_Restore.jst",
 		dataType: 'json',
-		data: {resetInfo: jsonInfo},
+		data: {resetInfo: jsonInfo, csrfp_token: token},
 		success: function(){
 			jHide();
 		},
@@ -397,7 +400,7 @@ function setWanDHCP(mode) {
 		type: "POST",
 		url: "actionHandler/ajaxSet_WAN_configuration.jst",
 		dataType: 'json',
-		data: {wanInfo: information},
+		data: {wanInfo: information,csrfp_token: token},
 		success: function(data) {
 			jHide();
 			if (data.status != 'success') {

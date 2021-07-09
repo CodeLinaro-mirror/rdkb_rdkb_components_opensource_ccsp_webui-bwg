@@ -99,6 +99,7 @@ $(document).ready(function() {
 		var idex	= theObj.parents("tr").attr("name");
 		var target	= theObj.attr("name");
 		var active	= theObj.prop("checked");
+		var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 		
 		if ("add"==target && !$("#pageForm").valid()){
 			return;
@@ -120,7 +121,8 @@ $(document).ready(function() {
 							Alias:				$("#route_name").val(),
 							DestIPAddress:		$("#route_destination_ip").val(),
 							DestSubnetMask:		$("#route_subnet_mask").val(),
-							GatewayIPAddress:	$("#route_gateway_ip").val()
+							GatewayIPAddress:	$("#route_gateway_ip").val(),
+                                                        csrfp_token: token
 						},
 						success:function(data){
 							jHide();

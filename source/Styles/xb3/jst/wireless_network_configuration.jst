@@ -376,7 +376,7 @@ function update_Wi_Fi_control_list(){
 	//jProgress('This may take several seconds...', 60);
 	$("#mac_admin_temp, #mac_admin").toggle();
 	$.ajax({
-		type: "POST",
+		type: "GET",
 		url: "actionHandler/ajaxSet_wireless_network_configuration.jst",
 		data: { configInfo: jsConfig },
 		success: function(msg) {
@@ -876,11 +876,12 @@ $(window).load(function() {
 function set_config(jsConfig)
 {
 	// alert(jsConfig);
+        var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	jProgress('This may take several seconds...', 180);
 	$.ajax({
 		type: "POST",
 		url: "actionHandler/ajaxSet_wireless_network_configuration.jst",
-		data: { configInfo: jsConfig },
+		data: { configInfo: jsConfig,csrfp_token: token },
 		success: function(msg) {
 			jHide();
 			window.location.href = "wireless_network_configuration.jst";
@@ -1166,7 +1167,7 @@ function pair_client()
 	var ssid_number	=	$("#wps_ssid").attr("value");
 	var pair_method =	$('[name="pair_method"]:checked').attr("value");
 	var pin_number = 	$("#pin_number").attr("value");
-	
+        var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	var jsConfig = '{"ssid_number":"'+ssid_number+'", "pair_method":"'+pair_method+'", "pin_number":"'+pin_number
 					+'", "target":"'+"pair_client"+'"}';	
 	
@@ -1180,7 +1181,7 @@ function pair_client()
 	$.ajax({
 		type: "POST",
 		url: "actionHandler/ajaxSet_wireless_network_configuration.jst",
-		data: { configInfo: jsConfig },
+		data: { configInfo: jsConfig,csrfp_token: token },
 		success: function(msg) {
 			jHide();
 			jAlert("WPS in Progress!");
@@ -1204,7 +1205,7 @@ function pair_cancel()
 {
 	var ssid_number		= $("#wps_ssid").attr("value");
 	var wps_enabled		= $("#wps_switch").radioswitch("getState").on;
-	
+        var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	var jsConfig = '{"ssid_number":"'+ssid_number+'", "target":"'+"pair_cancel"+'"}';	
 
 	if (!wps_enabled) {
@@ -1221,7 +1222,7 @@ function pair_cancel()
 				$.ajax({
 					type: "POST",
 					url: "actionHandler/ajaxSet_wireless_network_configuration.jst",
-					data: { configInfo: jsConfig },
+					data: { configInfo: jsConfig,csrfp_token: token },
 					success: function(msg) {
 						jHide();
 						jAlert("WPS progress is canceled!");
@@ -1247,11 +1248,12 @@ function showSteeringHistoryDialog() {
 		});
 	}
 function steering_history() {
+        var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	jProgress('This may take several seconds...', 60);
 	$.ajax({
 			type: "POST",
 			url: "actionHandler/ajaxSet_wireless_network_configuration.jst",
-			data: { configInfo: '{"band_steering_history": "true", "band_steering": "true"}' },
+			data: { configInfo: '{"band_steering_history": "true", "band_steering": "true"}', csrfp_token: token },
 			success: function(result) {
 				jHide();
 				bandHistory = result.split("\n");
@@ -1280,6 +1282,7 @@ function steering_history() {
 function saveBandSteeringSettings()
 {
 	jProgress('This may take several seconds...', 60);
+        var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	var bs_enable = $("#BS_enabled").prop("checked");
 	var UtilzThreshold1 = $("#UtilzThreshold1").val();
 	var RSSIThreshold1 = $("#RSSIThreshold1").val();
@@ -1294,7 +1297,7 @@ function saveBandSteeringSettings()
 	$.ajax({
 		type: "POST",
 		url: "actionHandler/ajaxSet_wireless_network_configuration.jst",
-		data: { configInfo: jsConfig },
+		data: { configInfo: jsConfig,csrfp_token: token },
 		success: function(result) {
 			jHide();
 			window.location.href = "wireless_network_configuration.jst";

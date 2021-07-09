@@ -619,6 +619,7 @@ $(document).ready(function() {
                             + '", "Dhcp_end_addr":"' + dhcp_end_addr +'", "Dhcp_lease_time":"' + lease_time 
                             + '","dns_manually":"false"}';
                         if((login_user == "cusadmin") && (jsGwIP != ipaddr)) {
+			var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
                         jConfirm(            
                             "This may need you to relogin with new Gateway IP address"
                             , "Are you sure?"
@@ -629,7 +630,8 @@ $(document).ready(function() {
                                         type: "POST",
                                         url:  "actionHandler/ajaxSet_IP_configuration.jst",
                                         data: {
-                                            configInfo: Config
+                                            configInfo: Config,
+					    csrfp_token: token
                                         },
                                         dataType: "json",
                                         //timeout:  15000,
@@ -868,6 +870,7 @@ $('#submit_ipv4').click(function(e){
         ,function(ret) {
             if(ret) {
                 if((login_user == "cusadmin") && (jsGwIP != ipaddr)) {
+			var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
                         jConfirm(
                             "This may need you to relogin with new Gateway IP address"
                             ,"Are you sure?"
@@ -878,7 +881,8 @@ $('#submit_ipv4').click(function(e){
                                         type: "POST",
                                         url:  "actionHandler/ajaxSet_IP_configuration.jst",
                                         data: {
-                                            configInfo: IPv4Config
+                                            configInfo: IPv4Config,
+					    csrfp_token: token
                                         },
                                         dataType: "json",
                                         //timeout:  15000,
@@ -907,13 +911,15 @@ $('#submit_ipv4').click(function(e){
 });
 
 function setIPconfiguration(configuration){
+    var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
   
     if($("#pageForm").valid()){
         jProgress('This may take several seconds...', 120);
         $.ajax({
             type: "POST",
             url: "actionHandler/ajaxSet_IP_configuration.jst",
-            data: { configInfo: configuration },
+            data: { configInfo: configuration,
+		    csrfp_token: token },
             success: function(){            
                 jHide();
                 jProgress("Please wait for rebooting ...", 999999);
@@ -946,14 +952,15 @@ function checkForRebooting() {
 
   
 function setIPv6configuration(configuration){
-  
+    var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
     if($("#pageFormV6").valid()){
 
         jProgress('This may take several seconds...', 120);
         $.ajax({
             type: "POST",
             url: "actionHandler/ajaxSet_IP_configuration.jst",
-            data: { configInfo: configuration },
+            data: { configInfo: configuration,
+		    csrfp_token: token },
             success: function(){            
                 jHide();
                 window.location.href = "local_ip_configuration.jst";
@@ -1213,17 +1220,18 @@ $('#submit_ipv6').click(function(e){
 
 //========enable/disable Lan DHCP server
 $('#Lan').click(function(){
+    var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
     if ( $(this).is(':checked') ) {
-        var configInfo = '{enableDHCP:"true"}';        
+        var configInfo = "true";
     }
     else{
-        var configInfo = '{enableDHCP:"false"}';    
+        var configInfo = "false";
     }
     jProgress("This may take several seconds.",60);
         $.ajax({
         type:"POST",
         url:"actionHandler/ajaxSet_IP_configuration.jst",
-        data: eval('('+configInfo+')'),
+        data: {enableDHCP:configInfo,csrfp_token: token},
         success:function(){
             jHide();
             window.location.reload();

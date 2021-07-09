@@ -104,6 +104,7 @@ $(document).ready(function() {
         }
      FileName = FileName.split('.',1);
      FileName_Only = FileName[0];
+     var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
           
      if (FileName_Only.length < 3)
      {
@@ -116,7 +117,7 @@ $(document).ready(function() {
                         $.ajax({
                                 type:"POST",
                                 url:"actionHandler/ajaxSet_at_downloading.jst",
-                                data:{edit:"true",FileName:FileName_Only,UserInputPassword:UserInputPassword},
+                                data:{edit:"true",FileName:FileName_Only,UserInputPassword:UserInputPassword,csrfp_token: token},
                                 success:function(result){
                                         jHide();
                                         var result = JSON.parse(result);

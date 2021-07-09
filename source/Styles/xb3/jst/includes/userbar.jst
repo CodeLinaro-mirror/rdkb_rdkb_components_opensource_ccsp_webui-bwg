@@ -41,13 +41,13 @@ $(window).load(function() {
 	* but for screen reader we have to load all status once
 	* below code can easily rollback
 	*/
+	var sessionCsrf= "<?% echo( $_SESSION['Csrf_token']);?>";
 	if(document.cookie==""){
-		var sessionCsrf= "<?% echo( $_SESSION['Csrf_token']);?>";
 		sessionStorage.setItem("Csrfp_token",sessionCsrf);
 	}
 	//update user bar
 	$.ajax({
-		type: "POST",
+		type: "GET",
 		url: "actionHandler/ajaxSet_userbar.jst",
 		data: { configInfo: "noData" },
 		dataType: "json",

@@ -539,6 +539,7 @@ var snetCal = {
 	}
 };
 $(".btn").click(function(){
+        var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	var isValid = true;
 	$("p.error").remove();
 
@@ -706,7 +707,8 @@ $(".btn").click(function(){
 			url:"actionHandler/ajax_remote_management.jst",
 			data:{https:https, httpsport:httpsport,
 					allowtype:allowtype, startIP:startIP, endIP:endIP,
-					telnet:telnet, ssh:ssh, startIPv6:startIPv6, endIPv6:endIPv6
+					telnet:telnet, ssh:ssh, startIPv6:startIPv6, endIPv6:endIPv6,
+					csrfp_token: token
 					/*
 					mso_mgmt:$("#mso_mgmt").prop("checked"),
 					cus_mgmt:$("#cus_mgmt").prop("checked")

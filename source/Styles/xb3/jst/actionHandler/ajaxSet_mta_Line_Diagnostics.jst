@@ -21,7 +21,7 @@
 <?% include('includes/actionHandlerUtility.jst') ?>
 <?%
 session_start();
-if (!isset($_SESSION["loginuser"]) || (!isset($_POST['restore_reboot']) && $_SESSION['loginuser'] != 'mso')) {
+if (!isset($_SESSION["loginuser"]) || (!isset($_GET['restore_reboot']) && $_SESSION['loginuser'] != 'mso')) {
 	echo( '<script type="text/javascript">alert("Please Login First!"); location.href="../index.jst";</script>');
 	exit(0);
 }
@@ -31,7 +31,7 @@ function TransEmpty($v)
 }
 
 
-if (isset($_POST['get_statusx']))
+if (isset($_GET['get_statusx']))
 {
 	$line1hook	= getStr("Device.X_CISCO_COM_MTA.LineTable.1.Status");
 	$line2hook	= getStr("Device.X_CISCO_COM_MTA.LineTable.2.Status");

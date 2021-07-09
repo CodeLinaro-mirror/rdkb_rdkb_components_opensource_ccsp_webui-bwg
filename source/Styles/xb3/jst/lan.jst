@@ -52,10 +52,13 @@ $isPort4XHSEnabled = getPort4XHSEnabled();
 var o_isPort4XHSEnabled = <?% echo( $isPort4XHSEnabled ? 'true' : 'false'); ?>;
 
 function onsavePort4() {
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	var postData = {};
 
 	postData.op = "savePort4XHS";
 	postData.enable = $("#port4").prop("checked");
+
+        postData.csrfp_token =token;
 
 	jProgress('This may take several seconds', 60);
 	$.ajax({

@@ -56,6 +56,7 @@ $ruleType = getStr($baseObjName+'RuleType');
 var o_pmEnabled = <?% echo( $pmEnabled ? 'true' : 'false'); ?>;
 var o_ruleType = "<?% echo( $ruleType); ?>";
 var o_ruleArray = <?% echo( isset($pmArray) ? json_encode($pmArray) : '[]');?>;
+var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 
 function ondelete() {
 	var $this = $(this);
@@ -64,6 +65,8 @@ function ondelete() {
 
 	postData.op = 'del';
 	postData.id = id;
+
+        postData.csrfp_token =token;
 
 	jProgress('This may take several seconds', 60);
 	$.ajax({
@@ -99,6 +102,8 @@ function onenable(isEnabling) {
 
 	postData.op = isEnabling ? 'enable' : 'disable';
 	postData.id = id;
+
+        postData.csrfp_token =token;
 
 	jProgress('This may take several seconds', 60);
 	$.ajax({
@@ -139,6 +144,8 @@ function ondisableAll(isDisabling) {
 	postData.op = 'disableAllPm';
 	postData.isDisabling = isDisabling;
 
+        postData.csrfp_token =token;
+
 	jProgress('This may take several seconds', 60);
 	$.ajax({
 		type: 'POST',
@@ -177,6 +184,8 @@ function onchangeRuleType(ruleType) {
 
 	postData.op = 'changeType';
 	postData.type = ruleType;
+
+        postData.csrfp_token =token;
 
 	jProgress('This may take several seconds', 60);
 	$.ajax({

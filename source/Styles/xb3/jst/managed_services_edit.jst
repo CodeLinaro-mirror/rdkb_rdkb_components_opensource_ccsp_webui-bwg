@@ -260,6 +260,7 @@ $(document).ready(function() {
 
 	$("#btn-save").click(function(){
 		if($("#pageForm").valid()) {
+			var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 			var service = $('#user_defined_service').val();
 			var protocol = $('#protocol').find("option:selected").val();
 			var startPort = $('#start_port').val();
@@ -272,7 +273,7 @@ $(document).ready(function() {
 				$.ajax({
 					type:"POST",
 					url:"actionHandler/ajax_managed_services.jst",
-					data:{edit:"true",ID:ID,service:service,protocol:protocol,startPort:startPort,endPort:endPort,block:block},
+					data:{edit:"true",ID:ID,service:service,protocol:protocol,startPort:startPort,endPort:endPort,block:block,csrfp_token: token},
 					success:function(results){
 						//jAlert(results);
 						jHide();
@@ -335,7 +336,7 @@ $(document).ready(function() {
 				$.ajax({
 					type:"POST",
 					url:"actionHandler/ajax_managed_services.jst",
-					data:{edit:"true",ID:ID,service:service,protocol:protocol,startPort:startPort,endPort:endPort,block:block,startTime:startTime,endTime:endTime,days:days},
+					data:{edit:"true",ID:ID,service:service,protocol:protocol,startPort:startPort,endPort:endPort,block:block,startTime:startTime,endTime:endTime,days:days,csrfp_token: token},
 					success:function(results){
 						//jAlert(results);
 						jHide();

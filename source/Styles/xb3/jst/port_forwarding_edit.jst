@@ -380,13 +380,14 @@ var validator = $("#pageForm").validate({
 		}		
 
 	    var ID = "<?% echo( $i );?>";
+		var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 
 		if($("#pageForm").valid()) {
 			jProgress('This may take several seconds.',60);
 			$.ajax({
 				type:"POST",
 				url:"actionHandler/ajax_port_forwarding.jst",
-				data:{edit:"true",ID:ID,name:name,type:type,ip:ip,ipv6addr:ipv6addr,startport:startport,endport:endport},
+				data:{edit:"true",ID:ID,name:name,type:type,ip:ip,ipv6addr:ipv6addr,startport:startport,endport:endport,csrfp_token: token},
 				dataType: "json",
 				success:function(results){
 					jHide();

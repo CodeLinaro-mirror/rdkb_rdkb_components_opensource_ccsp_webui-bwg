@@ -42,10 +42,11 @@ $(document).ready(function() {
 	// });
 });
 $(window).load(function() {
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	$.ajax({
 		type:"POST",
 		url:"actionHandler/ajaxSet_mta_sip_packet_log.jst",
-		data:{callsignallog:"callsignallog"},
+		data:{callsignallog:"callsignallog",csrfp_token: token},
 		dataType:"json",
 		success:function(results){
 			var length=0;

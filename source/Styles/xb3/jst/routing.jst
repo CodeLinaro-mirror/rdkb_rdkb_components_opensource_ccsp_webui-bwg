@@ -248,14 +248,14 @@ $('#save_btn').click(function() {
 });
 
 function saveRIP(information) {
-
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	if($("#pageForm").valid()){
 
 		jProgress('This may take several seconds', 60);
 		$.ajax({
 			type: "POST",
 			url: "actionHandler/ajaxSet_RIP_configuration.jst",
-			data: { ripInfo: information },
+			data: { ripInfo: information,csrfp_token: token },
 			success: function(){            
 				jHide();
 				window.location.href = "routing.jst";

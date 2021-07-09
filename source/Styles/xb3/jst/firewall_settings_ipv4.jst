@@ -217,11 +217,13 @@ $(document).ready(function() {
     });
 
     function setFirewall(configuration){
+                var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 		jProgress('This may take several seconds...', 60);
 		$.ajax({
 			type: "POST",
 			url: "actionHandler/ajaxSet_firewall_config.jst",
-			data: { configInfo: configuration },
+			data: { configInfo: configuration,
+				csrfp_token: token },
 			success: function(){
 				jHide();
 				location.reload();

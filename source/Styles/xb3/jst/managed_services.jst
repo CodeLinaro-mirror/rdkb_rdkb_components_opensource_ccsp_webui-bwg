@@ -42,6 +42,7 @@ $enableMS = getStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Enable"
 $(document).ready(function() {
     comcast.page.init("Content Control > Managed Services", "nav-services");
 	jsEnableMS = <?% echo( $enableMS );?>;
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	$("#managed_services_switch").radioswitch({
 		id: "managed-services-switch",
 		radio_name: "managed_services",
@@ -75,10 +76,11 @@ $(document).ready(function() {
 			$.ajax({                  
 				type: "POST",
 				url: "actionHandler/ajaxSet_trust_computer_service.jst",
-				data: { TrustFlag: '{"trustFlag": "'+trustFlag+'", "HostName": "'+hostNameArr[idx-1]+'", "IPAddress": "'+ipAddrArr[idx-1]+'"}' },
+				data: { TrustFlag: '{"trustFlag": "'+trustFlag+'", "HostName": "'+hostNameArr[idx-1]+'", "IPAddress": "'+ipAddrArr[idx-1]+'"}',
+					csrfp_token: token },
 				success: function(){            
 					jHide();
-					//window.location.href = "managed_services.jst";
+					window.location.href = "managed_services.jst";
 				},
 				error: function(){
 					jHide();
@@ -107,7 +109,7 @@ $(document).ready(function() {
 							$.ajax({
 								type:"POST",
 								url:"actionHandler/ajax_managed_services.jst",
-								data:{del:delVal},
+								data:{del:delVal,csrfp_token: token},
 								success:function(){
 									jHide();
 									window.location.reload();
@@ -140,7 +142,7 @@ $(document).ready(function() {
 		$.ajax({
 			type:"POST",
 			url:"actionHandler/ajax_managed_services.jst",
-			data:{set:"true",UMSStatus:UMSStatus},
+			data:{set:"true",UMSStatus:UMSStatus,csrfp_token: token},
 			success:function(results){
 				//jAlert(results);
 				jHide();
@@ -179,7 +181,7 @@ $(document).ready(function() {
 		$.ajax({
 			type:"POST",
 			url:"actionHandler/ajax_managed_services.jst",
-			data:{trust_not:"true",ID:ID,status:status},
+			data:{trust_not:"true",ID:ID,status:status,csrfp_token: token},
 			success:function(results){
 				jAlert(results);
 /*				if (UMSStatus!=results){ 

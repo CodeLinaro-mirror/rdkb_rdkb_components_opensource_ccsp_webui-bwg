@@ -49,7 +49,7 @@ label{
 <script type="text/javascript">
 $(document).ready(function() {
 	comcast.page.init("Gateway > Initial Setup", "nav-initial-setup");
-
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	var isBridge = "<?% echo( $_SESSION["lanMode"]); ?>";
         var login_user = "<?% echo( $_SESSION["loginuser"]); ?>";
 	var HTTPSConfigDownloadEnable  = "<?% echo( $HTTPSConfigDownloadEnable); ?>";
@@ -666,7 +666,8 @@ $('#submit_download').click(function () {
 			type: 'POST',
 			url: 'actionHandler/ajax_https_conf_download.jst',
 			data: {
-				https_filename: $('#https_filename').val()
+				https_filename: $('#https_filename').val(),
+				csrfp_token: token
 			},
 			dataType: 'json',
 			success: function (data) {
@@ -726,7 +727,7 @@ function setIPconfiguration(configuration,ipaddr){
                   $.ajax({
                 type:"POST",
                 url:"actionHandler/ajaxSet_initial_setup.jst",
-                data: { configInfo: configuration  },
+                data: { configInfo: configuration,csrfp_token: token  },
                 success:function(){
                         jHide();
                         window.location.reload();
@@ -752,7 +753,7 @@ function setIPconfiguration(configuration,ipaddr){
 				$.ajax({
 					type: "POST",
 					url: "actionHandler/ajaxSet_initial_setup.jst",
-					data: { configInfo: configuration },
+					data: { configInfo: configuration,csrfp_token: token },
 					success: function(){
 						jHide();
 						jProgress("Please wait for rebooting ...", 999999);
@@ -867,7 +868,7 @@ $('#Lan').click(function(){
 				$.ajax({
 				type:"POST",
 				url:"actionHandler/ajaxSet_initial_setup.jst",
-				data: { configInfo : jsConfig },
+				data: { configInfo : jsConfig,csrfp_token: token },
 				success:function(){
 					jHide();
                                         window.location.reload();

@@ -19,11 +19,10 @@
 */
 ?>
 <?% include('includes/utility.jst'); ?>
+<?% include('csrfprotector.jst'); ?>
 <?%
-/*include_once __DIR__ .'/CSRF-Protector-PHP/libs/csrf/csrfprotector_rdkb.jst';
-//Initialise CSRFGuard library
-csrfprotector_rdkb::init();*/
 session_start();
+csrfProtector.init();
 if (!isset($_SESSION["loginuser"])) {
         echo( '<script type="text/javascript">alert("Please Login First!"); location.href="index.jst";</script>');
         exit(0);

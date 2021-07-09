@@ -20,16 +20,11 @@
 ?>
 <?% include('includes/utility.jst') ?>
 <?%
-	/*include_once __DIR__ .'/CSRF-Protector-PHP/libs/csrf/csrfprotector_rdkb.jst';
-	//Initialise CSRFGuard library
-	csrfprotector_rdkb::init();*/
-?>
-<?%
 	$passLockoutAttempt = 3;
 	$restoreStatus = 0;
 	$failedAttempts = Number(getStr("Device.Users.User.1.NumOfRestoreFailedAttempt"));
 	session_start();
-	if (!isset($_SESSION["loginuser"])) {
+        if (!isset($_SESSION["loginuser"])) {
 		echo( '<script type="text/javascript">alert("Please Login First!"); location.href="index.jst";</script>');
 		exit(0);
 	}
@@ -116,13 +111,14 @@
 	<body>
 	<script type="text/javascript">
 		$(window).load(function() {
+			var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 			if(0 == <?% echo( $restoreStatus); ?>){	//Need Reboot to restore the saved configuration.
 				var info = ["btn1", "Device"];
 				var jsonInfo = '["' + info[0] + '","' + info[1]+ '"]';
 				$.ajax({
 					type: "POST",
 					url: "actionHandler/ajaxSet_Reset_Restore.jst",
-					data: { resetInfo: jsonInfo },
+					data: { resetInfo: jsonInfo,csrfp_token: token },
                                         dataType:"json",
 					success: function(results){
 						if (results.reboot == true) {

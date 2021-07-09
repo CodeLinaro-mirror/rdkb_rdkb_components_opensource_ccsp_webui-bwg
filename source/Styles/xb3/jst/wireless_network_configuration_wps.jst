@@ -138,6 +138,7 @@ function set_config(target)
 	var wps_method	= $("#pin_switch").radioswitch("getState").on ? "PushButton,PIN" : "PushButton";
 	var pair_method = $("#connection_options").val();
 	var pin_number	= $("#pin_number").attr("value");
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 		
 	var jsConfig 	=	'{"ssid_number":"'+ssid_number
 		+'", "target":"'+target
@@ -152,7 +153,7 @@ function set_config(target)
 	$.ajax({
 		type: "POST",
 		url: "actionHandler/ajaxSet_wps_config.jst",
-		data: { configInfo: jsConfig },
+		data: { configInfo: jsConfig,csrfp_token: token },
 		success: function(msg) {
 			jHide();
 			if ("pair_client"==target){

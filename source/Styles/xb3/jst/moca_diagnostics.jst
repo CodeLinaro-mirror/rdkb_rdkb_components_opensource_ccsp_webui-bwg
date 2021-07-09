@@ -186,11 +186,12 @@ function parseMocaArray(response){
     return $data_MoCA;
 }
 function ajax_moca_diagnostics() {
+		var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 		jProgress('This may take several seconds', 60);
 		$.ajax({
 			type: "POST",
 			url: "actionHandler/ajax_moca_diagnostics.jst",
-			data: { moca_diagnostics: 'diagnostics' },
+			data: { moca_diagnostics: 'diagnostics',csrfp_token: token },
 			success: function(result) {
 				jHide();
 				var response=JSON.parse(result);

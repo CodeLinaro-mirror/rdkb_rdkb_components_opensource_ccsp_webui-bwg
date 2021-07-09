@@ -54,6 +54,7 @@ label{
 
 <script type="text/javascript">
 $(document).ready(function() {
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	comcast.page.init("Troubleshooting > Network Diagnostic Tools", "nav-diagnostic-tools");
 	
 	$.validator.addMethod("url_no_http", function(value, element) {
@@ -223,7 +224,7 @@ $(document).ready(function() {
 			var count1=$("#count1").val();
 			jProgress('This may take several seconds...',120);
 			ajaxrequest=$.ajax({
-				type:"POST",
+				type:"GET",
 				url:"actionHandler/ajax_network_diagnostic_tools.jst",
 				data:{test_connectivity:"true",destination_address:destination_address,count1:count1},
 				dataType:"json",
@@ -247,7 +248,7 @@ $(document).ready(function() {
 			var count2=$("#count2").val();
 			jProgress('This may take several seconds...',60);
 			ajaxrequest=$.ajax({
-				type:"POST",
+				type:"GET",
 				url:"actionHandler/ajax_network_diagnostic_tools.jst",
 				data:{check_ipv4:"true",destination_ipv4:destination_ipv4,count2:count2},
 				dataType:"json",
@@ -277,7 +278,7 @@ $(document).ready(function() {
 			var count3=$("#count3").val();
 			jProgress('This may take several seconds...',120);
 			ajaxrequest=$.ajax({
-				type:"POST",
+				type:"GET",
 				url:"actionHandler/ajax_network_diagnostic_tools.jst",
 				data:{check_ipv6:"true",destination_ipv6:destination_ipv6,count3:count3},
 				dataType:"json",
@@ -303,7 +304,7 @@ $(document).ready(function() {
 			jProgress('This may take several seconds...',120);
 			// if another var name, jprogress can't auto abort, but have to abort manually.
 			ajaxrequest = $.ajax({
-				type:"POST",
+				type:"GET",
 				url:"actionHandler/ajax_network_diagnostic_tools.jst",
 				data:{trace_ipv4:"true", trace_ipv4_dst:trace_ipv4_dst},
 				dataType:"json",
@@ -354,7 +355,7 @@ $(document).ready(function() {
 			jProgress('This may take several seconds...',120);
 			// if another var name, jprogress can't auto abort, but have to abort manually.
 			ajaxrequest = $.ajax({
-				type:"POST",
+				type:"GET",
 				url:"actionHandler/ajax_network_diagnostic_tools.jst",
 				data:{trace_ipv6:"true", trace_ipv6_dst:trace_ipv6_dst},
 				dataType:"json",

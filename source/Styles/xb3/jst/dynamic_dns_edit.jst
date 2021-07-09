@@ -153,6 +153,7 @@ $.validator.addMethod("allowed_char_HostName", function(value, element, param) {
 	        		alert("Host Name having greater than 64 characters");
 	        		return false;
 	        	}
+			var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 			if(spLC!="dyndns.org" && spLC!="tzo.com" && spLC!="changeip.com" && spLC!="freedns.afraid.org") {
 				alert("Service provider name should be \"DynDns.org\" or \"TZO.com\" or \"changeip.com\" or \"freedns.afraid.org\".");
 			} else {
@@ -160,7 +161,7 @@ $.validator.addMethod("allowed_char_HostName", function(value, element, param) {
 				$.ajax({
 					type:"POST",
 					url:"actionHandler/ajax_ddns.jst",
-					data:{edit:"true",ID:ID,sp:sp,username:username,password:password,hostname:hostname},
+					data:{edit:"true",ID:ID,sp:sp,username:username,password:password,hostname:hostname,csrfp_token: token},
 					success:function(results){
 						//jAlert(results);
 						jHide();
