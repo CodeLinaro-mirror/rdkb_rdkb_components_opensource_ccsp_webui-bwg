@@ -47,7 +47,53 @@ csrfprotector_rdkb::init();
                 echo '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.php";</script>';
                 exit(0);
             }
-        }        
+	}     
+        else {
+                        if ( strcmp($_SERVER['REMOTE_ADDR'], "172.31.255.45") == 0 ||
+                        strcasecmp($_SERVER['REMOTE_ADDR'], "fe80::ffff:ac1f:ff2d") == 0 ||
+                        strcasecmp($_SERVER['REMOTE_ADDR'], "fd00::ffff:ac1f:ff2d") == 0 ) {
+                        exec("/usr/bin/snmpget -v 2c -c private -t 0.5 -r 1 172.31.255.45 1.3.6.1.4.1.4413.2.2.2.1.2.12161.1.1.27.0 |  awk '/STRING/ {print}' | awk '{print $4}'  > /tmp/IPADDR");
+                        $fp=fopen("/tmp/IPADDR","r");
+                        if($fp)
+                        {
+
+                                $pos = 0;
+                                $buffer=trim(substr(fgets($fp),$pos));
+                                fclose($fp);
+                                $buffer = str_replace('"', "", $buffer);
+                                $IP_ADDR = $buffer;
+                                if (!isset($_SESSION['PREV_REMOTEADDR'])) {
+                                    $_SESSION['PREV_REMOTEADDR'] = $buffer;
+                                }
+                        }
+                    }
+                    else {
+                       $IP_ADDR = $_SERVER['REMOTE_ADDR'];
+                       if (!isset($_SESSION['PREV_REMOTEADDR'])) {
+                           $_SESSION['PREV_REMOTEADDR'] = $IP_ADDR;
+                       }
+                    }
+                    $curr_IP = $IP_ADDR;
+                    //exec("/usr/bin/logger -t GUI -p local5.notice \"Webui: session'" + $curr_sessID + "' is open from '" + $curr_IP + "' \" ");
+                    exec("/usr/bin/logger -t GUI -p local5.notice \"WebUI: Session:'$curr_sessID' is open from '$curr_IP'\" ");
+                    if ($IP_ADDR != $_SESSION['PREV_REMOTEADDR']) {
+                        exec("/usr/bin/logger -t GUI -p local5.notice \"Webui: session'" + $curr_sessID + "' is closed \" ");
+                        session_destroy(); // Destroy all data in session
+                        echo '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.php";</script>';
+                        exit(0);
+                    }
+                    if (!isset($_SESSION['PREV_SESSID'])) {
+                        $_SESSION['PREV_SESSID'] = session_id();
+                    }
+
+                    if ($curr_sessID != $_SESSION['PREV_SESSID']) {
+                        exec("/usr/bin/logger -t GUI -p local5.notice \"Webui: session'" + $curr_sessID + "' is closed \" ");
+                        session_destroy(); // Destroy all data in session
+                        echo '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.php";</script>';
+                        exit(0);
+                    }
+                 }
+	
 
 	$not_cusadmin_pages = array('email_notification.php', 'routing.php', 'change_password.php', 'voice_quality_metrics' ,'qos', 'mta_Line_Diagnostics', 'mta_sip_packet_log', 'callsignallog.php', 'DSXlog.php', 'wan', 'dynamic_dns','wizard_step1','wizard_step2');
 	$not_admin_pages = array('email_notification.php', 'hs_port_forwarding', 'routing.php', 'dynamic_dns', 'mta', 'voice_quality_metrics' ,'qos');
