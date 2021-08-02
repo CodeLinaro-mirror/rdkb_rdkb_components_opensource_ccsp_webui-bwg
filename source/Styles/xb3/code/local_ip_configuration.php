@@ -134,7 +134,7 @@ label{
 }
 
 .form-row input.ipv6-input {
-	width: 35px;
+	width: 34px;
 }
 
 </style>
