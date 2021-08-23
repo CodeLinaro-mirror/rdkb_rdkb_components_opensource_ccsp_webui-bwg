@@ -11,6 +11,10 @@ Copyright (C) 2011-2016 Almende B.V, http://almende.com
 Vis.js is licensed here under the MIT License
 http://opensource.org/licenses/MIT
 
+http://hammerjs.github.io/
+Copyright (c) 2016 Jorik Tangelder;
+Licensed under the MIT license
+
 Bootstrap v3.3.5 (http://getbootstrap.com)
 Copyright 2011-2015 Twitter, Inc.
 Licensed under the MIT license
@@ -63,3 +67,7 @@ Licensed under the PHP License, version 3.01
 This component is using a configuration template of CSRF which is:
 Copyright 2014 OWASP Foundation
 Licensed under the Apache License, Version 2.0
+
+jQuery UI CSS Framework
+Copyright (c) 2008 AUTHORS.txt (http://ui.jquery.com/about)
+Licensed here under the MIT license.
