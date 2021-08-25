@@ -46,11 +46,6 @@ function getPort4XHSEnabled() {
 
 $isPort4XHSEnabled = getPort4XHSEnabled();
 
-$rootObjName = "Device.Ethernet.Interface.";
-$paramNameArray = array("Device.Ethernet.Interface.");
-$mapping_array  = array("Upstream", "Status", "MACAddress", "MaxBitRate");
-
-$ethernetParam = getParaValues($rootObjName, $paramNameArray, $mapping_array, true);
 ?>
 
 <script type="text/javascript">
@@ -147,25 +142,30 @@ $(document).ready(function() {
 		}
 	}
 	
-	$ids = array_filter(explode(",",getInstanceIds("Device.Ethernet.Interface.")));
+	
 	/*if ($_DEBUG) {
 		$ids = array("1", "2", "3", "4");
 	}*/
-	foreach ($ethernetParam as $id => $value)
+	$InterfaceNumber = getStr("Device.Ethernet.InterfaceNumberOfEntries");
+	for ( $j=1; $j<= ($InterfaceNumber); $j++) 
 	{
-		if ("true" == $ethernetParam[$id]["Upstream"]){
+		$ethernetUpstream = getStr("Device.Ethernet.Interface.$j.Upstream");
+		$ethernetStatus = getStr("Device.Ethernet.Interface.$j.Status");
+		$ethernetMACAddress = getStr("Device.Ethernet.Interface.$j.MACAddress");
+		$ethernetBitRate = getStr("Device.Ethernet.Interface.$j.CurrentBitRate");
+		if ("true" == $ethernetUpstream){
 			continue;		
 		}
 		echo '<div class="module forms block">';
-		echo '<h2>LAN Ethernet Port '.$ids[$id].'</h2>';
+		echo '<h2>LAN Ethernet Port '.$j.'</h2>';
 
 		$dm = array(
-			array("LAN Ethernet link status:", null, $ethernetParam[$id]["Status"]),
-			array("MAC Address:", null, $ethernetParam[$id]["MACAddress"])
+			array("LAN Ethernet link status:", null, $ethernetStatus),
+			array("MAC Address:", null, $ethernetMACAddress)
 		);
 
 		/* link speed */
-		$lspeed = $ethernetParam[$id]["MaxBitRate"];
+		$lspeed = $ethernetBitRate;
 		$lunit = " Mbps";
 		if (empty($lspeed)) {
 			$lspeed = "Not Applicable";
@@ -187,7 +187,7 @@ $(document).ready(function() {
 		{
 			echo '<div class="form-row '.(($m++ % 2)?'odd':'').'" >';
 			echo '<span class="readonlyLabel">'.$dm[$i][0].'</span>';
-			echo '<span class="value">'.($dm[$i][1] === null ? NameMap($dm[$i][2],$ids[$id]) : $dm[$i][1]).'</span>';
+			echo '<span class="value">'.($dm[$i][1] === null ? NameMap($dm[$i][2],$j) : $dm[$i][1]).'</span>';
 			
 			echo '</div>';
 		}

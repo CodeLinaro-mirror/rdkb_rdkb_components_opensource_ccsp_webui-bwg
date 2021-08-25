@@ -46,11 +46,6 @@ function getPort4XHSEnabled() {
 
 $isPort4XHSEnabled = getPort4XHSEnabled();
 
-$rootObjName = "Device.Ethernet.Interface.";
-$paramNameArray = ["Device.Ethernet.Interface."]/*p2j-array*/;
-$mapping_array  = ["Upstream", "Status", "MACAddress", "MaxBitRate"]/*p2j-array*/;
-
-$ethernetParam = getParaValues($rootObjName, $paramNameArray, $mapping_array, true);
 ?>
 
 <script type="text/javascript">
@@ -128,24 +123,29 @@ $(document).ready(function() {
 		}
 	}
 	
-	$ids = array_filter(explode(",",getInstanceIds("Device.Ethernet.Interface.")));
+	
 	/*if ($_DEBUG) {
 		$ids = array("1", "2", "3", "4");
 	}*/
-	for($id in $ethernetParam) { $value=$ethernetParam[$id];/*p2j-foreach*/
-		if ("true" == $ethernetParam[$id]["Upstream"]){
+	$InterfaceNumber = getStr("Device.Ethernet.InterfaceNumberOfEntries");
+	for ( $j=1; $j<= ($InterfaceNumber); $j++) {
+		$ethernetUpstream = getStr("Device.Ethernet.Interface."+$j+".Upstream");
+		$ethernetStatus = getStr("Device.Ethernet.Interface."+$j+".Status");
+		$ethernetMACAddress = getStr("Device.Ethernet.Interface."+$j+".MACAddress");
+		$ethernetBitRate = getStr("Device.Ethernet.Interface."+$j+".CurrentBitRate");
+		if ("true" == $ethernetUpstream){
 			continue;		
 		}
 		echo( '<div class="module forms block">');
-		echo( '<h2>LAN Ethernet Port '+$ids[$id]+'</h2>');
+		echo( '<h2>LAN Ethernet Port '+$j+'</h2>');
 
                 $dm = [
-                        ["LAN Ethernet link status:", null, $ethernetParam[$id]["Status"]],
-                        ["MAC Address:", null, $ethernetParam[$id]["MACAddress"]]
+                        ["LAN Ethernet link status:", null, $ethernetStatus],
+                        ["MAC Address:", null, $ethernetMACAddress]
                 ]/*p2j-array*/;
 
 		/* link speed */
-		$lspeed = $ethernetParam[$id]["MaxBitRate"];
+		$lspeed = $ethernetBitRate;
 		$lunit = " Mbps";
 		if (empty($lspeed)) {
 			$lspeed = "Not Applicable";
