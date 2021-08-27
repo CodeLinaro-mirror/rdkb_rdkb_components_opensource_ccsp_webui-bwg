@@ -31,11 +31,6 @@ $(document).ready(function() {
     comcast.page.init("Gateway > Connection > MTA > Status", "nav-line-status");
 });
 </script>
-<?php
-	$LineRegister = getStr('Device.X_RDKCENTRAL-COM_MTA.LineRegisterStatus');
-	//example "Start,Start,Start,Start,Complete,Complete,Start,Start"
-	$LineRegisterStatus = explode(',', $LineRegister);
-?>
 <div id="content">
 	<h1>Gateway > Connection > MTA > Status</h1>
 	<div id="educational-tip">
@@ -45,11 +40,11 @@ $(document).ready(function() {
 		<h2>MTA Line Status</h2>
 		<div class="form-row">
 			<span class="readonlyLabel">Line 1 Status:</span>
-			<span class="value"><?php echo $LineRegisterStatus[0];?></span>
+			<span class="value"><?php echo getStr("Device.X_CISCO_COM_MTA.LineTable.1.Status");?></span>
 		</div>
 		<div class="form-row odd">
 			<span class="readonlyLabel">Line 2 Status:</span>
-			<span class="value"><?php echo $LineRegisterStatus[1];?></span>
+			<span class="value"><?php echo getStr("Device.X_CISCO_COM_MTA.LineTable.2.Status");?></span>
 		</div>
 	</div>
 	<div class="module forms">
