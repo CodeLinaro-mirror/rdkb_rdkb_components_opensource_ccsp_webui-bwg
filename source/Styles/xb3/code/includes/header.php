@@ -33,8 +33,10 @@ csrfprotector_rdkb::init();
         $curr_sessID = session_id();
 	
 	if (!isset($_SESSION["loginuser"])) {
+            if (!isset($_SESSION["JWT_VALID"]) || $_SESSION['JWT_VALID'] != true ) {
 		echo '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.php";</script>';
 		exit(0);
+            }
 	}
         if (($modelName != "CGA4131COM") && ($modelName != "CGA4332COM")) {
             // session IP binding
