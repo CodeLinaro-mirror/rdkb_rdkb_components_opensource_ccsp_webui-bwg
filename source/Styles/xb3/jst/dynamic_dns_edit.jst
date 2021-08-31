@@ -58,7 +58,7 @@ $(document).ready(function() {
         }, 'WhiteSpace Not Allowed');
 $.validator.addMethod("allowed_char_HostName", function(value, element, param) {
         //Invalid characters are Less than (<), Greater than (>), Ampersand (&), Double quote ("), Single quote ('), Pipe (|).
-        return !param || (value.match(/[\[\(<>&"'$`;|\)]/)==null);
+        return !param || (value.match(/[\[\(<>&"'$`;|@#\)]/)==null);
 }, 'Less than (<), Greater than (>), Ampersand (&), Double quote ("), Single quote (\'), Semicolon (;) Dollar sign($) backtick(`) parenthesis"()"  and Pipe (|) characters are not allowed.');
 
 
@@ -113,6 +113,42 @@ $.validator.addMethod("allowed_char_HostName", function(value, element, param) {
 		
 		var hostnames = document.getElementsByName("Host_Name");
 		var hostname = hostnames[0].value.replace(/\s+/g,"");
+		var hostArray=[];
+		hostArray[0]=hostnames[0].value;
+		for(var i=1;i<hostnames.length;i++) {
+			if(hostnames[i].value==""){
+				alert("Please enter HostName.");
+				return false;
+			}
+			if(hostnames[i].value!=""){
+				hostArray[i]=hostnames[i].value;
+				hostname += ","+hostnames[i].value;
+			}
+		}
+		var object = {};
+		hostArray.forEach(function (item) {
+	        if(!object[item])
+	              object[item] = 0;
+	            object[item] += 1;
+	        })
+	        for (var prop in object) {
+		   if(prop.charAt(0) == '.'){
+                        alert("Host Name starting with period(.) is not allowed");
+                        return false;
+                   }
+		   if(prop.charAt(prop.length-1) == '.') {
+                       alert("Host Name ending with period(.) is not allowed");
+                       return false;
+                   }
+		   if(prop.match((/([.])\1/ig))) {
+                      alert("Host Name having consecutive period(.) is not allowed");
+                         return false;
+                   }
+	           if(object[prop] >= 2) {
+	               alert("Host Name having Duplicate Values");
+	               return false;
+	           }
+	        }
                 var NullCheck = 0;
                 if (hostname == "")
                 {
