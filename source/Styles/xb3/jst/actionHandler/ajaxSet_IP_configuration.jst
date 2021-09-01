@@ -148,9 +148,15 @@ else {
 		else
 			$DHCPv6_DNSServers = '';
 		if($validation){
+                        setStr("Device.DHCPv6.Server.Pool.1.X_RDKCENTRAL-COM_DNSServersEnabled", $ip_config['dns_manually_ipv6'], true);
 			setStr("Device.DHCPv6.Server.Pool.1.X_RDKCENTRAL-COM_DNSServers", $DHCPv6_DNSServers, true);
-			setStr("Device.DHCPv6.Server.Pool.1.X_RDKCENTRAL-COM_DNSServersEnabled", $ip_config['dns_manually_ipv6'], true);
 		}
+                if($ip_config['dns_manually_ipv6'] == 'false'){
+                         $DHCPv6_DNSServers = '';
+                         setStr("Device.DHCPv6.Server.Pool.1.X_RDKCENTRAL-COM_DNSServers", $DHCPv6_DNSServers, true);
+                         exec("/usr/bin/dmcli eRT setv Device.DHCPv6.Server.Pool.1.X_RDKCENTRAL-COM_DNSServers string \"\"");
+                         setStr("Device.DHCPv6.Server.Pool.1.X_RDKCENTRAL-COM_DNSServersEnabled", $ip_config['dns_manually_ipv6'], true);
+                }
 	}
 	if ($restore == 'true'){
 		$validation = true;

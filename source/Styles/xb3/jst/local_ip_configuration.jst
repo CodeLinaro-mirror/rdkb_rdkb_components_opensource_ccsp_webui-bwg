@@ -1430,6 +1430,8 @@ $('#restore_ipv6').click(function(e) {
             for(var i=1;i<9;i++){
                 $('#ipv6_primary_dns_'+i).prop("disabled", !val);
                 $('#ipv6_secondary_dns_'+i).prop("disabled", !val);
+                $('#ipv6_primary_dns_'+i).val("");
+                $('#ipv6_secondary_dns_'+i).val("");
             }
         
         }
