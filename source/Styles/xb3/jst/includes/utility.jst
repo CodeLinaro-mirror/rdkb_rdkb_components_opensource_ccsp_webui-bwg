@@ -768,7 +768,7 @@ function fetchAdditionalSubnetTable() {
         //global $_DEBUG;
         $addiSubnetNum = intval(getStr('Device.X_CISCO_COM_TrueStaticIP.AdditionalSubnetNumberOfEntries'));
         $addiSubnetIds = DmExtGetInstanceIds('Device.X_CISCO_COM_TrueStaticIP.AdditionalSubnet.');
-	$id="";
+	var $id="";
         /* ($_DEBUG) {
                 $addiSubnetNum = 2;
                 $addiSubnetIds = array(0,1,2);
