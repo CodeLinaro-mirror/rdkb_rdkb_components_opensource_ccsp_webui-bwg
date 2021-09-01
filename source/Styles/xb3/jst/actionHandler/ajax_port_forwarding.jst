@@ -307,9 +307,9 @@ if (isset($_POST['del'])){
                 echo( json_encode($result));
         }
         else {
-                Header("Location:../port_forwarding.jst");
+                header("Location:../port_forwarding.jst");
         }
-        exit;
+        exit(0);
 }
 
 if (isset($_POST['disableAllNat'])) {
