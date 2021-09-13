@@ -26,7 +26,6 @@ if (!isset($_SESSION["loginuser"])) {
 	exit(0);
 }
 $jsConfig = $_POST['configInfo'];
-// $jsConfig = {"radio_enable":"true", "network_name":"G4-2.4GHz", "wireless_mode":"g,n", "security":"WPA2_Enterprise", "channel_automatic":"false", "channel_number":"7", "network_password":"123456780077", "broadcastSSID":"true", "channel_bandwidth":"20MHz", "enableWMM":"true", "RadiusServerIPAddr":"0.0.0.0", "RadiusServerPort":"1812", "RadiusSecret":"qweqweqwe", "SecRadiusServerIPAddr":"0.0.0.0", "SecRadiusServerPort":"1812", "SecRadiusSecret":"zxczxczxc", "ssid_number":"1", "thisUser":"mso"}
 
 $arConfig = json_decode($jsConfig, true);
 //print_r($arConfig);
