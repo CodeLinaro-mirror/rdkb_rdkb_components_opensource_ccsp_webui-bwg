@@ -22,7 +22,8 @@
 <?php include('../includes/actionHandlerUtility.php') ?>
 <?php 
 session_start();
-if (!isset($_SESSION["loginuser"])) {
+$isManageEnabled = getStr("Device.X_Comcast_com_ParentalControl.ManagedSites.Enable");
+if (!isset($_SESSION["loginuser"]) || $isManageEnabled == "false") {
 	echo '<script type="text/javascript">alert("Please Login First!"); location.href="../index.php";</script>';
 	exit(0);
 }

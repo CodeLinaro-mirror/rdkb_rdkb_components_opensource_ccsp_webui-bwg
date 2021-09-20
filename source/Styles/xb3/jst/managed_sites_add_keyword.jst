@@ -31,6 +31,13 @@
         label[for="time_start_hour"], label[for="on"], label[for="time_end_hour"] ,label[for="keyword"]{
     margin-right: 10px;
 }
+<?%
+$isManageEnabled = getStr("Device.X_Comcast_com_ParentalControl.ManagedSites.Enable");
+        if($isManageEnabled == "false"){
+                echo( '<script type="text/javascript"> alert("Access Denied!"); window.history.back(); </script>');
+                exit(0);
+        }
+?>
 </style>
 <script type="text/javascript">
 $(document).ready(function() {

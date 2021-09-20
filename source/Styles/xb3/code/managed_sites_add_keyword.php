@@ -32,6 +32,13 @@
     margin-right: 10px;
 }
 </style>
+<?php
+$isManageEnabled = getStr("Device.X_Comcast_com_ParentalControl.ManagedSites.Enable");
+        if($isManageEnabled == "false"){
+                echo( '<script type="text/javascript"> alert("Access Denied!"); window.history.back(); </script>');
+                exit(0);
+        }
+?>
 <script type="text/javascript">
 $(document).ready(function() {
     comcast.page.init("Content Control > Managed Sites > Add Blocked Keyword", "nav-sites");
