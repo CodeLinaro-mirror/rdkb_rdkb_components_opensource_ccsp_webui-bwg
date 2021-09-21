@@ -26,7 +26,13 @@
 	<?php include('includes/userbar.php'); ?>
 </div><!-- end #sub-header -->
 
-<?php include('includes/nav.php'); ?>
+<?php include('includes/nav.php');
+$enableMD = getStr("Device.X_Comcast_com_ParentalControl.ManagedDevices.Enable");
+if($enableMD == "false"){
+                echo( '<script type="text/javascript"> alert("Access Denied!"); window.history.back(); </script>');
+                exit(0);
+}
+?>
 
 <script type="text/javascript">
 $(document).ready(function() {

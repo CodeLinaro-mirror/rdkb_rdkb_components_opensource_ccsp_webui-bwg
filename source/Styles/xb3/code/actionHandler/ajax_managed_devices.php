@@ -22,7 +22,8 @@
 <?php include('../includes/actionHandlerUtility.php') ?>
 <?php
 session_start();
-if (!isset($_SESSION["loginuser"])) {
+$enableMD = getStr("Device.X_Comcast_com_ParentalControl.ManagedDevices.Enable");
+if (!isset($_SESSION["loginuser"]) ) {
 	echo '<script type="text/javascript">alert("Please Login First!"); location.href="../index.php";</script>';
 	exit(0);
 }
@@ -55,6 +56,7 @@ if (isset($_POST['allow_block'])){
 if (isset($_POST['add'])){
 	$validation = true;
 	if($validation) $validation = isValInArray($_POST['type'], array('Allow', 'Block'));
+	if($validation) $validation = ($enableMD == "true") ? true: false;
 	if($validation) $validation = printableCharacters($_POST['name']);
 	if($validation) $validation = is_allowed_string($_POST['name']);
 	if($validation) $validation = validMAC($_POST['mac']);
@@ -172,6 +174,7 @@ if (isset($_POST['add'])){
 if (isset($_POST['edit'])){
 	$validation = true;
 	if($validation) $validation = validId_PC($_POST['ID']);
+	if($validation) $validation = ($enableMD == "true") ? true: false;
 	if($validation) $validation = printableCharacters($_POST['name']);
 	if($validation) $validation = is_allowed_string($_POST['name']);
 	if($validation) $validation = validMAC($_POST['mac']);

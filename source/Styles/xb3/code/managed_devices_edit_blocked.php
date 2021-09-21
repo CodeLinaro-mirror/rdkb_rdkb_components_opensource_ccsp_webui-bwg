@@ -29,6 +29,11 @@
 <?php include('includes/nav.php'); ?>
 
 <?php
+	$enableMD = getStr("Device.X_Comcast_com_ParentalControl.ManagedDevices.Enable");
+	if($enableMD == "false"){
+                echo( '<script type="text/javascript"> alert("Access Denied!"); window.history.back(); </script>');
+                exit(0);
+	}
 	$i=$_GET['id'];
 	$index = explode('_', $i);
 	if (!preg_match('/^\d{1,3}$/', $index[0])) die();
