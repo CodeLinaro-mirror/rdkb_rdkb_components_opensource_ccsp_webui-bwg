@@ -22,7 +22,8 @@
 <?% include('includes/actionHandlerUtility.jst') ?>
 <?%
 session_start();
-if (!isset($_SESSION["loginuser"])) {
+$enableMS = getStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Enable");
+if (!isset($_SESSION["loginuser"]) ) {
 	echo( '<script type="text/javascript">alert("Please Login First!"); location.href="../index.jst";</script>');
 	exit(0);
 }
@@ -70,6 +71,7 @@ if (isset($_POST['trust_not'])){
 if (isset($_POST['add'])){
 	$validation = true;
 	if($validation) $validation = (preg_match('/^\\s+$/', $_POST['service']) != 1);
+	if($validation) $validation = ($enableMS == "true") ? true: false;
 	if($validation) $validation = !empty($_POST['service']);
 	if($validation) $validation = printableCharacters($_POST['service']);
 	if($validation) $validation = is_allowed_string($_POST['service']);
@@ -210,6 +212,7 @@ if (isset($_POST['add'])){
 if (isset($_POST['edit'])){
 	$validation = true;
 	if($validation) $validation = validId_PC($_POST['ID']);
+	if($validation) $validation = ($enableMS == "true") ? true: false;
 	if($validation) $validation = (preg_match('/^\\s+$/', $_POST['service']) != 1);
 	if($validation) $validation = !empty($_POST['service']);
 	if($validation) $validation = printableCharacters($_POST['service']);

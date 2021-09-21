@@ -27,7 +27,13 @@
 </div><!-- end #sub-header -->
 
 <?php include('includes/nav.php'); ?>
-
+<?php
+$enableMS = getStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Enable");
+if($enableMS == "false"){
+                echo( '<script type="text/javascript"> alert("Access Denied!"); window.history.back(); </script>');
+                exit(0);
+}
+?>
 <?php
 	$i=$_GET['id'];
 	$index = explode('_', $i);

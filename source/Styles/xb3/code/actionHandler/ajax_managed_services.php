@@ -22,6 +22,7 @@
 <?php include('../includes/actionHandlerUtility.php') ?>
 <?php
 session_start();
+$enableMS = getStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Enable");
 if (!isset($_SESSION["loginuser"])) {
 	echo '<script type="text/javascript">alert("Please Login First!"); location.href="../index.php";</script>';
 	exit(0);
@@ -70,6 +71,7 @@ if (isset($_POST['trust_not'])){
 if (isset($_POST['add'])){
 	$validation = true;
 	if($validation) $validation = printableCharacters($_POST['service']);
+	if($validation) $validation = ($enableMS == "true") ? true: false;
 	if($validation) $validation = is_allowed_string($_POST['service']);
 	if($validation) $validation = isValInArray($_POST['protocol'], array('TCP', 'UDP', 'BOTH'));
 	if($validation) $validation = validPort($_POST['startPort']);
@@ -206,6 +208,7 @@ if (isset($_POST['add'])){
 if (isset($_POST['edit'])){
 	$validation = true;
 	if($validation) $validation = validId_PC($_POST['ID']);
+	if($validation) $validation = ($enableMS == "true") ? true: false;
 	if($validation) $validation = printableCharacters($_POST['service']);
 	if($validation) $validation = is_allowed_string($_POST['service']);
 	if($validation) $validation = isValInArray($_POST['protocol'], array('TCP', 'UDP', 'BOTH'));

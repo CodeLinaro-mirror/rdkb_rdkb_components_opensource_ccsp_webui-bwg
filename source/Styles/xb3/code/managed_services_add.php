@@ -27,7 +27,13 @@
 </div><!-- end #sub-header -->
 
 <?php include('includes/nav.php'); ?>
-
+<?php
+$enableMS = getStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Enable");
+if($enableMS == "false"){
+                echo( '<script type="text/javascript"> alert("Access Denied!"); window.history.back(); </script>');
+                exit(0);
+}
+?>
 <script type="text/javascript">
 $(document).ready(function() {
     comcast.page.init("Content Control > Managed Services > Add Blocked Service", "nav-services");
