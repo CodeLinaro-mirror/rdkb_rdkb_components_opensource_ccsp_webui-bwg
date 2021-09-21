@@ -1061,16 +1061,6 @@ function setResetInfo(info) {
 			}
 		?>
 			</select>
-			<p id="tip_security_mode" class="footnote">
-			<?php
-				if ("5"==$radio_band && strstr($support_mode_5g, "ac")){
-					echo 'Please note 802.11 n/ac mode only compatible with AES and None encryption!!';
-				}
-				else{
-					echo 'Please note 802.11 n mode only compatible with AES and None encryption!!';
-				}
-			?>
-			</p>
 		</div>
 		<div class="form-row odd" id="div_channel_switch">
 			<label for="channel_automatic">Channel Selection:</label>
