@@ -49,13 +49,20 @@ else
 if (isset($_GET['line']))
 {
 	$line	= $_GET['line'];
-	$call	= $_GET['call'];
-	$action	= $_GET['action'];
+	$call	= htmlspecialchars($_GET['call']);
+	$action	= htmlspecialchars($_GET['action']);
 }
 
 /* Validate format of $line, in order to avoid XSS vulnerability (SECVULN-10893) */
 if(preg_match('/^[0-9]+$/', $line) != 1) {
 	$line = "1";
+}
+$action_array = ["display","clear_line","clear_all"];
+if(!in_array($action,$action_array)){
+        $action = "display";
+}
+if ( !in_array($call, range(1,50)) && ($call!="table") && ($call!="all")) {
+	$call = "table";
 }
 
 ?>
