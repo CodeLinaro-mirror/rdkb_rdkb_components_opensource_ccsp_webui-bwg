@@ -109,29 +109,11 @@ $.validator.addMethod("allowed_char_HostName", function(value, element, param) {
 	               return false;
 	           }
 	        }
-            	var NullCheck = 0;
-                if (hostname == "")
-                {
-                   NullCheck = 1;
-                }
-		for(var i=1;i<hostnames.length;i++) {
-                    if (hostnames[i].value.replace(/\s+/g,"") == "")
-                    {
-                       NullCheck = 1;
-                    }
-		    hostname += ","+hostnames[i].value.replace(/\s+/g,"");
-		}
 	
-                if (username == "" || password == ""  || NullCheck == 1)
-                {
-                        alert(" User Name/Password/Host Name cannot be empty ");
-                }
-                else
-                {
 			if(hostname.length>64){
-	        	alert("Host Name having greater than 64 characters");
-	        	return false;
-	        }
+	        		alert("Host Name having greater than 64 characters");
+	        		return false;
+	      		}
 			if(spLC!="dyndns.org" && spLC!="tzo.com" && spLC!="changeip.com" && spLC!="freedns.afraid.org") {
 				alert("Service provider name should be \"DynDns.org\" or \"TZO.com\" or \"changeip.com\" or \"freedns.afraid.org\".");
 			} else {
@@ -153,7 +135,6 @@ $.validator.addMethod("allowed_char_HostName", function(value, element, param) {
 					}
 				});
 			}
-		}
 	   }
     });
     
