@@ -94,7 +94,7 @@ csrfprotector_rdkb::init();
 
 	$not_cusadmin_pages = array('email_notification.php', 'routing.php', 'change_password.php', 'voice_quality_metrics' ,'qos', 'mta_Line_Diagnostics', 'mta_sip_packet_log', 'callsignallog.php', 'DSXlog.php', 'wan', 'dynamic_dns','wizard_step1','wizard_step2','DPoE','managed_apps');
 	$not_admin_pages = array('email_notification.php', 'hs_port_forwarding', 'routing.php', 'dynamic_dns', 'mta', 'voice_quality_metrics' ,'qos');
-	$not_bridge_static_pages = array('local_ip','wizard', 'firewall', 'managed', 'parental', 'forwarding', 'triggering', 'dmz', 'routing','DPoE','managed_apps');
+	$not_bridge_static_pages = array('local_ip','wizard', 'firewall', 'managed', 'parental', 'forwarding', 'triggering', 'dmz', 'routing','DPoE','managed_apps', 'nat', 'wan', 'port_management', 'dynamic_dns', 'device_discovery');
 	$not_mso_pages = array('password_change.php','hs_port_forwarding','wizard_step1.php','qos1','wizard_step2','DPoE','managed_apps');
 
         if($modelName == "CGA4131COM" || $modelName == "CGA4332COM") {
