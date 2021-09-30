@@ -30,7 +30,6 @@ if (($modelName != "CGA4131COM") && ($modelName != "CGA4332COM"))
 	$curr_IP = $_SERVER['REMOTE_ADDR'];
 else
 	$curr_IP = $_SESSION['PREV_REMOTEADDR'];
-exec("/usr/bin/logger -t GUI -p local5.notice \"WebUI: Session:'$curr_sessID' is open from '$curr_IP'\" ");
 	$sta_moca ="";
 	$a = getStr("Device.X_CISCO_COM_MTA.Battery.RemainingCharge");
 	$b = getStr("Device.X_CISCO_COM_MTA.Battery.ActualCapacity");

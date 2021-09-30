@@ -50,7 +50,6 @@ csrfprotector_rdkb::init();
                 $_SESSION['PREV_REMOTEADDR'] = $_SERVER['REMOTE_ADDR'];
             }
             if ($_SERVER['REMOTE_ADDR'] != $_SESSION['PREV_REMOTEADDR']) {
-                exec("/usr/bin/logger -t GUI -p local5.notice \"WebUI: Session:'" + $curr_sessID + "' is closed \" ");
                 session_destroy(); // Destroy all data in session
                 echo( '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.jst";</script>');
                 exit(0);
@@ -81,10 +80,7 @@ csrfprotector_rdkb::init();
                        }
                     }
                     $curr_IP = $IP_ADDR;
-		    //exec("/usr/bin/logger -t GUI -p local5.notice \"Webui: session'" + $curr_sessID + "' is open from '" + $curr_IP + "' \" ");
-		    exec("/usr/bin/logger -t GUI -p local5.notice \"WebUI: Session:'$curr_sessID' is open from '$curr_IP'\" ");
                     if ($IP_ADDR != $_SESSION['PREV_REMOTEADDR']) {
-                        exec("/usr/bin/logger -t GUI -p local5.notice \"Webui: session'" + $curr_sessID + "' is closed \" ");
                         session_destroy(); // Destroy all data in session
                         echo( '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.jst";</script>');
                         exit(0);
@@ -94,7 +90,6 @@ csrfprotector_rdkb::init();
                     }
 
                     if ($curr_sessID != $_SESSION['PREV_SESSID']) {
-                        exec("/usr/bin/logger -t GUI -p local5.notice \"Webui: session'" + $curr_sessID + "' is closed \" ");
                         session_destroy(); // Destroy all data in session
                         echo( '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.jst";</script>');
                         exit(0);
