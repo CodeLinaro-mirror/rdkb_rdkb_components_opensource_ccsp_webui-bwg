@@ -35,7 +35,6 @@ $port_forwarding  	= TRUE;
 $port_triggering  	= TRUE;
 $MoCA             	= TRUE;
 $battery            	= TRUE;
-$range_extenders  	= TRUE;
 $radius_servers   	= FALSE;
 $local_users      	= FALSE;
 $remote_management  	= TRUE;  //for xb3, all user will have this page, but different content
@@ -157,7 +156,6 @@ echo '<li class="nav-connected-devices">';
 	echo '<a role="menuitem"  title="click to toggle sub menu"  class="top-level" href="connected_devices_computers.php">Connected Devices</a>';
 	echo '<ul>';
 	echo '<li class="nav-cdevices"><a role="menuitem"  href="connected_devices_computers.php">Devices</a></li>';
-	if($range_extenders)  echo '<li class="nav-range-extenders"><a role="menuitem"  href="range_extenders.php">Range Extenders</a></li>';
 	echo '</ul>';
 echo '</li>';
 	
