@@ -122,6 +122,16 @@ csrfprotector_rdkb::init();
                      }
                 }
          }
+	 if($modelName == "DPC3941B"){
+                $not_dp39_pages= ['qos.jst','DSXlog.jst','voice_quality_metrics.jst','mta_Line_Diagnostics.jst','mta_Line_Status.jst','mta_sip_packet_log.jst'];
+                for(var $keytmp in $not_dp39_pages) {
+                        $page=$not_dp39_pages[$keytmp];
+                        if (strstr($_SERVER['SCRIPT_FILENAME'], $page)) {
+                                echo(( '<script type="text/javascript"> alert("Access Denied!"); window.history.back(); </script>'));
+                                exit(0);
+                          }
+                }
+        }
 	if ($_SESSION['loginuser'] == 'cusadmin') {
 		for(var $keytmp in $not_cusadmin_pages) { $page=$not_cusadmin_pages[$keytmp];/*p2j-foreach*/
 			if (strstr($_SERVER['SCRIPT_FILENAME'], $page)) {
