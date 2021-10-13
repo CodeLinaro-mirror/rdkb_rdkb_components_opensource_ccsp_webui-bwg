@@ -76,6 +76,9 @@ if [ "$HTTP_SECURITY_HEADER_ENABLE" = "true" ]; then
     echo "    \"X-Frame-Options\" => \"deny\","  >> /var/lighttpd.conf
     echo "    \"X-XSS-Protection\" => \"1; mode=block\","  >> /var/lighttpd.conf
     echo "    \"X-Content-Type-Options\" => \"nosniff\","  >> /var/lighttpd.conf
+    echo "    \"Strict-Transport-Security\" => \"max-age=15768000; includeSubdomains\"," >> /var/lighttpd.conf
+    echo "    \"Pragma\" => \"no-cache\"," >> /var/lighttpd.conf
+    echo "    \"Cache-Control\" => \"no-store, no-cache, must-revalidate\"," >> /var/lighttpd.conf
     echo "    \"Content-Security-Policy\" => \"default-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' 'unsafe-eval'; frame-src 'self' 'unsafe-inline' 'unsafe-eval'; font-src 'self' 'unsafe-inline' 'unsafe-eval'; form-action 'self' 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src 'self'; connect-src 'self'; object-src 'none'; media-src 'none'; script-nonce 'none'; plugin-types 'none'; reflected-xss 'none'; report-uri 'none';\","  >> /var/lighttpd.conf
     echo ")"  >> /var/lighttpd.conf
     echo "#sandbox 'allow-same-origin allow-scripts allow-popups allow-forms';"  >> /var/lighttpd.conf
