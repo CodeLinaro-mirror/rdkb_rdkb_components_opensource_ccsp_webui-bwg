@@ -326,6 +326,7 @@ wpa2psk ==> 8 to 63 Ascii characters
 
 function set_config(jsConfig)
 {
+        var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	// alert(jsConfig);
 	var network_name_1= '<?% echo( $wifi_value['network_name']); ?>';
 	var network_name_2= '<?% echo( $wifi_value['network_name1']); ?>';
@@ -333,7 +334,7 @@ function set_config(jsConfig)
 	$.post(
 		"actionHandler/ajaxSet_wizard_step2.jst",
 		{
-			configInfo: jsConfig
+			configInfo: jsConfig, csrfp_token: token
 		},
 		function(msg)
 		{
