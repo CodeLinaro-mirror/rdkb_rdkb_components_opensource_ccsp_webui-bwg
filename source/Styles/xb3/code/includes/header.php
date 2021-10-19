@@ -31,7 +31,35 @@ csrfprotector_rdkb::init();
 	header('X-robots-tag: noindex,nofollow');
 	session_start();
         $curr_sessID = session_id();
-	
+	$url = $_SERVER['HTTP_HOST'];
+	$Wan_IPv4 = getStr("Device.X_CISCO_COM_CableModem.IPAddress");
+	$Wan_IPv6 = getStr("Device.X_CISCO_COM_CableModem.IPv6Address");
+
+	//if user is entering literal IPv6 address then remove "[" and "]"
+	$url = str_replace("[","",$url);
+	$url = str_replace("]","",$url);
+	$webuiEnabled = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.WebUI.Enable");
+	$webuiIsEnabled = "true";
+	if(!strcmp($url, $Wan_IPv4) || (inet_pton($url) == inet_pton($Wan_IPv6))){
+        	$isMSO  = true;
+	}
+	else {
+        	$isMSO  = false;
+	}
+	if(!$isMSO) {
+        	if(($webuiEnabled == "Disable") || ($webuiEnabled == "MSOonly")){
+                	$webuiIsEnabled="false";
+        	}
+	}else{
+        	if($webuiEnabled == "Disable"){
+                	$webuiIsEnabled="false";
+        	}
+	}
+	if($webuiIsEnabled=="false"){
+		session_destroy(); // Destroy all data in session
+		echo '<script type="text/javascript">alert("Access Denied!"); location.href="index.php";</script>';
+                exit(0);
+	}	
 	if (!isset($_SESSION["loginuser"])) {
             if (!isset($_SESSION["JWT_VALID"]) || $_SESSION['JWT_VALID'] != true ) {
 		echo '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.php";</script>';

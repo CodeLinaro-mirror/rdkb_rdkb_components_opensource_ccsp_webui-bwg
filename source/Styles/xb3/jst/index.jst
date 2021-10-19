@@ -37,8 +37,9 @@ $Wan_IPv6 = getStr("Device.X_CISCO_COM_CableModem.IPv6Address");
 //if user is entering literal IPv6 address then remove "[" and "]"
 $url = str_replace("[","",$url);
 $url = str_replace("]","",$url);
-
-if(!strcmp($url, $Wan_IPv4) || !strcmp($url, $Wan_IPv6)){
+$webuiEnabled = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.WebUI.Enable");
+$webuiIsEnabled = "true";
+if(!strcmp($url, $Wan_IPv4) || (inet_pton($url) == inet_pton($Wan_IPv6))){
 	$isMSO  = true;
 }
 else {
@@ -73,6 +74,13 @@ $psmMode = $DeviceControl_value['psmMode'];
 
 if(!$isMSO) {
         setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_access",true);
+	if(($webuiEnabled == "Disable") || ($webuiEnabled == "MSOonly")){
+        	$webuiIsEnabled="false";
+        }
+}else{
+        if($webuiEnabled == "Disable"){
+                $webuiIsEnabled="false";
+        }
 }
 
 ?>
@@ -142,8 +150,20 @@ if(!$isMSO) {
 <?%
 //Old Nav Bar. Put new login here.
 //include('includes/nav.jst');
+if($webuiIsEnabled == "false"){
 ?>
-
+<div  id="content">
+        <div  id=forwarding-items>
+                <div class="module data" style="width: 717px; margin: 89px">
+                        <div id="content" style="text-align: center;">
+                                <br>
+                                <h3>Web UI is disabled for this gateway.<br></h3>
+                                 <br>
+                        </div>
+                </div> <!-- end .module -->
+        </div>
+</div><!-- end #content -->
+<?% } else { ?>
 <!--div id="nav"-->
 <h1>Admin Tool Login</h1>
 <div style="float: left; margin: 0 20px 20px 0; width: 60%; height:190px;background:white;">
@@ -169,7 +189,8 @@ if(!$isMSO) {
 	</div>
 </form>
 </div>
-
+<?% } 
+?>
 <script type="text/javascript">
 $(document).ready(function() {
 	comcast.page.init("Login", "nav-login");
