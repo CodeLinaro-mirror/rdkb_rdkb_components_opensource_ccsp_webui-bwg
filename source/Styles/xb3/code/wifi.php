@@ -41,8 +41,8 @@ $wifi_param = array(
 	"1_BSSID"	=> "Device.WiFi.SSID.1.BSSID",
 	"2_Enable"	=> "Device.WiFi.Radio.2.Enable",
 	"2_BSSID"	=> "Device.WiFi.SSID.2.BSSID",
-	"1_Status"      => "Device.WiFi.Radio.1.Status",
-        "2_Status"      => "Device.WiFi.Radio.2.Status",
+	"1_Status"      => "Device.WiFi.SSID.1.Status",
+        "2_Status"      => "Device.WiFi.SSID.2.Status",
 	"1_SSID"	=> "Device.WiFi.SSID.1.Enable",
 	"2_SSID"	=> "Device.WiFi.SSID.2.Enable",
 	//getStr
