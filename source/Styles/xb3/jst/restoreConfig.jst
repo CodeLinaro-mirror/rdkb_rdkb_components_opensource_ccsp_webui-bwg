@@ -69,7 +69,7 @@
 		}
                 if($restoreStatus==0)
                 {
-                        exec('/usr/bin/logger -t GUI -p local5.notice Configuration was successfully updated from '+$_FILES["file"]['name']);
+                        exec('/usr/bin/logger -t GUI -p local5.notice Configuration was successfully updated.');
                 }
 		if (($restoreStatus==2) || ($restoreStatus==3) || ($restoreStatus==4)){
 			echo( "Password Check Failed");
