@@ -28,6 +28,7 @@
 
 <?% include('includes/nav.jst'); ?>
 <?% $ForceDisable = getStr("Device.WiFi.X_RDK-CENTRAL_COM_ForceDisable"); ?>
+<?% $autoWanEnable= getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_AutowanFeatureSupport"); ?>
 <?%  
 
     $interface = getStr("com.cisco.spvtg.ccsp.pam.Helper.FirstDownstreamIpInterface");
@@ -344,14 +345,27 @@ width: 80%;
         <p class="button"><a tabindex='0' href="comcast_network.jst" class="btn">View</a></p>
         <div class="form-row">
         <span class="readonlyLabel">Internet:</span> <span class="value">
-              <?% 
-               $status = php_getstr("Device.X_CISCO_COM_CableModem.CMStatus"); 
-               if ( !strcasecmp($status, "Operational") ){
-                  echo( "Active");
-               }
-               else{
-                  echo( "Inactive");                   
-               }
+        <?%
+                if( $autoWanEnable== "true")
+                {
+                        $status = php_getstr("Device.DeviceInfo.X_RDKCENTRAL-COM.InternetStatus");
+                        if ( !strcasecmp($status, "Operational") ){
+                           echo( "Active");
+                        }
+                        else{
+                           echo( "Inactive");
+                        }
+                }
+                else
+                {
+                        $status = php_getstr("Device.X_CISCO_COM_CableModem.CMStatus");
+                        if ( !strcasecmp($status, "Operational") ){
+                           echo( "Active");
+                        }
+                        else{
+                           echo( "Inactive");
+                        }
+                }
               ?>
         </span>
         </div>
