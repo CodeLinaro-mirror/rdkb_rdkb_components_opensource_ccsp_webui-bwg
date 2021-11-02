@@ -106,6 +106,8 @@ function sec2dhms($sec)
 
 	//in Bridge mode > Internet connectivity status is always active
 	$sta_inet = ($_SESSION["lanMode"] != "router") ? "true" : $sta_inet ;
+    
+        $currentOpMode = getStr("Device.X_RDKCENTRAL-COM_EthernetWAN.CurrentOperationalMode");
 
 ?>
 
@@ -132,7 +134,7 @@ function sec2dhms($sec)
                         <span class="value"><?php echo (getStr("Device.X_RDKCENTRAL-COM_EthernetWAN.CurrentOperationalMode"));?></span>
 		</div>
 	<?php
-        if($_SESSION["loginuser"] == "cusadmin"){
+        if(($_SESSION["loginuser"] == "mso") && (strtolower($currentOpMode)=="ethernet")){
         ?>
                 <div class="form-row">
                         <span class="readonlyLabel">MACsec Status:</span>
