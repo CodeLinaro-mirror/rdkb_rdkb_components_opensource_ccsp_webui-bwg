@@ -127,12 +127,6 @@ if ("true" == getStr("Device.WiFi.Radio.$i.Enable")) {
 		if ("false" == getStr("Device.WiFi.Radio.$r.Enable")){
 			setStr("Device.WiFi.Radio.$r.Enable", "true", true);
 		}
-
-		//to prevent using of space character in network password
-		if($validation && noSpace($arConfig['network_password'])){
-			$validation=false;
-			$response_message='No space character is allowed !';
-		}
 		
 		switch ($arConfig['security'])
 		{
