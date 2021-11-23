@@ -41,8 +41,8 @@ function isValidIP($ip, $ipRange){
 }
 function ipRange($gwAddress, $subnetMask){
 	$subnetMask_nr		= ip2long($subnetMask);
-	$gateway_ip_start	= long2ip((ip2long($gwAddress) & $subnetMask_nr) + 1);
-	$gateway_ip_end		= long2ip((ip2long($gwAddress) | ~$subnetMask_nr) - 1);
+	$gateway_ip_start	= long2ip((bitwise_BigNum(ip2long($gwAddress) , $subnetMask_nr , 'AND')) + 1);
+	$gateway_ip_end		= long2ip((bitwise_BigNum(ip2long($gwAddress) , ~$subnetMask_nr , 'OR')) - 1);
 	return [$gateway_ip_start, $gateway_ip_end]/*p2j-array*/;
 }
 function valid_GW_IP($beginAddress, $endAddress, $gwAddress){
