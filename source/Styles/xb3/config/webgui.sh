@@ -45,6 +45,8 @@ fi
 # start lighttpd
 source /etc/utopia/service.d/log_capture_path.sh
 source /fss/gw/etc/utopia/service.d/log_env_var.sh
+touch /rdklogs/logs/webui.log
+chown non-root:non-root /rdklogs/logs/webui.log
 REVERT_FLAG="/nvram/reverted"
 
 LIGHTTPD_PID=`pidof lighttpd`
