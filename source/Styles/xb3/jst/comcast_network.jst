@@ -126,7 +126,6 @@ function sec2dhms($sec)
 		<span class="readonlyLabel">Internet:</span>
 		<span class="value"><?% echo( ($sta_inet=="true") ? "Active" : "Inactive");?></span>
 	</div>
-	<div class="form-row odd">
         <?%
         if($modelName == "CGA4332COM"){
         ?>
@@ -155,7 +154,7 @@ function sec2dhms($sec)
         <?%
         }
         ?>
-	<div class="form-row ">
+	<div class="form-row odd">
 		<span class="readonlyLabel">Local time:</span>
 		<span class="value"><?% echo( getStr("Device.Time.CurrentLocalTime"));?></span>
 	</div>
