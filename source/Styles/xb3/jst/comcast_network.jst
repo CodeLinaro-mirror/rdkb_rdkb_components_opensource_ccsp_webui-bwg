@@ -80,7 +80,9 @@ function sec2dhms($sec)
 	$fistUSif = getStr("com.cisco.spvtg.ccsp.pam.Helper.FirstUpstreamIpInterface");
 
 	$WANIPv4 = getStr($fistUSif+"IPv4Address.1.IPAddress");
-
+	$WANIPv6 = "";
+	$DHCP_LET_IPv6 = "";
+	$WANIPv6LinkLocal = "";
 	$ids = explode(",", getInstanceIds($fistUSif+"IPv6Address."));
 	for(var $keytmp in $ids) { $i=$ids[$keytmp];/*p2j-foreach*/
 		$val = getStr($fistUSif+"IPv6Address."+$i+".IPAddress");
