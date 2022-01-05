@@ -60,7 +60,7 @@
 	$wifi_value = KeyExtGet("Device.WiFi.", $wifi_param);
 
 	$ret = init_psmMode("Gateway > Local Network Wizard - Step 2", "nav-wizard");
-	if ("" != $ret){echo( $ret);	return;}
+	if ("" != $ret){echo( $ret);	exit;}
 
 	//get DefaultSSID & DefaultKeyPassphrase
 	$defaultSSID1		= $wifi_value['defaultSSID1'];
