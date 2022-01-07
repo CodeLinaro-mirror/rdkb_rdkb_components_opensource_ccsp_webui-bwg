@@ -165,7 +165,7 @@ if($webuiIsEnabled == "false"){
         </div>
 </div><!-- end #content -->
 <?php
-}
+}else{
 ?>
 <!--div id="nav"-->
 <h1>Admin Tool Login</h1>
