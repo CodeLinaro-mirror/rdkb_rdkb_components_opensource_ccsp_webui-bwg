@@ -49,7 +49,7 @@ table a:link, table a:visited {
 
 <script type="text/javascript">
 $(document).ready(function() {
-    comcast.page.init("Connected Devices - Devices", "nav-cdevices");
+    comcast.page.init("Connected Devices > Devices", "nav-cdevices");
 
 	var privateDisabled = ("<?php echo $_SESSION['lanMode']; ?>" != "router") ? true : false ;
 

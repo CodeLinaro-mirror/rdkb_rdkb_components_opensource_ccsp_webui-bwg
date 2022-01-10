@@ -255,7 +255,7 @@ table a:link, table a:visited {
     var offlineHostNameArr = <?% echo(json_encode($offlineHostNameArr)); ?>;
     var offlineHostMAC = <?% echo(json_encode($offlineHostMAC)); ?>;
     $(document).ready(function() {
-    comcast.page.init("Connected Devices - Devices", "nav-cdevices");
+    comcast.page.init("Connected Devices > Devices", "nav-cdevices");
 
         var privateDisabled = ("<?% echo( $_SESSION['lanMode']); ?>" != "router") ? true : false ;
 
