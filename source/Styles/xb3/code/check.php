@@ -115,6 +115,7 @@ $server_ip		= $_SERVER["SERVER_ADDR"];
 $redirect_page = "https://{$_SERVER["SERVER_NAME"]}" . $_SERVER["PHP_SELF"];
 header('X-robots-tag: noindex,nofollow');
 $modelName= getStr("Device.DeviceInfo.ModelName");
+
 function create_session(){
 	        $modelName= getStr("Device.DeviceInfo.ModelName");
 		session_start();
@@ -178,7 +179,10 @@ function create_session(){
 		("" == $timeout_val) && ($timeout_val = 900);
 		$_SESSION["timeout"]	= $timeout_val - 60;	//dmcli param is returning 900, GUI expects 840 - then GUI adds 60
 		$_SESSION["sid"]	= session_id();
-		$_SESSION["loginuser"]	= $_POST["username"];
+                if (isset($_POST["username"]))
+                {
+                    $_SESSION["loginuser"]	= $_POST["username"];
+                }
 	}
     if (isset($_POST["username"]))
 	{
@@ -271,8 +275,7 @@ function create_session(){
                 {
                     if (!isset($_GET['code']))
                     {
-                        $params = array('pfidpadapterid' => "loginform" );
-                        $auth_url = getAuthenticationUrl( $authendpoint, $redirect_page, $params );
+                        $auth_url = getAuthenticationUrl( $authendpoint, $redirect_page );
                         echo "<script type='text/javascript'>document.location.href='{$auth_url}';</script>";
                         die('Please wait ...');
                     }
@@ -423,9 +426,9 @@ function create_session(){
                 $_SESSION["loginuser"] = "mso";
                 $_SESSION['JWT_VALID'] = true;
                 $failedAttempt_mso=0;
-                setStr("Device.Users.User.1.NumOfFailedAttempts",$failedAttempt_mso.toString(),true);
+                setStr("Device.Users.User.1.NumOfFailedAttempts",$failedAttempt_mso,true);
                 exec("/usr/bin/logger -t GUI -p local5.notice 'User:mso login'");
-                header("location:at_a_glance.jst");
+                header("location:at_a_glance.php");
             }
             else
             {
@@ -535,10 +538,10 @@ function create_session(){
 
 function getAuthenticationUrl( $auth_endpoint, $redirect_uri )
 {
-    $parameters = {
-        ip_uri:$redirect_uri
-    };
-    return $auth_endpoint + '?' + http_build_query($parameters, null, '&');
+    $parameters = array(
+        'ip_uri'  => $redirect_uri
+    );
+    return $auth_endpoint . '?' . http_build_query($parameters, null, '&');
 }
 
 /*	
