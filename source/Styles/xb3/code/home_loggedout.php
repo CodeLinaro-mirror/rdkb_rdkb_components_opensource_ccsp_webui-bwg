@@ -27,8 +27,8 @@ include_once __DIR__ .'/CSRF-Protector-PHP/libs/csrf/csrfprotector_rdkb.php';
 //Initialise CSRFGuard library
 csrfprotector_rdkb::init();
 	session_start();
-        if($_SESSION['loginuser'] == "admin") {
-                exec("/usr/bin/logger -t GUI -p local5.notice \"User:'admin' logout\" ");
+        if($_SESSION['loginuser'] == "cusadmin") {
+                exec("/usr/bin/logger -t GUI -p local5.notice \"User:'cusadmin' logout\" ");
         }
         else if($_SESSION['loginuser'] == "mso") {
                 exec("/usr/bin/logger -t GUI -p local5.notice \"User:'mso' logout\" ");
