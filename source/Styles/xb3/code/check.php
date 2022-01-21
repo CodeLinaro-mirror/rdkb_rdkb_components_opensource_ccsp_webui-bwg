@@ -224,7 +224,7 @@ function create_session(){
                 $curPwd1 = "Invalid_PWD";    // trigger SSO login attempt
             }
 	   // Allowing mso access only through CM IP , in case of CFG3 device CM IP is erouter0 IP.
-	    if ( ( (if_type($server_ip)=="rg_ip") && (strtolower($currentOpMode) !="ethernet") ) || (if_type($server_ip) =="lan_ip") ) 
+	    if ( ( (if_type($server_ip)=="rg_ip") && (strtolower($currentOpMode) !="ethernet") ) || (if_type($server_ip) =="lan_ip") || (($modelName == "CGA4131COM" || $modelName == "CGA4332COM")  && (if_type($server_ip)=="remote_ip"))) 
             {
             	if($passLockEnable == "true"){
 					
