@@ -104,8 +104,8 @@ if ($mode=="system"){
 }
 else if ($mode=="event") {
 
-        exec("/usr/ccsp/ccsp_bus_client_tool eRT getv Device.X_CISCO_COM_Diagnostics.Eventlog.Entry. | grep 'type:' > /var/log_event.txt");
-        $file= fopen("/var/log_event.txt", "r");
+        exec("/usr/ccsp/ccsp_bus_client_tool eRT getv Device.X_CISCO_COM_Diagnostics.Eventlog.Entry. | grep 'type:' > /tmp/log_event.txt");
+        $file= fopen("/tmp/log_event.txt", "r");
         $Log = []/*p2j-array*/;
         // for($i=0; !feof($file); $i++)
         $value = getStr("Device.X_CISCO_COM_Diagnostics.Eventlog.EntryNumberOfEntries");

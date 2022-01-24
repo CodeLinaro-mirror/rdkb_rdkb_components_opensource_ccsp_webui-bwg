@@ -127,8 +127,8 @@ if ($mode=="system"){
 }
 else if ($mode=="event") {
 	
-	exec("/fss/gw/usr/ccsp/ccsp_bus_client_tool eRT getv Device.X_CISCO_COM_Diagnostics.Eventlog.Entry. | grep 'type:' > /var/log_event.txt");
-	$file= fopen("/var/log_event.txt", "r");
+	exec("/fss/gw/usr/ccsp/ccsp_bus_client_tool eRT getv Device.X_CISCO_COM_Diagnostics.Eventlog.Entry. | grep 'type:' > /tmp/log_event.txt");
+	$file= fopen("/tmp/log_event.txt", "r");
 	$Log = array();
 	// for($i=0; !feof($file); $i++)
 	for($i=0; !feof($file); )
