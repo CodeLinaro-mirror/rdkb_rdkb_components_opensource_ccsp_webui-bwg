@@ -209,8 +209,8 @@ $password_mso_user = !(($id == 1 || $id == 2) && ($_SESSION["loginuser"] == "mso
 
 function showDialog() {
 	
-	$("#pop_dialog").find("input[value^='WEP']").nextUntil("input").toggle( "ac" == $("#wireless_mode").val() );
-	$("#pop_dialog").find("input[value^='WEP']").toggle( "ac" == $("#wireless_mode").val() );
+	$("#pop_dialog").find("input[value^='WEP']").nextUntil("input").toggleExt( "ac" == $("#wireless_mode").val() );
+	$("#pop_dialog").find("input[value^='WEP']").toggleExt( "ac" == $("#wireless_mode").val() );
 	
 	$.virtualDialog({
 		title: "Wi-Fi Security Modes",

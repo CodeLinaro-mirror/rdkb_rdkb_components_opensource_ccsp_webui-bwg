@@ -442,7 +442,7 @@ $(document).ready(function() {
 	});
 
 	/* enable subnet checkbox */
-	$('input[name=enableSubnet]').unbind('click').click(function(){
+	$('input[name=enableSubnet]').off('click').click(function(){
 		var that = this;
 		var isEnabling = $(this).prop("checked");
 
@@ -465,7 +465,7 @@ $(document).ready(function() {
 	});
 
 	/* delete subnet button */
-	$('td.delete > a.btn').unbind('click').click(function(e){
+	$('td.delete > a.btn').off('click').click(function(e){
 		e.stopPropagation();
 		e.preventDefault();
 		var message = ($(this).attr("title").length > 0) ?
@@ -480,7 +480,7 @@ $(document).ready(function() {
 
 	/* edit and add button when not true static ip mode */
 	if (!o_wanTrueStaticIpEnable) {
-		$("#add-service, td.edit > a.btn").unbind("click").click(function(e){
+		$("#add-service, td.edit > a.btn").off("click").click(function(e){
 			e.stopPropagation();
 			e.preventDefault();
 			/* prevent this if true static ip is not enabled */

@@ -62,7 +62,7 @@ $(document).ready(function() {
 
     $(".edit-URL").hide();
     $(".edit-Keyword").hide();
-    $("a.confirm").unbind('click');
+    $("a.confirm").off('click');
    
 	$("#managed_sites_switch").radioswitch({
 		id: "managed-sites-switch",
@@ -159,7 +159,7 @@ $(document).ready(function() {
     	window.location.href = "managed_sites.php";
     });
 
-    $(".del-btn").unbind('click').click(function(e){
+    $(".del-btn").off('click').click(function(e){
 
 	e.preventDefault();
             
@@ -195,7 +195,7 @@ if(isManageEnabled != 'true'){
 	$('.module *').not(".radioswitch_cont, .radioswitch_cont *").addClass("disabled");
 	$(".module .radioswitch_cont:not(#managed_sites_switch)").radioswitch("doEnable", false);
 	$(".btn").prop("disabled", true);
-	$('.del-btn').unbind('click');
+	$('.del-btn').off('click');
 }
 
 $("#managed_sites_switch").change(function() {
@@ -205,7 +205,7 @@ $("#managed_sites_switch").change(function() {
 		$('.module *').not(".radioswitch_cont, .radioswitch_cont *").addClass("disabled");
 		$(".module .radioswitch_cont:not(#managed_sites_switch)").radioswitch("doEnable", false);
 		$(".btn").prop("disabled", true);
-		$('.del-btn').unbind("click");
+		$('.del-btn').off("click");
 	}
  	else {
  		$(".module *").not(".radioswitch_cont, .radioswitch_cont *").removeClass("disabled");

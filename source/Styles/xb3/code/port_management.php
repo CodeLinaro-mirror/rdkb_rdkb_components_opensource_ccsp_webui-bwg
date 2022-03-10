@@ -212,7 +212,7 @@ function onchangeRuleType(ruleType) {
 
 function initEvents() {
 	/* enable checkbox */
-	$('input[name=EnableRule]').unbind('click').click(function(){
+	$('input[name=EnableRule]').off('click').click(function(){
 		var that = this;
 		var isEnabling = $(this).prop("checked");
 		jConfirm('Are you sure you want to '+(isEnabling ? 'enable' : 'disable')+' this Port Management rule?',
@@ -227,7 +227,7 @@ function initEvents() {
 	});
 
 	/* delete button */
-	$('td.delete > a.btn').unbind('click').click(function(e){
+	$('td.delete > a.btn').off('click').click(function(e){
 		e.stopPropagation();
 		e.preventDefault();
 		if (!o_pmEnabled) {
@@ -246,17 +246,17 @@ function initEvents() {
 
 	/* add and edit button */
 	if (!o_pmEnabled) {
-		$('#add-service').unbind('click').click(function(e){
+		$('#add-service').off('click').click(function(e){
 			e.preventDefault();
 			e.stopPropagation();
 		});
-		$('td.edit > a.btn').unbind('click').click(function(e){
+		$('td.edit > a.btn').off('click').click(function(e){
 			e.preventDefault();
 			e.stopPropagation();
 		});
 	}
 	else if (o_ruleArray.length >= 64) {
-		$('#add-service').unbind('click').click(function(e){
+		$('#add-service').off('click').click(function(e){
 			e.preventDefault();
 			e.stopPropagation();
 			jAlert("There are already 64 rules, cannot add more!");
@@ -264,7 +264,7 @@ function initEvents() {
 	}
 
 	/* disable all */
-	$('#disableAll').unbind('click').click(function(){
+	$('#disableAll').off('click').click(function(){
 		var that = this;
 		var isDisabling = $(this).prop("checked");
 		jConfirm('Are you sure you want to '+(isDisabling ? 'disable <b>ALL</b>' : 'enable')+' Port Management rule?',
@@ -279,7 +279,7 @@ function initEvents() {
 	});
 
 	/* rule type */
-	$('#ruleType').unbind('change').change(function(){
+	$('#ruleType').off('change').change(function(){
 		var that = this;
 		var ruleType = $(this).val();
 		jConfirm('Are you sure you want to change Port Management to "'+$(this).children(':selected').text()+'"?',

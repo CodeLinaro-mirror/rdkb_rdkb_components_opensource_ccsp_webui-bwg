@@ -41,7 +41,7 @@ $(document).ready(function() {
 		// });
 	// });
 });
-$(window).load(function() {
+setTimeout(function() {
 	$.ajax({
 		type:"POST",
 		url:"actionHandler/ajaxSet_mta_sip_packet_log.php",
@@ -72,7 +72,7 @@ $(window).load(function() {
 			jHide();
 		}
 	});
-});
+}, 100);
 </script>
 
 <div id="content">

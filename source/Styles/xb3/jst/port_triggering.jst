@@ -56,7 +56,7 @@ var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 		title_off: "Disable port triggering",
 		state: <?% echo( ($PTEnable === "true" ? "true" : "false")); ?> ? "on" : "off"
 	});
-	$("a.confirm").unbind('click');
+	$("a.confirm").off('click');
 
 	function setupDeleteConfirmDialogs() {
         /*
@@ -94,7 +94,7 @@ var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	
 	var isUPTRDisabled = $("#pt_switch").radioswitch("getState").on === false;
 	if(isUPTRDisabled) { 
-		$("a.confirm").unbind('click');
+		$("a.confirm").off('click');
 		$('.module *').not(".radioswitch_cont, .radioswitch_cont *").addClass("disabled");
 		$("#port-triggering-items").prop("disabled",true).addClass("disabled");
 		$("a.btn").addClass("disabled").click(function(e){e.preventDefault();});
@@ -108,7 +108,7 @@ var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 		var UPTRStatus = $("#pt_switch").radioswitch("getState").on ? "Enabled" : "Disabled";
 		var isUPTRDisabled = $("#pt_switch").radioswitch("getState").on === false;
 		if(isUPTRDisabled) { 
-			$("a.confirm").unbind('click');
+			$("a.confirm").off('click');
 			$('.module *').not(".radioswitch_cont, .radioswitch_cont *").addClass("disabled");
 			$("#port-triggering-items").prop("disabled",true).addClass("disabled");
 			$("a.btn").addClass("disabled").click(function(e){e.preventDefault();});
@@ -144,7 +144,7 @@ var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 				}
 				else {
 					//$("#port-triggering-items").prop("disabled",false).removeClass("disabled");
-					//$("a.btn").removeClass("disabled").unbind('click');
+					//$("a.btn").removeClass("disabled").off('click');
 					//$("input[name='PortActive']").prop("disabled",false);
 					window.location.href="port_triggering.jst";
 				}*/

@@ -102,7 +102,7 @@
 		<!--Character Encoding-->
 		<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 
-		<script type="text/javascript" src="./cmn/js/lib/jquery-1.9.1.js"></script>
+		<script type="text/javascript" src="./cmn/js/lib/jquery-3.4.1.js"></script>
 		<script type="text/javascript" src="./cmn/js/lib/jquery-migrate-1.2.1.js"></script>
 		<script type="text/javascript" src="./cmn/js/lib/jquery.alerts.js"></script>
 		<script type="text/javascript" src="./cmn/js/lib/bootstrap.min.js"></script>
@@ -111,7 +111,7 @@
 	</head>
 	<body>
 	<script type="text/javascript">
-		$(window).load(function() {
+		$setTimeout(function() {
 			if(0 == "<?php echo $restoreStatus; ?>"){	//Need Reboot to restore the saved configuration.
 				var info = new Array("btn1", "Device");
 				var jsonInfo = '["' + info[0] + '","' + info[1]+ '"]';
@@ -130,7 +130,7 @@
 					}
 				});
 			}
-		});
+		}, 100);
 		function checkForRebooting() {
 			$.ajax({
 				type: "GET",

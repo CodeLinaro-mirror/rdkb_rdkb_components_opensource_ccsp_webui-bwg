@@ -47,7 +47,7 @@ $(document).ready(function() {
 		state: jsEnable ? "on" : "off"
 	});
 
-	$("a.confirm").unbind('click');
+	$("a.confirm").off('click');
 
 	function setupDeleteConfirmDialogs() {
 	/*
@@ -87,7 +87,7 @@ $(document).ready(function() {
 		var isUDNSDisabled = $("#ddns_switch").radioswitch("getState").on === false;
 
 		if(isUDNSDisabled) {
-			$("a.confirm").unbind('click');
+			$("a.confirm").off('click');
 			$('.module *').not(".radioswitch_cont, .radioswitch_cont *").addClass("disabled");
 			$("#DNS-items").prop("disabled",true).addClass("disabled");
 			$("a.btn").addClass("disabled").click(function(e){e.preventDefault();});
@@ -104,7 +104,7 @@ $(document).ready(function() {
 		var status = ($("#ddns_switch").radioswitch("getState").on ? "Enabled" : "Disabled");
 		var isUDNSDisabled = $("#ddns_switch").radioswitch("getState").on === false;
 		if(isUDNSDisabled){
-			$("a.confirm").unbind('click');
+			$("a.confirm").off('click');
 			$('.module *').not(".radioswitch_cont, .radioswitch_cont *").addClass("disabled");
 			$("#DNS-items").prop("disabled",true).addClass("disabled");
 			$("a.btn").addClass("disabled").click(function(e){e.preventDefault();});

@@ -101,7 +101,7 @@
 		<!--Character Encoding-->
 		<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 
-		<script type="text/javascript" src="./cmn/js/lib/jquery-1.9.1.js"></script>
+		<script type="text/javascript" src="./cmn/js/lib/jquery-3.4.1.js"></script>
 		<script type="text/javascript" src="./cmn/js/lib/jquery-migrate-1.2.1.js"></script>
 		<script type="text/javascript" src="./cmn/js/lib/jquery.alerts.js"></script>
 		<script type="text/javascript" src="./cmn/js/lib/bootstrap.min.js"></script>
@@ -110,7 +110,7 @@
 	</head>
 	<body>
 	<script type="text/javascript">
-		$(window).load(function() {
+		setTimeout(function() {
 			var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 			if(0 == <?% echo( $restoreStatus); ?>){	//Need Reboot to restore the saved configuration.
 				var info = ["btn1", "Device"];
@@ -131,7 +131,7 @@
 					}
 				});
 			}
-		});
+		}, 100);
 		function checkForRebooting() {
 			$.ajax({
 				type: "GET",

@@ -192,3 +192,17 @@ function isPrivate_Addr(ip_addr) {
         }
         return false;
 }
+
+jQuery.fn.toggleExt = function( state ) {
+	// ".toggle()" is deprecated, Extending jQuery with ".toggleExt()" as a workaround
+	// "return this" needed for other methods to be able to chain off of ".toggleExt()"
+	var bool = typeof state === "boolean";
+	return this.each(function() {
+		if ( bool ? state : !jQuery( this ).is(":visible") ) {
+			jQuery( this ).show();
+		} else {
+			jQuery( this ).hide();
+		}
+	});
+}
+

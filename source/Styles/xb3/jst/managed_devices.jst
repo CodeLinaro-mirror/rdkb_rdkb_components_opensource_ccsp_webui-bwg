@@ -81,7 +81,7 @@ $(document).ready(function() {
 		state: jsAllowAll ? "on" : "off"
 	});
 
-    $("a.confirm").unbind('click');
+    $("a.confirm").off('click');
 	
 	$(".btn").click(function (e) {
 		e.preventDefault();

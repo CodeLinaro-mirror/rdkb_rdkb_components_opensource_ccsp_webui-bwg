@@ -41,7 +41,7 @@ $(document).ready(function() {
 		// });
 	// });
 });
-$(window).load(function() {
+setTimeout(function() {
 	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	$.ajax({
 		type:"POST",
@@ -73,7 +73,7 @@ $(window).load(function() {
 			jHide();
 		}
 	});
-});
+}, 100);
 </script>
 
 <div id="content">
