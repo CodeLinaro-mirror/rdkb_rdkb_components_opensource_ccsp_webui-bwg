@@ -689,6 +689,7 @@ width: 80%;
 		if (isset($RemoteEndpointsV6[1])) $wlan_gw = $wlan_gw+"/"+$RemoteEndpointsV6[1];
 	
 		array_push($public_v, {
+			'security'              : encrypt_map($wifi_value["ModeEnabled"+$i], $wifi_value["EncryptionMethod"+$i]),
 			'ssid_id'		: $i,
 			'ssid_enable'	: (typeof($wifi_value["Status"+$i])=="undefined") ? false :$wifi_value["Status"+$i],
 			'ssid_name'		: htmlspecialchars($wifi_value["SSID"+$i], ENT_NOQUOTES, 'UTF-8'),
@@ -697,8 +698,7 @@ width: 80%;
 			'wlan_gw'		: $wlan_gw,
 			'radio_mode'	: strtoupper(php_getstr("Device.WiFi.Radio."+$freq_id+".OperatingStandards")),
 			'radio_freq'	: ("1"==$freq_id) ? "2.4" : "5",
-			'client_cnt'	: (typeof($wifi_value["NumberOfEntries"+$i])=="undefined") ? 0 :$wifi_value["NumberOfEntries"+$i],
-			'security'		: encrypt_map($wifi_value["ModeEnabled"+$i], $wifi_value["EncryptionMethod"+$i])
+			'client_cnt'	: (typeof($wifi_value["NumberOfEntries"+$i])=="undefined") ? 0 :$wifi_value["NumberOfEntries"+$i]
 		}/*p2j-array*/);
 	}
 	$wlan_max_len = 28;
