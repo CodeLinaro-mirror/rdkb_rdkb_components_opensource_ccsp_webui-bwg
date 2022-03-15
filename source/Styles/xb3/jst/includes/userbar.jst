@@ -29,7 +29,7 @@
 	$battery_class = $_SESSION['battery_class'];
 	$sta_inet = $_SESSION['sta_inet'];
 	$sta_wifi = $_SESSION['sta_wifi'];
-	$sta_moca = $_SESSION['sta_moca'];
+	//$sta_moca = $_SESSION['sta_moca'];
 	$sta_fire = $_SESSION['sta_fire'];
 
 ?>
@@ -147,6 +147,10 @@ setTimeout(function() {
 
 <ul id="status">
 	<?%
+	echo( '<li id="sta_batt" class="battery first-child"><div class="sprite_cont"><span class="'+$battery_class+'" ><img src="./cmn/img/icn_battery.png"  alt="Battery icon" title="Battery icon" /></span></div><a role="toolbar" href="javascript: void(0);" tabindex="0">'+$sta_batt+'%</a>\
+	 <!-- NOTE: When this value changes JS will set the battery icon -->\
+	</li>');
+
 	if ("true"==$sta_inet) {
 		echo( '<li id="sta_inet" class="internet"><span class="value on-off sprite_cont"><img src="./cmn/img/icn_on_off.png" alt="Internet Online" /></span><a href="javascript: void(0);" tabindex="0">Internet<div class="tooltip">Loading...</div></a></li>');
 	} else {
@@ -158,12 +162,13 @@ setTimeout(function() {
 	} else {
 		echo( '<li id="sta_wifi" class="wifi off"><span class="value on-off sprite_cont"><img src="./cmn/img/icn_on_off.png" alt="WiFi Offline" /></span><a href="javascript: void(0);" tabindex="0">Wi-Fi<div class="tooltip">Loading...</div></a></li>');
 	}
-	
+	//  NO MOCA for TCCBR
+	/*
 	if ("true"==$sta_moca) {
 		echo( '<li id="sta_moca" class="MoCA"><span class="value on-off sprite_cont"><img src="./cmn/img/icn_on_off.png" alt="MoCA Online" /></span><a href="javascript: void(0);" tabindex="0">MoCA<div class="tooltip">Loading...</div></a></li>');
 	} else {
 		echo( '<li id="sta_moca" class="MoCA off"><span class="value on-off sprite_cont"><img src="./cmn/img/icn_on_off.png" alt="MoCA Offline" /></span><a href="javascript: void(0);" tabindex="0">MoCA<div class="tooltip">Loading...</div></a></li>');
-	}
+	}*/
 	
 	/*if ("true"==$sta_dect) {
 		echo( '<li id="sta_dect" class="DECT"><span class="value on-off sprite_cont"><img src="./cmn/img/icn_on_off.png" alt="DECT Online" /></span><a href="javascript: void(0);" tabindex="0">DECT<div class="tooltip">Loading...</div></a></li>');

@@ -73,7 +73,7 @@
   {
     if ("Enabled" == $_SESSION["psmMode"])
     {
-      if ((strstr($root, "WiFi")) || (strstr($root, "MoCA"))){
+      if (strstr($root, "WiFi")){
           for($i in $params) { $key=$params[$i];/*p2j-foreach*/
             $params[$key.toString()] = "";
           }
@@ -168,9 +168,9 @@ $(document).ready(function() {
 
 	if("Enabled"=="<?% echo( $_SESSION["psmMode"]); ?>") {
 		$(".wifi_section").remove();
-		$(".moca_section").remove();
+		//$(".moca_section").remove();
 		$(".wifi_text").show();
-		$(".moca_text").show();
+		//$(".moca_text").show();
 	}
 
   /** tweack ipv6 address field according to its length **/
@@ -214,7 +214,7 @@ width: 80%;
 	<h1>Gateway > Connection > Status</h1>
 	<div id="educational-tip">
 			<p class="tip">View information about your network connections.</p>
-			<p class="hidden">View and manage the settings for your local IP, Wi-Fi, MoCA and Comcast networks.</p>
+			<p class="hidden">View and manage the settings for your local IP, Wi-Fi and Comcast networks.</p>
 	</div>
    <?%
             if($ForceDisable == "true") {
@@ -399,7 +399,7 @@ width: 80%;
                 </span>
         </div>
     </div><!-- end .module Comcast network-->
- 
+<!-- 
     <div class="module forms block moca_section" style="position:relative;top:7px;right:0px;">
             <h2>MoCA</h2>
             <p class="button"><a tabindex='0' href="moca.jst" class="btn">Edit</a></p>
@@ -511,7 +511,8 @@ width: 80%;
                <?% echo( php_getstr("Device.MoCA.Interface.1.X_CISCO_COM_NumberOfConnectedClients")); ?>
               </span>
             </div>
-    </div><!-- end .module MoCA -->
+    </div>
+    -->
   </div>
 
   <div style="width:355px;float:left;position:relative;left:5px;" class="wifi_section"><!-- contain private and public Wi-Fi -->
@@ -732,12 +733,12 @@ width: 80%;
 		<h2>No Wi-Fi information available</h2>
 		<strong>Gateway operating in battery mode.</strong>
 	</div> <!-- end .module -->	
-
+	<!--
 	<div class="module forms block moca_text" style="display: none;">
 		<h2>No MoCA information available</h2>
 		<strong>Gateway operating in battery mode.</strong>
-	</div> <!-- end .module -->	  
-
+	</div>  
+	-->
 </div><!-- end #content -->
 
 

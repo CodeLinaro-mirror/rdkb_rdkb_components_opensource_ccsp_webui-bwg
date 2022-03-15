@@ -77,26 +77,27 @@ else
 			}
 		}	
 	}
-	$sta_moca = "";
-	if("Disabled"==$_SESSION["psmMode"]) { 
-		$sta_moca_enabled = getStr("Device.MoCA.Interface.1.Enable");
-		$sta_moca_status = getStr("Device.MoCA.Interface.1.Status");
-		$sta_moca = (($sta_moca_enabled=="true")&&(strtolower($sta_moca_status)=="up")) ? "true" : "false";
-	}
+	//$sta_moca = "";
+	//if("Disabled"==$_SESSION["psmMode"]) { 
+	//	$sta_moca_enabled = getStr("Device.MoCA.Interface.1.Enable");
+	//	$sta_moca_status = getStr("Device.MoCA.Interface.1.Status");
+	//	$sta_moca = (($sta_moca_enabled=="true")&&(strtolower($sta_moca_status)=="up")) ? "true" : "false";
+	//}
         $sta_dect = "";
 	$sta_fire = "";
 	$sta_dect = getStr("Device.X_CISCO_COM_MTA.Dect.Enable");
 	$sta_fire = getStr("Device.X_CISCO_COM_Security.Firewall.FirewallLevel");
 	
 	$arConfig = {
-		"target" : "sta_inet,sta_wifi,sta_moca,sta_fire",
-		"status" : $sta_inet+","+$sta_wifi+","+$sta_moca+","+$sta_fire
+		"target" : "sta_inet,sta_wifi,sta_fire",
+		"status" : $sta_inet+","+$sta_wifi+","+$sta_fire
 	};
+
 	//to update main status
 	$mainStatus = [$sta_inet,$sta_wifi,$sta_moca,$sta_fire,$sta_batt,$battery_class]/*p2j-array*/;
 	$_SESSION['sta_inet'] = $sta_inet;
 	$_SESSION['sta_wifi'] = $sta_wifi;
-	$_SESSION['sta_moca'] = $sta_moca;
+	//$_SESSION['sta_moca'] = $sta_moca;
 	$_SESSION['sta_fire'] = $sta_fire;
 	$_SESSION['sta_batt'] = $sta_batt;
 	$_SESSION['battery_class'] = $battery_class;
@@ -422,17 +423,18 @@ function popUp(URL) {
 				} else {
 					echo( "<div class=\"form-row odd off\"><span class=\"on-off sprite_cont\"><img src=\"./cmn/img/icn_on_off.png\" alt='WiFi Off' /></span> <span class=\"readonlyLabel\">Wi-Fi</span></div>");
 				}
-
+				//  NO MOCA for TCCBR
+				/*
 				if ($sta_moca == "true") {
 					echo( "<div class=\"form-row\"><span class=\"on-off sprite_cont\"><img src=\"./cmn/img/icn_on_off.png\" alt='MoCA On' /></span> <span class=\"readonlyLabel\">MoCA</span></div>");
 				} else {
 					echo( "<div class=\"form-row off\"><span class=\"on-off sprite_cont\"><img src=\"./cmn/img/icn_on_off.png\" alt='MoCA Off' /></span> <span class=\"readonlyLabel\">MoCA</span></div>");
-				}
+				}*/
 			}
 			else {
 				echo( "<div class=\"form-row off\"><span class=\"on-off sprite_cont\"><img src=\"./cmn/img/icn_on_off.png\" alt='Ethernet Off' /></span> <span class=\"readonlyLabel\">Ethernet</span></div>");
 				echo( "<div class=\"form-row odd off\"><span class=\"on-off sprite_cont\"><img src=\"./cmn/img/icn_on_off.png\" alt='WiFi Off' /></span> <span class=\"readonlyLabel\">Wi-Fi</span></div>");
-				echo( "<div class=\"form-row off\"><span class=\"on-off sprite_cont\"><img src=\"./cmn/img/icn_on_off.png\" alt='MoCA Off' /></span> <span class=\"readonlyLabel\">MoCA</span></div>");
+				//echo( "<div class=\"form-row off\"><span class=\"on-off sprite_cont\"><img src=\"./cmn/img/icn_on_off.png\" alt='MoCA Off' /></span> <span class=\"readonlyLabel\">MoCA</span></div>");
 			}
 			?>
 			<div class="form-row odd">

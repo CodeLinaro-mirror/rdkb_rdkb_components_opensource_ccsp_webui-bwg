@@ -17,7 +17,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 ##########################################################################
-#WEBGUI_SRC=/fss/gw/usr/www/html.tar.bz2
+#WEBGUI_SRC=/fss/gw/usr/www2/html.tar.bz2
 #WEBGUI_DEST=/var/www
 
 #if test -f "$WEBGUI_SRC"
@@ -42,6 +42,20 @@ if [ -z $1 ] && [ ! -f /tmp/webuifwbundle ]; then
     fi
 fi
 
+if [ -d /nvram/certs ]; then
+    if [ ! -f /usr/bin/GetConfigFile ];then
+        echo "Error: GetConfigFile Not Found"
+        exit 127
+    fi
+    mkdir -p /tmp/.webui/
+    ID="/tmp/trpfizyanrln"
+    GetConfigFile $ID
+    cp /nvram/certs/myrouter.io.cert.pem /tmp/.webui/
+    #lighttpd expects file with key and pem
+    cat /tmp/.webui/myrouter.io.cert.pem >> $ID
+fi
+
+
 # start lighttpd
 source /etc/utopia/service.d/log_capture_path.sh
 source /fss/gw/etc/utopia/service.d/log_env_var.sh
@@ -56,63 +70,6 @@ LIGHTTPD_PID=`pidof lighttpd`
 if [ "$LIGHTTPD_PID" != "" ]; then
 	/bin/kill $LIGHTTPD_PID
 fi
-
-HTTP_ADMIN_PORT=`syscfg get http_admin_port`
-HTTP_PORT=`syscfg get mgmt_wan_httpport`
-HTTP_PORT_ERT=`syscfg get mgmt_wan_httpport_ert`
-HTTPS_PORT=`syscfg get mgmt_wan_httpsport`
-BRIDGE_MODE=`syscfg get bridge_mode`
-
-if [ "$BRIDGE_MODE" != "0" ]; then
-    INTERFACE="lan0"
-else
-    INTERFACE="brlan0"
-fi
-
-
-cp /etc/lighttpd.conf /var
-#sed -i "s/^server.port.*/server.port = $HTTP_PORT/" /var/lighttpd.conf
-#sed -i "s#^\$SERVER\[.*\].*#\$SERVER[\"socket\"] == \":$HTTPS_PORT\" {#" /var/lighttpd.conf
-
-HTTP_SECURITY_HEADER_ENABLE=`syscfg get HTTPSecurityHeaderEnable`
-
-if [ "$HTTP_SECURITY_HEADER_ENABLE" = "true" ]; then
-    echo "setenv.add-response-header = ("  >> /var/lighttpd.conf
-    echo "    \"X-Frame-Options\" => \"deny\","  >> /var/lighttpd.conf
-    echo "    \"X-XSS-Protection\" => \"1; mode=block\","  >> /var/lighttpd.conf
-    echo "    \"X-Content-Type-Options\" => \"nosniff\","  >> /var/lighttpd.conf
-    echo "    \"Strict-Transport-Security\" => \"max-age=15768000; includeSubdomains\"," >> /var/lighttpd.conf
-    echo "    \"Pragma\" => \"no-cache\"," >> /var/lighttpd.conf
-    echo "    \"Cache-Control\" => \"no-store, no-cache, must-revalidate\"," >> /var/lighttpd.conf
-    echo "    \"Content-Security-Policy\" => \"default-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' 'unsafe-eval'; frame-src 'self' 'unsafe-inline' 'unsafe-eval'; font-src 'self' 'unsafe-inline' 'unsafe-eval'; form-action 'self' 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src 'self'; connect-src 'self'; object-src 'none'; media-src 'none'; script-nonce 'none'; plugin-types 'none'; reflected-xss 'none'; report-uri 'none';\","  >> /var/lighttpd.conf
-    echo ")"  >> /var/lighttpd.conf
-    echo "#sandbox 'allow-same-origin allow-scripts allow-popups allow-forms';"  >> /var/lighttpd.conf
-fi
-
-echo "server.port = $HTTP_ADMIN_PORT" >> /var/lighttpd.conf
-echo "server.bind = \"$INTERFACE\"" >> /var/lighttpd.conf
-echo "\$SERVER[\"socket\"] == \"wan0:80\" { server.use-ipv6 = \"enable\" }" >> /var/lighttpd.conf
-
-if [ "x$HTTP_PORT_ERT" != "x" ] && [ $HTTP_PORT_ERT -ne 0 ] && [ "$HTTP_PORT_ERT" -ge 1025 ] && [ "$HTTP_PORT_ERT" -le 65535 ];then
-    echo "\$SERVER[\"socket\"] == \"erouter0:$HTTP_PORT_ERT\" { server.use-ipv6 = \"enable\" }" >> /var/lighttpd.conf
-else
-    echo "\$SERVER[\"socket\"] == \"erouter0:$HTTP_PORT\" { server.use-ipv6 = \"enable\" }" >> /var/lighttpd.conf
-fi
-
-echo "\$SERVER[\"socket\"] == \"$INTERFACE:443\" { server.use-ipv6 = \"enable\" ssl.engine = \"enable\" ssl.pemfile = \"/etc/server.pem\" }" >> /var/lighttpd.conf
-echo "\$SERVER[\"socket\"] == \"wan0:443\" { server.use-ipv6 = \"enable\" ssl.engine = \"enable\" ssl.pemfile = \"/etc/server.pem\" }" >> /var/lighttpd.conf
-if [ $HTTPS_PORT -ne 0 ] && [ "$HTTPS_PORT" -ge 1025 ] && [ "$HTTPS_PORT" -le 65535 ]
-then
-    echo "\$SERVER[\"socket\"] == \"erouter0:$HTTPS_PORT\" { server.use-ipv6 = \"enable\" ssl.engine = \"enable\" ssl.pemfile = \"/etc/server.pem\" }" >> /var/lighttpd.conf
-else
-    # When the httpsport is set to NULL. Always put default value into database.
-    syscfg set mgmt_wan_httpsport 8081
-    syscfg commit
-    HTTPS_PORT=`syscfg get mgmt_wan_httpsport`
-    echo "\$SERVER[\"socket\"] == \"erouter0:$HTTPS_PORT\" { server.use-ipv6 = \"enable\" ssl.engine = \"enable\" ssl.pemfile = \"/etc/server.pem\" }" >> /var/lighttpd.conf
-fi
-
- 
 WIFIUNCONFIGURED=`syscfg get redirection_flag`
 SET_CONFIGURE_FLAG=`psmcli get eRT.com.cisco.spvtg.ccsp.Device.WiFi.NotifyWiFiChanges`
 
@@ -163,17 +120,9 @@ then
 fi		
 
 
-#echo "\$SERVER[\"socket\"] == \"$INTERFACE:10443\" { server.use-ipv6 = \"enable\" ssl.engine = \"enable\" ssl.pemfile = \"/etc/server.pem\" server.document-root = \"/fss/gw/usr/walled_garden/parcon/siteblk\" server.error-handler-404 = \"/index.php\" }" >> /var/lighttpd.conf
-#echo "\$SERVER[\"socket\"] == \"$INTERFACE:18080\" { server.use-ipv6 = \"enable\"  server.document-root = \"/fss/gw/usr/walled_garden/parcon/siteblk\" server.error-handler-404 = \"/index.php\" }" >> /var/lighttpd.conf
-
-LOG_PATH_OLD="/var/tmp/logs/"
-
-if [ "$LOG_PATH_OLD" != "$LOG_PATH" ]
-then
-	sed -i "s|${LOG_PATH_OLD}|${LOG_PATH}|g" /var/lighttpd.conf
-fi
-
-LD_LIBRARY_PATH=/fss/gw/usr/ccsp:$LD_LIBRARY_PATH lighttpd -f /var/lighttpd.conf
+LD_LIBRARY_PATH=/fss/gw/usr/ccsp:$LD_LIBRARY_PATH lighttpd -f /etc/lighttpd.conf
 
 echo "WEBGUI : Set event"
 sysevent set webserver started
+rm -rf /tmp/.webui
+rm $ID

@@ -321,7 +321,7 @@ function create_session(){
 			sleep(1);
 			$passVal= getStr("Device.Users.User.2.X_RDKCENTRAL-COM_ComparePassword");
 			//$curPwd2 = getStr("Device.Users.User.2.X_CISCO_COM_Password");
-			if ( !innerIP($client_ip) && (if_type($server_ip)!="rg_ip") && (checkCusadminAccess($server_ip)!="rm_ip") )
+			if ( !innerIP($client_ip) && (if_type($server_ip)!="rg_ip") && (if_type($server_ip)!="remote_ip") )
 			{
 				if($passLockEnable == "true"){
 					
@@ -471,7 +471,10 @@ function create_session(){
 		$bin = exec("which ifconfig");
 		$xbin=$bin[0].replace(/ /g,'').replace(/\n/g,'');
 		exec('grep -a container=lxc /proc/1/environ', $lxc_check, $status);//use eth0 if webserver is running in lxc
-		if (0==$status && $_POST["username"] == "admin") {
+		$bridge_mode = getStr("Device.X_CISCO_COM_DeviceControl.LanManagementEntry.1.LanMode");
+		if ($bridge_mode != 'router')
+			$out = exec($xbin+" lan0");
+		else if (0==$status && $_POST["username"] == "admin") {
 			$out = exec($xbin+" eth0");
 		} else {
 			$out = exec($xbin+" brlan0");
@@ -531,19 +534,38 @@ function create_session(){
 		var $tmp;
 		$lxc_check = [];
 		$status = 1;
-		$lan_ip	= get_ips("brlan0");
+		// $lan_ip	= get_ips("brlan0");
 		exec('grep -a container=lxc /proc/1/environ', $lxc_check, $status);//use eth0 if webserver is running in lxc
 		if (0==$status) {
 			$cm_ip  = get_ips("eth0");
 		} else {
-			$cm_ip  = get_ips("wan0");
+			$cm_ip  = get_ips("privbr");
 		}
-    		$ip_addr = parseIP($ip_addr);
+		$remote_ip      = get_ips("erouter0");
+		$server_port = $_SERVER["SERVER_PORT"];
+		 $bridge_mode = getStr("Device.X_CISCO_COM_DeviceControl.LanManagementEntry.1.LanMode");
+		 if ($bridge_mode != 'router')
+			 $lan_ip = get_ips("lan0");
+		 else
+			 $lan_ip = get_ips("brlan0");
+
+		$ip_addr = parseIP($ip_addr);
 		if (in_array($ip_addr, $lan_ip)){
 			return "lan_ip";
 		}
 		else if (in_array($ip_addr, $cm_ip)){
 			return "cm_ip";
+		}
+		else if (in_array($ip_addr, $remote_ip)){
+			if (strpos($ip_addr, ':') !== false && ($server_port == '80' || $server_port == '443')) {
+				return "remote_ip";
+			}
+			else if (strpos($ip_addr, '.') !== false && ($server_port == '8080' || $server_port == '8181')) {
+				return "remote_ip";
+			}
+			else{
+				return "rg_ip";
+			}
 		}
 		else{
 			return "rg_ip";
