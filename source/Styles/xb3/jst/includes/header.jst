@@ -42,6 +42,8 @@ csrfProtector.init();
 	$url = str_replace("]","",$url);
 	$webuiEnabled = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.WebUI.Enable");
 	$webuiIsEnabled = "true";
+	$RemoteMgt = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.WebUIRemoteMgtOption.Enable");
+	$https_mode = getStr("Device.UserInterface.X_CISCO_COM_RemoteAccess.HttpsEnable");
 	if(!strcmp($url, $Wan_IPv4) || (inet_pton($url) == inet_pton($Wan_IPv6))){
         	$isMSO  = true;
 	}
@@ -206,6 +208,12 @@ csrfProtector.init();
 				echo(( '<script type="text/javascript"> alert("Access Denied!"); window.history.back(); </script>'));
 				exit(0);	
 			}
+		}
+	}
+	if ($RemoteMgt == "false" && $https_mode == "false" && (!isset($_SESSION['rm']) || typeof($_SESSION['rm']) == "undefined" || $_SESSION['rm'] == false)) {
+		if (strstr($_SERVER['SCRIPT_FILENAME'], 'remote_management.jst')) {
+			echo(( '<script type="text/javascript"> window.history.back(); </script>'));
+			exit(0);
 		}
 	}
 	/* demo flag in session */

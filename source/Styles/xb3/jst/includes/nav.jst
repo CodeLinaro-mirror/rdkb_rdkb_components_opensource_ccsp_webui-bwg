@@ -50,6 +50,11 @@ $static_routing		= true;
 $device_discovery	= true;
 $wan_static			= true;//for mso only
 $WAN_TYPE               = "not_epon";
+$RemoteMgt = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.WebUIRemoteMgtOption.Enable");
+$https_mode = getStr("Device.UserInterface.X_CISCO_COM_RemoteAccess.HttpsEnable");
+if($https_mode == "true") {
+	$_SESSION['rm'] = false;
+}
 $devicemodel = []/*p2j-array*/;
 /*exec ("dmcli eRT getv Device.IP.Diagnostics.X_RDKCENTRAL-COM_PingTest.DeviceModel | grep string", $devicemodel);
 var $i;
@@ -98,7 +103,6 @@ else if (isset($_SESSION['loginuser']) && $_SESSION['loginuser'] == 'admin') {
 	$dynamic_dns 		= false;
 	$password_change	= true;
 }
-
 /*
  * generate menu and submenu accroding to above configuration
  */
@@ -173,13 +177,28 @@ echo( '</li>');
 
 if($advanced_tab) {
 echo( '<li class="nav-advanced">');
-	if ($_SESSION["lanMode"] != "router") echo( '<a role="menuitem"  title="click to toggle sub menu"  class="top-level" href="remote_management.jst">Advanced</a>');
-		else echo( '<a role="menuitem"  title="click to toggle sub menu"  class="top-level" href="port_forwarding.jst">Advanced</a>');
+	if ($_SESSION["lanMode"] != "router") {
+		if ($RemoteMgt == "false" && $https_mode == "false" && ($_SESSION['rm'] == false || typeof($_SESSION['rm']) == "undefined"))  echo ('');
+		else echo( '<a role="menuitem"  title="click to toggle sub menu"  class="top-level" href="remote_management.jst">Advanced</a>');
+	}
+	else {
+		echo( '<a role="menuitem"  title="click to toggle sub menu"  class="top-level" href="port_forwarding.jst">Advanced</a>');
+	}
 	echo( '<ul>');
 	if($port_forwarding) echo( '<li class="nav-port-forwarding"><a role="menuitem"  href="port_forwarding.jst">Port Forwarding</a></li>');
 	if($port_triggering) echo( '<li class="nav-port-triggering"><a role="menuitem"  href="port_triggering.jst">Port Triggering</a></li>');
 	if($port_management) echo( '<li class="nav-port-management"><a role="menuitem"  href="port_management.jst">Port Management</a></li>');
-		if($remote_management) echo( '<li class="nav-remote-management"><a role="menuitem"  href="remote_management.jst">Remote Management</a></li>');
+		if($remote_management){
+			if ($RemoteMgt == "false" && $https_mode == "false"){
+				if ($_SESSION['rm'] == false || typeof($_SESSION['rm']) == "undefined")
+					echo('');
+				else
+					echo( '<li class="nav-remote-management"><a role="menuitem"  href="remote_management.jst">Remote Management</a></li>');
+			}
+			else {
+				echo( '<li class="nav-remote-management"><a role="menuitem"  href="remote_management.jst">Remote Management</a></li>');
+			}
+		}
 	echo( '<!--li class="nav-qos1"><a role="menuitem"  href="qos1.jst">QoS</a></li-->');
 	if($dmz) echo( '<li class="nav-dmz"><a role="menuitem"  href="dmz.jst">DMZ</a></li>');
 	if($nat) echo( '<li class="nav-nat"><a role="menuitem"  href="nat.jst">NAT</a></li>');
