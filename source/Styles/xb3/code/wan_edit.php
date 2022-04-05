@@ -165,7 +165,11 @@ function onsave() {
 		postData.mask = $('#mask_1').val() + '.' +
 						$('#mask_2').val() + '.' +
 						$('#mask_3').val() + '.' +
-						$('#mask_4').val();
+						$('#mask_4').val();         
+                if(isPrivate_Addr(postData.ip)) {
+		jAlert("Failure,IP address is within the private IP range.");
+		return;
+		}
 		postData.enable = true;
 		if (o_id === null) {
 			/* this is an adding */

@@ -264,10 +264,13 @@ function onsave(event) {
 	var staticDnsEnabled = $('#manual_dns_enable').is(':checked');
 	var natDisable = $('#nat_disable').is(':checked');
 	var natDhcp = $('#nat_dhcp').is(':checked:enabled');
-
+              
 	var msg = "";
 	pattern=/^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
 	if(wanMode != "DHCP") {
+		if(isPrivate_Addr(wanStaticIP)){
+                      msg+="The Ip address is within the private IP range.\n";
+        	}
 		/* validate manual IP address */
 		if(pattern.test(wanStaticIP) == false)
 			msg+="The IP Address is invalid.\n";

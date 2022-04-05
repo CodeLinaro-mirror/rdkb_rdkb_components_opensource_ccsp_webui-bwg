@@ -262,6 +262,9 @@ function onsave(event) {
 	pattern=/^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
 	if(wanMode != "DHCP") {
 		/* validate manual IP address */
+                if(isPrivate_Addr(wanStaticIP)) {
+                      msg+="The Ip address is within the private IP range.\n";
+                }
 		if(pattern.test(wanStaticIP) == false)
 			msg+="The IP Address is invalid.\n";
 

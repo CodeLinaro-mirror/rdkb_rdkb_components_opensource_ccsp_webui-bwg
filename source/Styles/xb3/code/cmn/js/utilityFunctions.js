@@ -185,3 +185,10 @@ function htmlspecialchars_js(text) {
 	};
 	return text.replace(/[&<>"']/g, function(m) { return mapping[m]; });
 }
+function isPrivate_Addr(ip_addr) {
+	var ipSplit = ip_addr.split(".");
+	if((ipSplit[0]==0) || (ipSplit[0]==10) || ((ipSplit[0]==172) && (ipSplit[1]>=16 && ipSplit[1]<=31)) || (ipSplit[0]==127) || ((ipSplit[0]==192) && (ipSplit[1]==168))) {
+            return true;
+        }
+        return false;
+}

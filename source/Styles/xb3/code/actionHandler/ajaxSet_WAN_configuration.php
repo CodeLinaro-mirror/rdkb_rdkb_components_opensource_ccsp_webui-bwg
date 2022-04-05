@@ -106,6 +106,10 @@ $natDhcp = getInfo('natDhcp', $wanInfo);
 
 if (strcasecmp("TrueStatic", $wanMode) == 0) {
 	/* True Static IP mode */
+        if(isPrivate_Addr($wanStaticIP)) {
+            $result="Invalid Ip";
+            handleConfError($result);
+        }else{
 	setStr("Device.X_CISCO_COM_TrueStaticIP.Enable", "true", false);
     setStr("Device.X_CISCO_COM_TrueStaticIP.IPAddress", $wanStaticIP, false);
     setStr("Device.X_CISCO_COM_TrueStaticIP.SubnetMask", $wanSubnetMask, true);
@@ -114,6 +118,7 @@ if (strcasecmp("TrueStatic", $wanMode) == 0) {
 		$natDisable === 'false' ? 'true' : 'false', false);
 	setStr('Device.X_CISCO_COM_DeviceControl.LanManagementEntry.1.LanNaptOnDhcp',
 		$natDhcp === 'true' ? 'true' : 'false', true);
+        }
 }
 else {
 	/* DHCP mode */

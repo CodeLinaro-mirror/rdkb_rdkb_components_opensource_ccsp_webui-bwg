@@ -64,9 +64,15 @@ try {
 		|| (($opType === 'enable' || $opType === 'disable') && !isset($id))) {
 		throw new Exception('Parameters are incompleted');
 	}
-
+        $exp = "/^(((128|192|224|240|248|252|254)\.0\.0\.0)|(255\.(0|128|192|224|240|248|252|254)\.0\.0)|(255\.255\.(0|128|192|224|240|248|252|254)\.0)|(255\.255\.255\.(0|128|192|224|240|248|252|254)))$/";
 	if ($opType === 'edit') {
 		/* editing a subnet */
+                if(isPrivate_Addr($publicIp)) {
+			throw new Exception('The IP address is within the private IP range.');
+		}
+		if(!preg_match($exp, $subnetMask)) {
+			throw new Exception('subnetmask is not valid');
+		}
 		if (!setStr("Device.X_CISCO_COM_TrueStaticIP.AdditionalSubnet.$id.IPAddress", $publicIp, false)
 			|| !setStr("Device.X_CISCO_COM_TrueStaticIP.AdditionalSubnet.$id.SubnetMask", $subnetMask, false)
 			|| !setStr("Device.X_CISCO_COM_TrueStaticIP.AdditionalSubnet.$id.Enable", $enable, true)) {
@@ -75,6 +81,12 @@ try {
 	}
 	else if ($opType === 'add'){
 		/* try to add an entry */
+                if(isPrivate_Addr($publicIp)) {
+			throw new Exception('The IP address is within the private IP range.');
+                }
+		if(!preg_match($exp, $subnetMask)) {
+                        throw new Exception('subnetmask is not valid');
+                }
 		$addId = addTblObj("Device.X_CISCO_COM_TrueStaticIP.AdditionalSubnet.");
 		//$addId = 3;
 		if ($addId == 0) {
