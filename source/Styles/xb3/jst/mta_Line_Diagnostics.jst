@@ -31,7 +31,6 @@
 <script type="text/javascript">
 $(document).ready(function() {
 comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line-diagnostics");
-        var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	$("#start_diagnostics1").click(function(){
 	
 		var isTest1	= true;
@@ -42,9 +41,9 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
 		document.getElementById('line1re').value	= "InProgress";
 		
 		jProgress('Check telephony line status, please wait...', 60);
-		$.post(
+		$.get(
 			"actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
-			{"get_status1":"true","csrfp_token": token},
+			{"get_status1":"true"},
 			function(msg)
 			{
 				jHide();
@@ -55,9 +54,9 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
 					, function(ret){
 						if(ret){
 							jProgress('This may take several seconds...', 60);
-							$.post(
+							$.get(
 								"actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
-								{"start_diagnostics1":"true","csrfp_token": token},
+								{"start_diagnostics1":"true"},
 								function(msg)
 								{            
 									document.getElementById('line1hp').value	= msg.line1hp;
@@ -74,9 +73,9 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
 				}
 				else{
 					jProgress('This may take several seconds...', 60);
-					$.post(
+					$.get(
 						"actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
-						{"start_diagnostics1":"true","csrfp_token": token},
+						{"start_diagnostics1":"true"},
 						function(msg)
 						{            
 							document.getElementById('line1hp').value	= msg.line1hp;
@@ -102,9 +101,9 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
 		document.getElementById('line2re').value	= "InProgress";
 		
 		jProgress('Check telephony line status, please wait...', 60);
-		$.post(
+		$.get(
 			"actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
-			{"get_status2":"true","csrfp_token": token},
+			{"get_status2":"true"},
 			function(msg)
 			{
 				jHide();
@@ -115,9 +114,9 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
 					, function(ret){
 						if(ret){
 							jProgress('This may take several seconds...', 60);
-							$.post(
+							$.get(
 								"actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
-								{"start_diagnostics2":"true","csrfp_token": token},
+								{"start_diagnostics2":"true"},
 								function(msg)
 								{            
 									document.getElementById('line2hp').value	= msg.line2hp;
@@ -134,9 +133,9 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
 				}
 				else{
 					jProgress('This may take several seconds...', 60);
-					$.post(
+					$.get(
 						"actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
-						{"start_diagnostics2":"true","csrfp_token": token},
+						{"start_diagnostics2":"true"},
 						function(msg)
 						{            
 							document.getElementById('line2hp').value	= msg.line2hp;
@@ -160,7 +159,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                 document.getElementById('line3roh').value       = "InProgress";
                 document.getElementById('line3re').value        = "InProgress";
                 jProgress('Check telephony line status, please wait...', 60);
-                $.post(
+                $.get(
                         "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                         {"get_status3":"true"},
                         function(msg)
@@ -174,7 +173,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                                         , function(ret){
                                                 if(ret){
                                                         jProgress('This may take several seconds...', 60);
-                                                        $.post(
+                                                        $.get(
                                                                 "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                                                                 {"start_diagnostics3":"true"},
                                                                 function(msg)
@@ -193,7 +192,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                                 }
                                 else{
                                         jProgress('This may take several seconds...', 60);
-                                        $.post(
+                                        $.get(
                                                 "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                                                 {"start_diagnostics3":"true"},
                                                 function(msg)
@@ -219,7 +218,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                 document.getElementById('line4roh').value       = "InProgress";
                 document.getElementById('line4re').value        = "InProgress";
                 jProgress('Check telephony line status, please wait...', 60);
-                $.post(
+                $.get(
                         "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                         {"get_status4":"true"},
                         function(msg)
@@ -233,7 +232,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                                         , function(ret){
                                                 if(ret){
                                                         jProgress('This may take several seconds...', 60);
-                                                        $.post(
+                                                        $.get(
                                                                 "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                                                                 {"start_diagnostics4":"true"},
                                                                 function(msg)
@@ -252,7 +251,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                                 }
                                 else{
                                         jProgress('This may take several seconds...', 60);
-                                        $.post(
+                                        $.get(
                                                 "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                                                 {"start_diagnostics4":"true"},
                                                 function(msg)
@@ -278,7 +277,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                 document.getElementById('line5roh').value       = "InProgress";
                 document.getElementById('line5re').value        = "InProgress";
                 jProgress('Check telephony line status, please wait...', 60);
-                $.post(
+                $.get(
                         "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                         {"get_status5":"true"},
                         function(msg)
@@ -292,7 +291,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                                         , function(ret){
                                                 if(ret){
                                                         jProgress('This may take several seconds...', 60);
-                                                        $.post(
+                                                        $.get(
                                                                 "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                                                                 {"start_diagnostics5":"true"},
                                                                 function(msg)
@@ -311,7 +310,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                                 }
                                 else{
                                         jProgress('This may take several seconds...', 60);
-                                        $.post(
+                                        $.get(
                                                 "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                                                 {"start_diagnostics5":"true"},
                                                 function(msg)
@@ -337,7 +336,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                 document.getElementById('line6roh').value       = "InProgress";
                 document.getElementById('line6re').value        = "InProgress";
                 jProgress('Check telephony line status, please wait...', 60);
-                $.post(
+                $.get(
                         "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                         {"get_status6":"true"},
                         function(msg)
@@ -351,7 +350,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                                         , function(ret){
                                                 if(ret){
                                                         jProgress('This may take several seconds...', 60);
-                                                        $.post(
+                                                        $.get(
                                                                 "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                                                                 {"start_diagnostics6":"true"},
                                                                 function(msg)
@@ -370,7 +369,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                                 }
                                 else{
                                         jProgress('This may take several seconds...', 60);
-                                        $.post(
+                                        $.get(
                                                 "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                                                 {"start_diagnostics6":"true"},
                                                 function(msg)
@@ -396,7 +395,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                 document.getElementById('line7roh').value       = "InProgress";
                 document.getElementById('line7re').value        = "InProgress";
                 jProgress('Check telephony line status, please wait...', 60);
-                $.post(
+                $.get(
                         "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                         {"get_status7":"true"},
                         function(msg)
@@ -410,7 +409,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                                         , function(ret){
                                                 if(ret){
                                                         jProgress('This may take several seconds...', 60);
-                                                        $.post(
+                                                        $.get(
                                                                 "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                                                                 {"start_diagnostics7":"true"},
                                                                 function(msg)
@@ -429,7 +428,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                                 }
                                 else{
                                         jProgress('This may take several seconds...', 60);
-                                        $.post(
+                                        $.get(
                                                 "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                                                 {"start_diagnostics7":"true"},
                                                 function(msg)
@@ -455,7 +454,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
 				 document.getElementById('line8roh').value       = "InProgress";
                 document.getElementById('line8re').value        = "InProgress";
                 jProgress('Check telephony line status, please wait...', 60);
-                $.post(
+                $.get(
                         "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                         {"get_status8":"true"},
                         function(msg)
@@ -469,7 +468,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                                         , function(ret){
                                                 if(ret){
                                                         jProgress('This may take several seconds...', 60);
-                                                        $.post(
+                                                        $.get(
                                                                 "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                                                                 {"start_diagnostics8":"true"},
                                                                 function(msg)
@@ -488,7 +487,7 @@ comcast.page.init("Gateway > Connection > MTA > Line Diagnostics", "nav-mta-line
                                 }
                                 else{
                                         jProgress('This may take several seconds...', 60);
-                                        $.post(
+                                        $.get(
                                                 "actionHandler/ajaxSet_mta_Line_Diagnostics.jst",
                                                 {"start_diagnostics8":"true"},
                                                 function(msg)

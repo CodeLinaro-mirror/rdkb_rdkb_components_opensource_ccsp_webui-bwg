@@ -43,57 +43,57 @@ if (isset($_GET['get_statusx']))
 	// $linexhook	= "Off-Hook";
 	$arConfig	= {'linexhook':$linexhook}/*p2j-array*/;
 }
-else if (isset($_POST['get_status1']))
+else if (isset($_GET['get_status1']))
 {
 	$line1hook	= getStr("Device.X_CISCO_COM_MTA.LineTable.1.Status");
 	sleep(2);
 	// $line1hook	= "On-Hook";
 	$arConfig	= {'line1hook':$line1hook}/*p2j-array*/;
 }
-else if (isset($_POST['get_status2']))
+else if (isset($_GET['get_status2']))
 {
 	$line2hook	= getStr("Device.X_CISCO_COM_MTA.LineTable.2.Status");
 	sleep(2);
 	// $line2hook	= "Off-Hook";
 	$arConfig	= {'line2hook':$line2hook}/*p2j-array*/;
 }
-else if (isset($_POST['get_status3']))
+else if (isset($_GET['get_status3']))
 {
         $line3hook      = getStr("Device.X_CISCO_COM_MTA.LineTable.3.Status");
         sleep(2);
         $arConfig       = {'line3hook':$line3hook};
 }
-else if (isset($_POST['get_status4']))
+else if (isset($_GET['get_status4']))
 {
         $line4hook      = getStr("Device.X_CISCO_COM_MTA.LineTable.4.Status");
         sleep(2);
         $arConfig       = {'line4hook':$line4hook};
 }
-else if (isset($_POST['get_status5']))
+else if (isset($_GET['get_status5']))
 {
         $line5hook      = getStr("Device.X_CISCO_COM_MTA.LineTable.5.Status");
         sleep(2);
         $arConfig       = {'line5hook':$line5hook};
 }
-else if (isset($_POST['get_status6']))
+else if (isset($_GET['get_status6']))
 {
         $line6hook      = getStr("Device.X_CISCO_COM_MTA.LineTable.6.Status");
         sleep(2);
         $arConfig       = {'line6hook':$line6hook};
 }
-else if (isset($_POST['get_status7']))
+else if (isset($_GET['get_status7']))
 {
         $line7hook      = getStr("Device.X_CISCO_COM_MTA.LineTable.7.Status");
         sleep(2);
         $arConfig       = {'line7hook':$line7hook};
 }
-else if (isset($_POST['get_status8']))
+else if (isset($_GET['get_status8']))
 {
         $line8hook      = getStr("Device.X_CISCO_COM_MTA.LineTable.8.Status");
         sleep(2);
         $arConfig       = {'line8hook':$line8hook};
 }
-else if (isset($_POST['start_diagnostics1']))
+else if (isset($_GET['start_diagnostics1']))
 {
 	setStr("Device.X_CISCO_COM_MTA.LineTable.1.TriggerDiagnostics", "true", true);
 	sleep(15);
@@ -105,7 +105,7 @@ else if (isset($_POST['start_diagnostics1']))
 	
 	$arConfig	= {'line1hp':$line1hp, 'line1femf':$line1femf, 'line1rf':$line1rf, 'line1roh':$line1roh, 'line1re':$line1re}/*p2j-array*/;
 }
-else if (isset($_POST['start_diagnostics2']))
+else if (isset($_GET['start_diagnostics2']))
 {
 	setStr("Device.X_CISCO_COM_MTA.LineTable.2.TriggerDiagnostics", "true", true);
 	sleep(15);
@@ -117,7 +117,7 @@ else if (isset($_POST['start_diagnostics2']))
 	
 	$arConfig	= {'line2hp':$line2hp, 'line2femf':$line2femf, 'line2rf':$line2rf, 'line2roh':$line2roh, 'line2re':$line2re}/*p2j-array*/;
 }
-else if (isset($_POST['start_diagnostics3']))
+else if (isset($_GET['start_diagnostics3']))
 {
         setStr("Device.X_CISCO_COM_MTA.LineTable.3.TriggerDiagnostics", "true", true);
         sleep(15);
@@ -128,7 +128,7 @@ else if (isset($_POST['start_diagnostics3']))
         $line3re        = getStr("Device.X_CISCO_COM_MTA.LineTable.3.RingerEquivalency");
         $arConfig       = {'line3hp':$line3hp, 'line3femf':$line3femf, 'line3rf':$line3rf, 'line3roh':$line3roh, 'line3re':$line3re};
 }
-else if (isset($_POST['start_diagnostics4']))
+else if (isset($_GET['start_diagnostics4']))
 {
         setStr("Device.X_CISCO_COM_MTA.LineTable.4.TriggerDiagnostics", "true", true);
         sleep(15);
@@ -139,7 +139,7 @@ else if (isset($_POST['start_diagnostics4']))
         $line4re        = getStr("Device.X_CISCO_COM_MTA.LineTable.4.RingerEquivalency");
         $arConfig       = {'line4hp':$line4hp, 'line4femf':$line4femf, 'line4rf':$line4rf, 'line4roh':$line4roh, 'line4re':$line4re};
 }
-else if (isset($_POST['start_diagnostics5']))
+else if (isset($_GET['start_diagnostics5']))
 {
         setStr("Device.X_CISCO_COM_MTA.LineTable.5.TriggerDiagnostics", "true", true);
         sleep(15);
@@ -150,7 +150,7 @@ else if (isset($_POST['start_diagnostics5']))
         $line5re        = getStr("Device.X_CISCO_COM_MTA.LineTable.5.RingerEquivalency");
         $arConfig       = {'line5hp':$line5hp, 'line5femf':$line5femf, 'line5rf':$line5rf, 'line5roh':$line5roh, 'line5re':$line5re};
 }
-else if (isset($_POST['start_diagnostics6']))
+else if (isset($_GET['start_diagnostics6']))
 {
         setStr("Device.X_CISCO_COM_MTA.LineTable.6.TriggerDiagnostics", "true", true);
         sleep(15);
@@ -161,7 +161,7 @@ else if (isset($_POST['start_diagnostics6']))
         $line6re        = getStr("Device.X_CISCO_COM_MTA.LineTable.6.RingerEquivalency");
         $arConfig       = {'line6hp':$line6hp, 'line6femf':$line6femf, 'line6rf':$line6rf, 'line6roh':$line6roh, 'line6re':$line6re};
 }
-else if (isset($_POST['start_diagnostics7']))
+else if (isset($_GET['start_diagnostics7']))
 {
         setStr("Device.X_CISCO_COM_MTA.LineTable.7.TriggerDiagnostics", "true", true);
         sleep(15);
@@ -172,7 +172,7 @@ else if (isset($_POST['start_diagnostics7']))
         $line7re        = getStr("Device.X_CISCO_COM_MTA.LineTable.7.RingerEquivalency");
         $arConfig       = {'line7hp':$line7hp, 'line7femf':$line7femf, 'line7rf':$line7rf, 'line7roh':$line7roh, 'line7re':$line7re};
 }
-else if (isset($_POST['start_diagnostics8']))
+else if (isset($_GET['start_diagnostics8']))
 {
         setStr("Device.X_CISCO_COM_MTA.LineTable.8.TriggerDiagnostics", "true", true);
         sleep(15);
