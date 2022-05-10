@@ -374,7 +374,6 @@ function update_Wi_Fi_control_list(){
 	var ssid_number		= $("#mac_ssid").attr("value");
 	var jsConfig 	=	'{"ssid_number":"'+ssid_number+'", "target":"'+"mac_ssid"+'"}';
 	//jProgress('This may take several seconds...', 60);
-	$("#mac_admin_temp, #mac_admin").toggleExt();
 	$.ajax({
 		type: "GET",
 		url: "actionHandler/ajaxSet_wireless_network_configuration.jst",
