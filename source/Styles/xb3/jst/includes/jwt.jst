@@ -18,7 +18,9 @@
  limitations under the License.
 */
 ?>
-<?% include('includes/php.jst'); ?>
+<?% include('includes/php.jst'); 
+    include('includes/hash.jst'); 
+?>
 <?%
 
 $tid = "906aefe9-76a7-4f65-b82d-5ec20775d5aa";
@@ -59,17 +61,17 @@ function VerifyToken($token)
         }
         else
         {
-            LogTokenData( "Signature Failed!!!", $validtoken );
+            LogStr( " : OAUTH Signature Failed!!!" );
         }
     }
 
     if( $validtoken == true )
     {
-        LogTokenData( $tokendata, $validtoken );
+        LogTokenData( $tokendata );
     }
     else
     {
-        LogTokenData( "Invalid Token Received", $validtoken );
+        LogStr( " : OAUTH Invalid Token Received\n" );
     }
 
     return $validtoken;
@@ -135,17 +137,17 @@ function VerifyTokenData($tkdata)
         }
         else
         {
-            $errstr = "Error: Token fails Tenant ID, tid=" + $tkdata['tid'];
-            $errstr = $errstr + ", userId=" + $tkdata['email'];
-            LogTokenData( $errstr, false );
+            $errstr = " : Error: Token fails Tenant ID, tid=" + $tkdata['tid'];
+            //$errstr = $errstr + ", userId=" + $tkdata['email'];
+            LogStr( $errstr );
         }
     }
     else
     {
-        $errstr = "Error: Token fails time validation, cur=" + $curtime;
+        $errstr = " : Error: Token fails time validation, cur=" + $curtime;
         $errstr = $errstr + ", iat=" + $tokeniat + ", nbf=" + $tokennbf + ", exp=" + $tokenexp;
-        $errstr = $errstr + ", userId=" + $tkdata['email'];
-        LogTokenData( $errstr, false );
+        //$errstr = $errstr + ", userId=" + $tkdata['email'];
+        LogStr( $errstr );
     }
 
     return $retval;
@@ -166,7 +168,7 @@ function WritePubKey($pubkey)
     }
 }
 
-function LogTokenData($tkdata, $usetoken)
+function LogBeginLoginAttempt()
 {
 
     $file = fopen( "/rdklogs/logs/webui.log", "a" );
@@ -180,22 +182,61 @@ function LogTokenData($tkdata, $usetoken)
         var hours = date.getHours();
         var minutes = date.getMinutes();
         var seconds = date.getSeconds();
-        $str = year+"-"+month+"-"+day+" "+hours+":"+minutes+":"+seconds;
+        $datestr = year+"-"+month+"-"+day+" "+hours+":"+minutes+":"+seconds;
 
-        if( $usetoken == true )
+        if( isset( $_POST["username"] ) )
         {
-            $str = $str + " WebUI: OAUTH userId=" + $tkdata['email'];
-            $str = $str + " expiration=" + $tkdata['exp'];
+            $username = $_POST["username"];
+        }
+        else if( isset( $_SESSION["loginuser"] ) )
+        {
+            $username = $_SESSION["loginuser"];
         }
         else
         {
-            $str = $str + " " + $tkdata;
+            $username = "UNKNOWN";
         }
-        $str = $str + "\n";
+
+        $str = "\n" + $datestr + " WEBUI Login attempted";
+        fwrite( $file, $str );
+        $str = " : client IP = " + $clientIp;
+        fwrite( $file, $str );
+        $str = " : username = " + $username;
+        fwrite( $file, $str );
+        $str = " : interface = " + $iface;
+        fwrite( $file, $str );
+        $str = " : Device IP = " + $Device_IP;
+        fwrite( $file, $str );
+        $host = $_SERVER['HTTP_HOST'];   
+        $url = $_SERVER['REQUEST_URI'];
+        $str = " : URL = "+$host+$url;
         fwrite( $file, $str );
         fclose( $file );
     }
 }
+
+function LogTokenData($tkdata)
+{
+
+    $email = SHA256($tkdata['email']);
+    $strhex = asc2hex($email);
+    $str = " : OAUTH userId = " + $strhex;
+    $str = $str + "  JWT expiration=" + $tkdata['exp'];
+
+    LogStr( $str );
+}
+
+function LogStr($str)
+{
+
+    $file = fopen( "/rdklogs/logs/webui.log", "a" );
+    if( $file != false )
+    {
+        fwrite( $file, $str );
+        fclose( $file );
+    }
+}
+
 
 function base64decode_url($string)
 {

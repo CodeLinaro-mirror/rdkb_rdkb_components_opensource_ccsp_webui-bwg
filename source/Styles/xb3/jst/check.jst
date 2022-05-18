@@ -18,7 +18,10 @@
  limitations under the License.
 */
 ?>
-<?% include('includes/utility.jst'); ?>
+<?% 
+include('includes/utility.jst'); 
+include('includes/hash.jst');
+?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 <head>
@@ -90,6 +93,30 @@
 <?%
 include('includes/jwt.jst');
 
+function client_IP()
+{
+    $FILEID = "/tmp/IPADR";
+    exec("/usr/bin/snmpget -v 2c -c private -t 0.5 -r 1 172.31.255.45 1.3.6.1.4.1.4413.2.2.2.1.2.12161.1.1.27.0 |  awk '/STRING/ {print}' | awk '{print $4,$7}' | sed 's/\"/\/' > "+ $FILEID);
+    $fp=fopen($FILEID,"r");
+    if($fp)
+    {
+                                
+        $pos = 0;
+        $buffer=trim(substr(fgets($fp),$pos));
+        fclose($fp);
+        $OutIP = explode(" ", $buffer);
+        exec("rm "+ $FILEID);
+        $AcPort = $OutIP[1];
+        if ($AcPort == (80 || 443))
+        {
+            $IP_ADDR = $OutIP[0];
+            return $IP_ADDR ;
+        }
+    }
+    return $_SERVER["REMOTE_ADDR"];
+    
+}
+
 $flag=0;
 $flag_mso=0;
 $flag_cusadmin=0;
@@ -115,6 +142,11 @@ $redirect_page = "https://"+$_SERVER["HTTP_HOST"] + $_SERVER["SCRIPT_NAME"];
 PHP_SESSION_ACTIVE = 2;
 header('X-robots-tag: noindex,nofollow');
 $modelName= getStr("Device.DeviceInfo.ModelName");
+$iface = "";
+$Device_IP = "";
+$clientIp = client_IP();
+
+
 function create_session(){
 		session_start();
                 $curr_sessID = session_id();
@@ -197,6 +229,14 @@ function create_session(){
 	}
     if (isset($_POST["username"]))
 	{
+                $iface = if_type( $server_ip );
+                if ($iface == "cm_ip") {
+                    $Device_IP = getStr("Device.X_CISCO_COM_CableModem.IPv6Address");
+                }
+                if ($iface == "lan_ip") {
+                    $Device_IP = getStr("Device.X_CISCO_COM_DeviceControl.LanManagementEntry.1.LanIPAddress");
+                }
+                LogBeginLoginAttempt();
 		/*=============================================*/
 		// $dev_mode = true;
 		/*if (file_exists("/var/ui_dev_mode")) {
@@ -225,6 +265,12 @@ function create_session(){
             {
                 if( $authmode == "potd" || $_POST["password"] != "" )
                 {
+                    LogStr( " : Authentication = potd" );
+                    $pass_sha = SHA256($_POST["password"]);
+                    $pass_hex = asc2hex($pass_sha);
+                    $str = " : Attempted password = " + $pass_hex;
+                    LogStr( $str ); 
+                    
                     //triggering password validation in back end if "potd" or "mixed" and a password is supplied
                     $return_status = setStr("Device.Users.User.1.X_CISCO_COM_Password",$_POST["password"],true);
                     sleep(1);
@@ -242,6 +288,7 @@ function create_session(){
 	   // Allowing mso access only through CM IP , in case of CFG3 device CM IP is erouter0 IP.
            if ( ( (if_type($server_ip)=="rg_ip") && (strtolower($currentOpMode) !="ethernet") ) || (if_type($server_ip) =="lan_ip") || (($modelName == "CGA4131COM" || $modelName == "CGA4332COM") && (if_type($server_ip)=="remote_ip"))) 
             {
+                LogStr( " : Interface check FAILED" );
             	if($passLockEnable == "true"){
 					
 					if($failedAttempt_mso<$passLockoutAttempt){
@@ -256,6 +303,7 @@ function create_session(){
 					}
 				}
 				if($flag_mso==0){
+                        LogStr( " : potd FAILED " );
             		session_destroy();
                 	echo( '<script type="text/javascript"> alert("Access denied!"); history.back(); </script>');
                 }
@@ -267,7 +315,8 @@ function create_session(){
 						echo( '<script type="text/javascript"> alert("You have '+$passLockoutAttempt+' failed login attempts and your account will be locked for '+$passLockoutTimeMins+' minutes");history.back();</script>');
 								
 				}else{
-					$failedAttempt_mso=0;	
+					$failedAttempt_mso=0;
+                                        LogStr( " : potd SUCCESS" );
 					setStr("Device.Users.User.1.NumOfFailedAttempts",$failedAttempt_mso.toString(),true);
             		exec("/usr/bin/logger -t GUI -p local5.notice 'User:mso login'");
                 	header("location:at_a_glance.jst");
@@ -277,6 +326,7 @@ function create_session(){
             }
             else if ("" == $curPwd1)
             {
+                                LogStr( " : potd FAILED (cannot get passwrd from backend)" );
 				session_destroy();
 				echo( '<script type="text/javascript"> alert("Can not get password for mso from backend!"); history.back(); </script>');
             }
@@ -287,6 +337,7 @@ function create_session(){
                 {
                     if (!isset($_GET['code']))
                     {
+                        LogStr( " : Authentication = OAUTH" );
                         $auth_url = getAuthenticationUrl( $authendpoint, $redirect_page );
                         echo("<script type='text/javascript'>document.location.href='"+$auth_url+"';</script>");
                         die("Please wait ...");
@@ -302,6 +353,7 @@ function create_session(){
 					}
 					
 					if($failedAttempt_mso==$passLockoutAttempt){
+                                                LogStr( " : potd FAILED" );
 						$flag_mso=1;
 						echo( '<script type="text/javascript"> alert("You have '+$passLockoutAttempt+' failed login attempts and your account will be locked for '+$passLockoutTimeMins+' minutes");history.back();</script>');
 								
@@ -309,20 +361,33 @@ function create_session(){
 				}
 	
 				if($flag_mso==0){
+                                        LogStr( " : potd FAILED" );
 				 	session_destroy();
 					echo( '<script type="text/javascript"> alert("Incorrect password for mso!"); history.back(); </script>');
 				}
             }
         }
+        $outStr = " : Failed attempts = " + $failedAttempt_mso.toString() ;
+        LogStr($outStr);
         }
         else if ($_POST["username"] == "cusadmin")
 		{
+                        LogStr( " : Authentication = password" );
+                        $pass_sha = SHA256($_POST["password"]);
+                        $pass_hex = asc2hex($pass_sha);
+                        $str = " : Attempted password = " + $pass_hex;
+                        LogStr( $str );
 			$return_status = setStr("Device.Users.User.2.X_RDKCENTRAL-COM_ComparePassword",$_POST["password"],true);
 			sleep(1);
 			$passVal= getStr("Device.Users.User.2.X_RDKCENTRAL-COM_ComparePassword");
+                        if(!$return_status)
+                        {
+                            LogStr( " : Password FAILED" );
+                        }
 			//$curPwd2 = getStr("Device.Users.User.2.X_CISCO_COM_Password");
 			if ( !innerIP($client_ip) && (if_type($server_ip)!="rg_ip") && (if_type($server_ip)!="remote_ip") )
 			{
+                                LogStr( " : Interface check FAILED" );
 				if($passLockEnable == "true"){
 					
 					if($failedAttempt_cusadmin<$passLockoutAttempt){
@@ -357,11 +422,13 @@ function create_session(){
 				}
 	
 				if($flag_cusadmin==0){
+                                        LogStr( " : Password FAIL" );
 				 	session_destroy();
 					echo( '<script type="text/javascript"> alert("Incorrect password for cusadmin! You have '+$cusAdminRemainingAttempts+' remaining login attempts; after '+$cusAdminRemainingAttempts+' attempt your account will be locked for 5 mins."); history.back(); </script>');
 				}
 			}else{
 				if(($passLockEnable == "true") && ($failedAttempt_cusadmin==$passLockoutAttempt)){
+                                                LogStr( " : Password FAIL" );
 						$flag_cusadmin=1;
 						echo( '<script type="text/javascript"> alert("You have '+$passLockoutAttempt+' failed login attempts and your account will be locked for '+$passLockoutTimeMins+' minutes");history.back();</script>');
 				}else{
@@ -385,6 +452,7 @@ function create_session(){
 												echo( 'location.href = "cusadmin_password_change.jst";\
 											}\
 											else {');
+                                                                                                LogStr( " : Password SUCCESS" );
 												create_session();
 												echo( 'location.href = "at_a_glance.jst";\
 											}\
@@ -406,14 +474,20 @@ function create_session(){
 							}
 				echo( '</script>');
 						}else{
+                                                        LogStr( " : Password SUCCESS" );
 							header("location:at_a_glance.jst");
 							create_session();
 						}
 				}
 			}
+        $outStr = " : Failed attempts = " + $failedAttempt_cusadmin.toString();
+        LogStr($outStr);
         }
         else
 	    {
+                    LogStr( " : Username FAIL" );
+                    $outStr = " : Failed attempts = " + $failedAttempt_cusadmin.toString();
+                    LogStr($outStr);
 		    setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_failed",true);
             if( session_status() == PHP_SESSION_ACTIVE )
             {
@@ -430,6 +504,7 @@ function create_session(){
             $tokenvalid = VerifyToken( $ADToken );
             if( $tokenvalid == true )
             {
+                LogStr( " : OAUTH SUCCESS" );
                 create_session();
                 // since $_POST["username"] is empty when we get a token, we'll set it in the $_SESSION["loginuser"]
                 // to mso because that's the only user that can get the JWT. Later Web GUI processing requires it to b
@@ -442,6 +517,7 @@ function create_session(){
             }
             else
             {
+                LogStr( " : OAUTH FAILED" );
                 setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","token_failed",true);
                 if( session_status() == PHP_SESSION_ACTIVE )
                 {
@@ -452,6 +528,7 @@ function create_session(){
         }
         else
         {
+            LogStr( " : OAUTH UNKNOWN ERROR" );
             setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","token_fetch",true);
             if( session_status() == PHP_SESSION_ACTIVE )
             {
@@ -459,6 +536,8 @@ function create_session(){
             }
             echo( '<script type="text/javascript"> alert("Access Denied, unknown error"); history.back(); </script>');
         }
+        $outStr = " : Failed attempts = " + $failedAttempt_mso.toString();
+        LogStr( $outStr );
     }
 
 	function innerIP($client_ip){		//for compatibility, $client_ip is not used
