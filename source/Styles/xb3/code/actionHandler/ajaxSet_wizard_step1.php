@@ -26,11 +26,6 @@ if (!(isset($_SESSION["loginuser"]) || isset($_SESSION["password_change"])) || $
 	exit(0);
 }
 $jsConfig = $_REQUEST['configInfo'];
-//$jsConfig = '{"newPassword": "11111111", "instanceNum": "1", "oldPassword": "111"}';
-
-//if request is from "password_change.php"
-//$jsConfig = '{"newPassword": "11111111", "instanceNum": "1", "oldPassword": "111", "ChangePassword": "true"}';
-
 $arConfig = json_decode($jsConfig, true);
 //print_r($arConfig);
 
