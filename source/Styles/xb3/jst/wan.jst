@@ -293,6 +293,10 @@ function onsave(event) {
 			msg+="The Primary DNS is invalid.\n";
 		if(nameServer2 != "" && pattern.test(nameServer2) == false)
 			msg+="The Secondary DNS is invalid.\n";
+		if(msg == "") {
+			if(isPrivate_Addr(nameServer1)||isPrivate_Addr(nameServer2))
+				msg+="The Ip address is within the private IP range.\n";
+		}
 	}
 
 	if(msg != "") {
