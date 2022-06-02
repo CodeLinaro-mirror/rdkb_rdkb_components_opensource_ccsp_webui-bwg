@@ -32,6 +32,7 @@ var $mintime;
 $mode=$_GET['mode'];
 $timef=$_GET['timef'];
 $timef = str_replace("+"," ",str_replace("+"," ",$timef));
+$timef=rawurldecode($timef);
 switch($timef){                 //      [$mintime, $maxtime)
         case "Today":
                 $maxtime=strtotime("now");
@@ -62,8 +63,8 @@ $pos = 50;              //global file pointer where to read the value in a line
 
 if ($mode=="system"){
 
-	exec("/usr/ccsp/ccsp_bus_client_tool eRT getv Device.X_CISCO_COM_Diagnostics.Syslog.Entry. | grep 'type:' > /var/log_system.txt");
-        $file= fopen("/var/log_system.txt", "r");
+	exec("/usr/ccsp/ccsp_bus_client_tool eRT getv Device.X_CISCO_COM_Diagnostics.Syslog.Entry. | grep 'type:' > /tmp/log_system.txt");
+        $file= fopen("/tmp/log_system.txt", "r");
         $Log = []/*p2j-array*/;
         // for($i=0; !feof($file); $i++)
         $value = getStr("Device.X_CISCO_COM_Diagnostics.Syslog.EntryNumberOfEntries");
@@ -145,8 +146,8 @@ else if ($mode=="event") {
 }
 else if ($mode=="firewall"){
 
-        exec("/usr/ccsp/ccsp_bus_client_tool eRT getv Device.X_CISCO_COM_Security.InternetAccess.LogEntry. | grep 'type:' > /var/log_firewall.txt");
-        $file= fopen("/var/log_firewall.txt", "r");
+        exec("/usr/ccsp/ccsp_bus_client_tool eRT getv Device.X_CISCO_COM_Security.InternetAccess.LogEntry. | grep 'type:' > /tmp/log_firewall.txt");
+        $file= fopen("/tmp/log_firewall.txt", "r");
         $Log = []/*p2j-array*/;
         // for($i=0; !feof($file); $i++)
         $value = getStr("Device.X_CISCO_COM_Security.InternetAccess.LogEntryNumberOfEntries");
