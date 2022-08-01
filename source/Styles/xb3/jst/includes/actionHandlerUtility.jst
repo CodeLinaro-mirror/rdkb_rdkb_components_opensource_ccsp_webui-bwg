@@ -239,4 +239,35 @@ function isPrivate_Addr(ip_addr) {
         }
         return false;
 }
+function ip4StrToBin(ip4Str) {
+        var ipArr = ip4Str.match(/(\d{1,3}).(\d{1,3}).(\d{1,3}).(\d{1,3})/);
+        var ipBin = 0;
+        if (ipArr === null) return null;
+        else if (ipArr.length != 5) return null;
+
+        ipArr.shift();
+        for (var i=0; i<ipArr.length; ++i) {
+                ipBin = ipBin << 8;
+                ipBin |= parseInt(ipArr[i]);
+        }
+
+        return ipBin;
+}
+
+function isIp4ValidInSubnet(ip4Bin, subnetIpBin, subnetMaskBin) {
+        if (ip4Bin === null || subnetIpBin === null || subnetMaskBin === null) {
+                return false;
+        }
+        if ((ip4Bin & subnetMaskBin) != (subnetIpBin & subnetMaskBin)) {
+                return false;
+        }
+        if ((ip4Bin & subnetMaskBin) == ip4Bin) {
+                return false;
+        }
+        var bcAddr = (subnetIpBin & subnetMaskBin) + ((~subnetMaskBin) & 0xffffffff);
+        if (ip4Bin == bcAddr) {
+                return false;
+        }
+        return true;
+}
 ?>

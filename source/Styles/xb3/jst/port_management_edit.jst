@@ -295,6 +295,7 @@ function onsave() {
 	if ($('#pageForm').valid()) {
 		var errMsg = '';
 		var postData = {};
+                var pattern = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]+/;
 		postData.ipStart = $('#ip_start_1').val() + '.' +
 						$('#ip_start_2').val() + '.' +
 						$('#ip_start_3').val() + '.' +
@@ -320,6 +321,10 @@ function onsave() {
 		}
 
 		postData.appName = $.trim($('#appName').val());
+                if(pattern.test(postData.appName) == true) {
+                        jAlert("Failure, Wrong Application name");
+                        return;
+		}
 		postData.protocol = $('#protocol').comboVal();
 		postData.portStart = $('#start_port').val();
 		postData.portEnd = $('#end_port').val();

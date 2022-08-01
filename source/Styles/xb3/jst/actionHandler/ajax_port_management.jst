@@ -67,7 +67,36 @@ $r_portStart = $_POST['portStart'];
 $r_portEnd = $_POST['portEnd'];
 $r_ruleType = $_POST['type'];
 $r_isDisabling = $_POST['isDisabling'];
+$wanTrueStaticIpAddr = getStr('Device.X_CISCO_COM_TrueStaticIP.IPAddress');
+$wanTrueStaticIpMask = getStr('Device.X_CISCO_COM_TrueStaticIP.SubnetMask');
+$addiSubnetTable = fetchAdditionalSubnetTable();
+var addiSubnets =  [];
+var pattern = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]+/;
+var al_pattern = /[a-zA-Z]/g;
+function ValidIpRange($r_ipStart,$r_ipEnd){
+                var ipStartBin = ip4StrToBin($r_ipStart);
+                var ipEndBin = ip4StrToBin($r_ipEnd);
+                var ipStartMaskBin = 0;
+                /* check start ip */
+                var isInTSIRange = isIp4ValidInSubnet(ipStartBin, ip4StrToBin($wanTrueStaticIpAddr), ip4StrToBin($wanTrueStaticIpMask));
+                if (isInTSIRange) ipStartMaskBin = ip4StrToBin($wanTrueStaticIpMask);
 
+                var isInAddiSubnetRange = false;
+                for (var i=0; !isInTSIRange && i<addiSubnets.length; ++i) {
+                var subnet = addiSubnets[i];
+                if (isIp4ValidInSubnet(ipStartBin, ip4StrToBin(subnet.ip), ip4StrToBin(subnet.mask))) {
+                        isInAddiSubnetRange = true;
+                        ipStartMaskBin = ip4StrToBin(subnet.mask);
+                        break;
+                   }
+                }
+                if (!isInTSIRange && !isInAddiSubnetRange) {
+                       throw "Start IP is in range of neither True Static IP subnet nor Additional Public Subnets.";
+                }
+                if (ipStartMaskBin && !isIp4ValidInSubnet(ipEndBin, ipStartBin, ipStartMaskBin)) {
+                       throw "End IP is not in the same subnet with Start IP";
+                }
+         }
 try {
         if (!in_array($opType, ['add', 'edit', 'del', 'enable', 'disable', 'disableAllPm', 'changeType', 'refreshConnDev']/*p2j-array*/, true)
                 || (($opType === 'add' || $opType === 'edit') && (!isset($r_enable) || empty($r_appName) || empty($r_protocol) || empty($r_ipStart) || empty($r_ipEnd) || empty($r_portStart) || empty($r_portEnd)))
@@ -97,17 +126,36 @@ try {
                 if(!($r_portStart >= 1 &&  $r_portStart <= 65535 && $r_portEnd >= 1 && $r_portEnd <=65535)){
                        throw "Port Number is not in the valid range";
                 }
-                if( $r_portEnd < $r_portStart ){
+                if(parseInt($r_portEnd) < parseInt($r_portStart)){
                        throw "Please enter a value greater than or equal to Start port";
                 }
-                $ip_s = explode(".", $r_ipStart) ;
-                if(!(($ip_s[0] >=1 && $ip_s[0] <=255) && ($ip_s[1] >=1 && $ip_s[1] <=255) && ($ip_s[2] >=1 && $ip_s[2] <=255) && ($ip_s[3] >=1 && $ip_s[3] <=255))) {
+                $r_ipStart = $r_ipStart.replace(/(^|\.)0+(\d)/g, '$1$2');
+                $r_ipEnd = $r_ipEnd.replace(/(^|\.)0+(\d)/g, '$1$2');
+                if(al_pattern.test($r_ipStart)){
                        throw "ip_start is not valid";
                 }
-                $ip_e = explode(".", $r_ipEnd) ;
-                if(!(($ip_e[0] >=1 && $ip_e[0] <=255) && ($ip_e[1] >=1 && $ip_e[1] <=255) && ($ip_e[2] >=1 && $ip_e[2] <=255) && ($ip_e[3] >=1 && $ip_e[3] <=255))) {
+                $ip_s = $r_ipStart.split(".");
+                if(!(($ip_s[0] >=1 && $ip_s[0] <=255 && $ip_s[0].length <=3) && ($ip_s[1] >=1 && $ip_s[1] <=255 && $ip_s[1].length <=3) && ($ip_s[2] >=1 && $ip_s[2] <=255 && $ip_s[2].length <=3) && ($ip_s[3] >=1 && $ip_s[3] <=255 && $ip_s[3].length <=3))) {
+                       throw "ip_start is not valid";
+                }                
+                if(al_pattern.test($r_ipEnd)){
                        throw "ip_end is not valid";
                 }
+                $ip_e = $r_ipEnd.split(".");
+                if(!(($ip_e[0] >=1 && $ip_e[0] <=255 && $ip_e[0].length <=3) && ($ip_e[1] >=1 && $ip_e[1] <=255 && $ip_e[1].length <=3) && ($ip_e[2] >=1 && $ip_e[2] <=255 && $ip_e[2].length <=3) && ($ip_e[3] >=1 && $ip_e[3] <=255 && $ip_e[3].length <=3))) {
+                       throw "ip_end is not valid";
+                }
+                if(parseInt($r_ipEnd.replace(/\./g, '')) < parseInt($r_ipStart.replace(/\./g, ''))){
+                       throw "Please enter a value greater than or equal to Start IP address";
+                }
+                $r_appName = $r_appName.trim();
+                if(pattern.test($r_appName) === true) {
+                        throw "Failure, Wrong Application name";                        
+                }
+                if(parseInt($wanTrueStaticIpAddr.replace(/\./g, '')) >= parseInt($r_ipStart.replace(/\./g, '')) && parseInt($wanTrueStaticIpAddr.replace(/\./g, '')) <= parseInt($r_ipEnd.replace(/\./g, ''))){
+                       throw " WAN True Static IP should not be included in the range.";
+                }
+                ValidIpRange($r_ipStart,$r_ipEnd);
                 $paramArray =
                         [
                                 [$rootObjName+$r_id+".Name", "string", $r_appName],
@@ -124,6 +172,40 @@ try {
                 }
         }
         else if ($opType === 'add'){
+                if(!($r_portStart >= 1 &&  $r_portStart <= 65535 && $r_portEnd >= 1 && $r_portEnd <=65535)){
+                       throw "Port Number is not in the valid range";
+                }
+                if(parseInt($r_portEnd) < parseInt($r_portStart)){
+                       throw "Please enter a value greater than or equal to Start port";
+                }
+                $r_ipStart = $r_ipStart.replace(/(^|\.)0+(\d)/g, '$1$2');
+                $r_ipEnd = $r_ipEnd.replace(/(^|\.)0+(\d)/g, '$1$2');
+                
+                if(al_pattern.test($r_ipStart)){
+                       throw "ip_start is not valid";
+                }
+                $ip_s = $r_ipStart.split(".");
+                if(!(($ip_s[0] >=1 && $ip_s[0] <=255 && $ip_s[0].length <=3) && ($ip_s[1] >=1 && $ip_s[1] <=255 && $ip_s[1].length <=3) && ($ip_s[2] >=1 && $ip_s[2] <=255 && $ip_s[2].length <=3) && ($ip_s[3] >=1 && $ip_s[3] <=255 && $ip_s[3].length <=3))) {
+                       throw "ip_start is not valid";
+                }                
+                if(al_pattern.test($r_ipEnd)){
+                       throw "ip_end is not valid";
+                }
+                $ip_e = $r_ipEnd.split(".");
+                if(!(($ip_e[0] >=1 && $ip_e[0] <=255 && $ip_e[0].length <=3) && ($ip_e[1] >=1 && $ip_e[1] <=255 && $ip_e[1].length <=3) && ($ip_e[2] >=1 && $ip_e[2] <=255 && $ip_e[2].length <=3) && ($ip_e[3] >=1 && $ip_e[3] <=255 && $ip_e[3].length <=3))) {
+                       throw "ip_end is not valid";
+                }
+                if(parseInt($r_ipEnd.replace(/\./g, '')) < parseInt($r_ipStart.replace(/\./g, ''))){
+                       throw "Please enter a value greater than or equal to Start IP address";
+                }
+                $r_appName = $r_appName.trim();
+                if(pattern.test($r_appName) === true) {
+                        throw "Failure, Wrong Application name";                        
+                }
+                if(parseInt($wanTrueStaticIpAddr.replace(/\./g, '')) >= parseInt($r_ipStart.replace(/\./g, '')) && parseInt($wanTrueStaticIpAddr.replace(/\./g, '')) <= parseInt($r_ipEnd.replace(/\./g, ''))){
+                       throw " WAN True Static IP should not be included in the range.";
+                }
+                ValidIpRange($r_ipStart,$r_ipEnd);
                 /* try to add an entry */
                 $addId = addTblObj($rootObjName);
                 //$addId = 3;
@@ -138,20 +220,6 @@ try {
                 $idArr.shift();
                 if (!in_array(String($addId), $idArr)) {
                         throw "Failed to add port management rule entry";
-                }
-                if(!($r_portStart >= 1 &&  $r_portStart <= 65535 && $r_portEnd >= 1 && $r_portEnd <=65535)){
-                       throw "Port Number is not in the valid range";
-                }
-                if( $r_portEnd < $r_portStart ){
-                       throw "Please enter a value greater than or equal to Start port";
-                }
-                $ip_s = explode(".", $r_ipStart) ;
-                if(!(($ip_s[0] >=1 && $ip_s[0] <=255) && ($ip_s[1] >=1 && $ip_s[1] <=255) && ($ip_s[2] >=1 && $ip_s[2] <=255) && ($ip_s[3] >=1 && $ip_s[3] <=255))) {
-                       throw "ip_start is not valid";
-                }
-                $ip_e = explode(".", $r_ipEnd) ;
-                if(!(($ip_e[0] >=1 && $ip_e[0] <=255) && ($ip_e[1] >=1 && $ip_e[1] <=255) && ($ip_e[2] >=1 && $ip_e[2] <=255) && ($ip_e[3] >=1 && $ip_e[3] <=255))) {
-                       throw "ip_end is not valid";
                 }
                 $paramArray =
                         [
