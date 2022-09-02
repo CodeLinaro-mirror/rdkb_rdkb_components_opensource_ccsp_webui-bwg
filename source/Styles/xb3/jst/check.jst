@@ -107,7 +107,7 @@ function client_IP()
         $OutIP = explode(" ", $buffer);
         exec("rm "+ $FILEID);
         $AcPort = $OutIP[1];
-        if ($AcPort == (80 || 443))
+        if ($AcPort == 80 || $AcPort == 443)
         {
             $IP_ADDR = $OutIP[0];
             return $IP_ADDR ;
@@ -181,7 +181,7 @@ function create_session(){
                                 $OutIP = explode(" ", $buffer);
                                 exec("rm "+ $FILEID);
                                 $AcPort = $OutIP[1];
-                                if ($AcPort == (80 || 443))
+                                if ($AcPort == 80 || $AcPort == 443)
                                 {
                                     $IP_ADDR = $OutIP[0];
                                     if (!isset($_SESSION['PREV_REMOTEADDR'])) {
@@ -505,15 +505,15 @@ function create_session(){
             if( $tokenvalid == true )
             {
                 LogStr( " : OAUTH SUCCESS" );
+                $failedAttempt_mso=0;
+                setStr("Device.Users.User.1.NumOfFailedAttempts",$failedAttempt_mso.toString(),true);
+                exec("/usr/bin/logger -t GUI -p local5.notice 'User:mso login'");
+                header("location:at_a_glance.jst");
                 create_session();
                 // since $_POST["username"] is empty when we get a token, we'll set it in the $_SESSION["loginuser"]
                 // to mso because that's the only user that can get the JWT. Later Web GUI processing requires it to b
                 $_SESSION["loginuser"] = "mso";
                 $_SESSION['JWT_VALID'] = true;
-                    $failedAttempt_mso=0;
-                    setStr("Device.Users.User.1.NumOfFailedAttempts",$failedAttempt_mso.toString(),true);
-                    exec("/usr/bin/logger -t GUI -p local5.notice 'User:mso login'");
-                    header("location:at_a_glance.jst");
             }
             else
             {
