@@ -53,7 +53,7 @@ function validFilterParam($ft){
 if ($_POST['configInfo']) {
         $jsConfig = $_POST['configInfo'];
 } else if ($_GET['configInfo']){
-        $jsConfig = $_GET['configInfo'];
+	 $jsConfig = rawurldecode($_GET['configInfo']);
 }
 //$jsConfig = '{"ssid_number":"1", "ft":[["1","2"],["c","d"]], "target":"save_filter"}';
 

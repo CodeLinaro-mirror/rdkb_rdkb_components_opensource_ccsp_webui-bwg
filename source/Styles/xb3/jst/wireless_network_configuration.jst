@@ -395,8 +395,9 @@ function update_Wi_Fi_control_list(){
 					add_row("auto_table", -1, response_msg.at[i][0], response_msg.at[i][1].toUpperCase());
 				}
 			}
+			$("#mac_admin").css("display","block");
 			//jHide();
-			$("#mac_admin_temp, #mac_admin").toggleExt();
+			//$("#mac_admin_temp, #mac_admin").toggleExt();
 		},
 		error: function(){
 			//jHide();
