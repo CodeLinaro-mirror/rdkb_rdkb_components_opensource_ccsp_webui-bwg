@@ -349,7 +349,7 @@ width: 80%;
                 if( $autoWanEnable== "true")
                 {
                         $status = php_getstr("Device.DeviceInfo.X_RDKCENTRAL-COM.InternetStatus");
-                        if ( !strcasecmp($status, "Operational") ){
+                        if ( !strcasecmp($status, "true") ){
                            echo( "Active");
                         }
                         else{
