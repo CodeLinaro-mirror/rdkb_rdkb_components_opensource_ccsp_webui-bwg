@@ -31,8 +31,8 @@ if (($modelName != "CGA4131COM") && ($modelName != "CGA4332COM"))
 else
 	$curr_IP = $_SESSION['PREV_REMOTEADDR'];
 	$sta_moca ="";
-	$a = getStr("Device.X_CISCO_COM_MTA.Battery.RemainingCharge");
-	$b = getStr("Device.X_CISCO_COM_MTA.Battery.ActualCapacity");
+	$a = parseInt(getStr("Device.X_CISCO_COM_MTA.Battery.RemainingCharge"));
+	$b = parseInt(getStr("Device.X_CISCO_COM_MTA.Battery.ActualCapacity"));
 	$sta_batt = ($a<=$b && $a !=0 && $b !=0) ? round(100*$a/$b) : 0;
 	
 	//$sta_batt = "61";
