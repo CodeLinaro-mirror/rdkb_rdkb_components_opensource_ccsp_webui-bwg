@@ -33,14 +33,14 @@ $device_ctrl_param = {
     "subnetmask"         : "Device.X_CISCO_COM_DeviceControl.LanManagementEntry.1.LanSubnetMask" 
 }/*p2j-array*/;
 $device_ctrl_value = KeyExtGet("Device.X_CISCO_COM_DeviceControl.", $device_ctrl_param);
-$dhcpv4_param = {
+/*$dhcpv4_param = {
         "DHCPTime"           : "Device.DHCPv4.Server.Pool.1.LeaseTime",
         "WAN_GW_IPv4_Address"     : "Device.DHCPv4.Client.1.IPRouters",
         "beginAddr"         : "Device.DHCPv4.Server.Pool.1.MinAddress",
         "endAddr"         : "Device.DHCPv4.Server.Pool.1.MaxAddress",
         "DHCPEnable"     : "Device.DHCPv4.Server.Enable" 
-}/*p2j-array*/;
-$dhcpv4_value = KeyExtGet("Device.DHCPv4.", $dhcpv4_param);
+}*//*p2j-array*/;
+//$dhcpv4_value = KeyExtGet("Device.DHCPv4.", $dhcpv4_param);
 
 $dhcpv6_param = {
     "state"     : "Device.DHCPv6.Server.X_CISCO_COM_Type",
@@ -74,7 +74,7 @@ $ipv6_dns             = explode(' ', $ipv6_dns_server);
 $ipv6_primary_dns    = $ipv6_dns[0];
 $ipv6_secondary_dns    = $ipv6_dns[1];
 
-$DHCPTime   = $dhcpv4_value["DHCPTime"];
+$DHCPTime   = getStr("Device.DHCPv4.Server.Pool.1.LeaseTime");
 $ipv6_prefix = getStr("Device.IP.Interface.1.IPv6Prefix.1.Prefix");
 $interface = getStr("com.cisco.spvtg.ccsp.pam.Helper.FirstDownstreamIpInterface");
 $DeviceMode = $device_ctrl_value["DeviceMode"];
@@ -86,9 +86,9 @@ $CM_GW_IP_Address = getStr("Device.X_CISCO_COM_CableModem.Gateway");
 $CM_IP_Address = getStr("Device.X_CISCO_COM_CableModem.IPAddress");
 
 //WAN GW IP Address (IPv4)
-$WAN_GW_IPv4_Address = $dhcpv4_value["WAN_GW_IPv4_Address"];
+$WAN_GW_IPv4_Address = getStr("Device.DHCPv4.Client.1.IPRouters");
 
-$DHCPEnable = $dhcpv4_value["DHCPEnable"];
+$DHCPEnable = getStr("Device.DHCPv4.Server.Enable");
 $LAN_GW_IPv4_Address = "";
 
 //Virtual LAN_GW_IPv4_Address
@@ -1499,7 +1499,7 @@ $('#restore_ipv6').click(function(e) {
                 <label for="ipv4_dhcp_beginning_address_1">DHCP Beginning Address:</label>
 <!--                 <span id="ipv4_dhcp_beginning_address" class="readonlyValue"></span> -->
                 <?%  
-                   $beginAddr = $dhcpv4_value["beginAddr"];
+                   $beginAddr = getStr("Device.DHCPv4.Server.Pool.1.MinAddress");
                    $beginArr = explode(".", $beginAddr);                   
                 ?>  
                 <input type="text" size="3" maxlength="3" value="<?% echo( $beginArr['0']); ?>" id="ipv4_dhcp_beginning_address_1" name="ipv4_dhcp_beginning_address_1" class="smallInput" />
@@ -1513,7 +1513,7 @@ $('#restore_ipv6').click(function(e) {
             <div class="form-row odd">
                 <label for="ipv4_dhcp_ending_address_1">DHCP Ending Address:</label>
                 <?%  
-                   $endAddr = $dhcpv4_value["endAddr"];
+                   $endAddr = getStr("Device.DHCPv4.Server.Pool.1.MaxAddress");
                    $endArr = explode(".", $endAddr);    
                 ?> 
                 <input type="text" size="3" maxlength="3" value="<?% echo( $endArr['0']); ?>" id="ipv4_dhcp_ending_address_1" name="ipv4_dhcp_ending_address_1" class="smallInput" />
