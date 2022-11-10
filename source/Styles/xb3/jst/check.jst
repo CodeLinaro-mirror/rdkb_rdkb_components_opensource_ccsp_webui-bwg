@@ -449,7 +449,7 @@ function create_session(){
 											if(ret) {');
 												create_session();	
 												$_SESSION["password_change"] = "default_pwd";
-												echo( 'location.href = "cusadmin_password_change.jst";\
+												echo( 'location.href = "user_password_change.jst";\
 											}\
 											else {');
                                                                                                 LogStr( " : Password SUCCESS" );
@@ -468,7 +468,7 @@ function create_session(){
 								echo( 'jAlert(" '+$alertMsg+ '",\
 								"Password Change Required",function(ret){\
                                     if(ret){\
-                                            location.href = "cusadmin_password_change.jst";\
+                                            location.href = "user_password_change.jst";\
                                     }\
                                     });');
 							}
