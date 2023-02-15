@@ -636,14 +636,19 @@ function create_session(){
 			return "cm_ip";
 		}
 		else if (in_array($ip_addr, $remote_ip)){
-			if (strpos($ip_addr, ':') !== false && ($server_port == '80' || $server_port == '443')) {
-				return "remote_ip";
-			}
-			else if (strpos($ip_addr, '.') !== false && ($server_port == '8080' || $server_port == '8181')) {
-				return "remote_ip";
-			}
-			else{
-				return "rg_ip";
+			if(strtolower($currentOpMode) =="ethernet"){
+                                return "eth_ip";
+                        }else{
+
+				if (strpos($ip_addr, ':') !== false && ($server_port == '80' || $server_port == '443')) {
+					return "remote_ip";
+				}
+				else if (strpos($ip_addr, '.') !== false && ($server_port == '8080' || $server_port == '8181')) {
+					return "remote_ip";
+				}
+				else{
+					return "rg_ip";
+				}
 			}
 		}
 		else{
