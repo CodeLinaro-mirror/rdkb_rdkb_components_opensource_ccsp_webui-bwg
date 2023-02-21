@@ -27,10 +27,11 @@ if (!isset($_SESSION["loginuser"])) {
 	exit(0);
 }
 $flag = json_decode($_POST['TrustFlag'], true);
+$ipAddr= explode("/",$flag['IPAddress']);
 $validation = true;
 if($validation) $validation = isValInArray($flag['trustFlag'], ['true', 'false']/*p2j-array*/);
 if($validation) $validation = printableCharacters($flag['HostName']);
-if($validation) $validation = (validIPAddr($flag['IPAddress'])||$flag['IPAddress']=='');
+if($validation) $validation = (validIPAddr($ipAddr[0])||$ipAddr[0]=='NA');
 if($validation){
 	if( $flag['trustFlag'] == "true" ){
 		// "no" => "yes"
@@ -42,13 +43,13 @@ if($validation){
 
 		$rootObjName    = "Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser.";
 		$paramNameArray = ["Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."]/*p2j-array*/;
-		$mapping_array  = ["IPAddress"]/*p2j-array*/;
+		$mapping_array  = ["IPAddress","HostDescription"]/*p2j-array*/;
 		$TrustedUserValues = getParaValues($rootObjName, $paramNameArray, $mapping_array, true);
 
 		$deviceExist = false;
 
 		for(var $keytmp in $TrustedUserValues) { $value=$TrustedUserValues[$keytmp];/*p2j-foreach*/
-			if ($flag['IPAddress'] == $value["IPAddress"]) {
+			if ($flag['HostName'] == $value['HostDescription']){
 			   $deviceExist = true;
 			   $id = $value["__id"];
 			   setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."+$id+".Trusted", $flag['trustFlag'], true);
@@ -65,14 +66,16 @@ if($validation){
 			$instanceid = array_pop($idArr);
 
 			setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."+$instanceid+".HostDescription", $flag['HostName'], false);
-			setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."+$instanceid+".IPAddress", $flag['IPAddress'], false);
-			if ( strpbrk($flag['IPAddress'], ':') != FALSE ){
-				setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."+$instanceid+".IPAddressType", "IPv6", false);
-			}
-			else{
-				setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."+$instanceid+".IPAddressType", "IPv4", false);
-			}
-			setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."+$instanceid+".Trusted", $flag['trustFlag'], true);
+			
+			if($ipAddr[1]!="NA"){
+                                setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."+$instanceid+".IPAddressType", "IPv6", false);
+                                setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."+$instanceid+".IPAddress", $ipAddr[1], false);
+                        }
+                        if($ipAddr[0]=="NA")
+                                $ipAddr[0]="";
+                        setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."+$instanceid+".IPAddressType", "IPv4", false);
+                        setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."+$instanceid+".IPAddress", $ipAddr[0], false);
+                        setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."+$instanceid+".Trusted", $flag['trustFlag'], true);
 		}
 		
 	}
@@ -83,11 +86,11 @@ if($validation){
 
 		$rootObjName    = "Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser.";
 		$paramNameArray = ["Device.X_Comcast_com_ParentalControl.ManagedServices.TrustedUser."]/*p2j-array*/;
-		$mapping_array  = ["IPAddress"]/*p2j-array*/;
+		$mapping_array  = ["IPAddress","HostDescription"]/*p2j-array*/;
 		$TrustedUserValues = getParaValues($rootObjName, $paramNameArray, $mapping_array, true);
 
 		for(var $keytmp in $TrustedUserValues) { $value=$TrustedUserValues[$keytmp];/*p2j-foreach*/
-			if ($flag['IPAddress'] == $value["IPAddress"]) {
+			if ($flag['HostName'] == $value['HostDescription']) {
 			   $index = $value["__id"];
 			   break; 
 			}

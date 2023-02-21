@@ -340,7 +340,7 @@ $(document).ready(function() {
 			}
 
 			array_push($HostNameArr, $Host[$i.toString()]['HostName']);
-			array_push($ipAddrArr, $Host[$i.toString()]['IPAddress']);
+			array_push($ipAddrArr, $Host[$i.toString()]['IPShow']);
                 	$Host[$i.toString()]['Trusted'] = false;
                 	for($key in $TrustedUser) { $value=$TrustedUser[$key];/*p2j-foreach*/
 				$value['HostDescription'] = htmlspecialchars($value['HostDescription'], ENT_NOQUOTES, 'UTF-8');
