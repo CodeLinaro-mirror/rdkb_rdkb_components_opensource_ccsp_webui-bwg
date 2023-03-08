@@ -288,6 +288,7 @@ function create_session(){
 	   // Allowing mso access only through CM IP , in case of CFG3 device CM IP is erouter0 IP.
            if ( ( (if_type($server_ip)=="rg_ip") && (strtolower($currentOpMode) !="ethernet") ) || (if_type($server_ip) =="lan_ip") || (($modelName == "CGA4131COM" || $modelName == "CGA4332COM") && (if_type($server_ip)=="remote_ip"))) 
             {
+		setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_failed",true);
                 LogStr( " : Interface check FAILED" );
             	if($passLockEnable == "true"){
 					
@@ -316,6 +317,7 @@ function create_session(){
 								
 				}else{
 					$failedAttempt_mso=0;
+					setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_success",true);
                                         LogStr( " : potd SUCCESS" );
 					setStr("Device.Users.User.1.NumOfFailedAttempts",$failedAttempt_mso.toString(),true);
             		exec("/usr/bin/logger -t GUI -p local5.notice 'User:mso login'");
@@ -326,6 +328,7 @@ function create_session(){
             }
             else if ("" == $curPwd1)
             {
+				setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_failed",true);
                                 LogStr( " : potd FAILED (cannot get passwrd from backend)" );
 				session_destroy();
 				echo( '<script type="text/javascript"> alert("Can not get password for mso from backend!"); history.back(); </script>');
@@ -361,6 +364,7 @@ function create_session(){
 				}
 	
 				if($flag_mso==0){
+					setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_failed",true);
                                         LogStr( " : potd FAILED" );
 				 	session_destroy();
 					echo( '<script type="text/javascript"> alert("Incorrect password for mso!"); history.back(); </script>');
@@ -387,6 +391,7 @@ function create_session(){
 			//$curPwd2 = getStr("Device.Users.User.2.X_CISCO_COM_Password");
 			if ( !innerIP($client_ip) && (if_type($server_ip)!="rg_ip") && (if_type($server_ip)!="remote_ip") )
 			{
+				setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_failed",true);
                                 LogStr( " : Interface check FAILED" );
 				if($passLockEnable == "true"){
 					
@@ -422,6 +427,7 @@ function create_session(){
 				}
 	
 				if($flag_cusadmin==0){
+					setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_failed",true);
                                         LogStr( " : Password FAIL" );
 				 	session_destroy();
 					echo( '<script type="text/javascript"> alert("Incorrect password for cusadmin! You have '+$cusAdminRemainingAttempts+' remaining login attempts; after '+$cusAdminRemainingAttempts+' attempt your account will be locked for 5 mins."); history.back(); </script>');
@@ -434,6 +440,7 @@ function create_session(){
 				}else{
 					$failedAttempt_cusadmin=0;
 					setStr("Device.Users.User.2.NumOfFailedAttempts",$failedAttempt_cusadmin.toString(),true);
+					setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_success",true);
 					exec("/usr/bin/logger -t GUI -p local5.notice 'User:cusadmin login'");
 					if($passVal=="Default_PWD"){
 							$newLoginAttempt=$cusAdminLoginCount+1;
