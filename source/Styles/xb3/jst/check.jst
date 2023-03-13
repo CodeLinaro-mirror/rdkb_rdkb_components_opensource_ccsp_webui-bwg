@@ -331,7 +331,7 @@ function create_session(){
 				setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_failed",true);
                                 LogStr( " : potd FAILED (cannot get passwrd from backend)" );
 				session_destroy();
-				echo( '<script type="text/javascript"> alert("Can not get password for mso from backend!"); history.back(); </script>');
+				echo( '<script type="text/javascript"> alert("Can not get password from backend!"); history.back(); </script>');
             }
             else
           	{
@@ -367,7 +367,7 @@ function create_session(){
 					setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_failed",true);
                                         LogStr( " : potd FAILED" );
 				 	session_destroy();
-					echo( '<script type="text/javascript"> alert("Incorrect password for mso!"); history.back(); </script>');
+					echo( '<script type="text/javascript"> alert("Username or password is incorrect!"); history.back(); </script>');
 				}
             }
         }
@@ -500,7 +500,7 @@ function create_session(){
             {
 		        session_destroy();
             }
-		    echo( '<script type="text/javascript"> alert("Incorrect user name!"); history.back(); </script>');
+		    echo( '<script type="text/javascript"> alert("Username or password is incorrect!"); history.back(); </script>');
         }
     }
     else
