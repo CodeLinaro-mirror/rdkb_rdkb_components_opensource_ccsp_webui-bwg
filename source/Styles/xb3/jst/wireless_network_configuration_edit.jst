@@ -354,14 +354,24 @@ $(document).ready(function() {
 		var ssid_number			= "<?% echo( $id); ?>";
 		if (!$("#broadcastSSID").prop("checked") && ("1"==ssid_number || "2"==ssid_number))
 		{
-			jConfirm(
-				"WARNING:<br/> Disabling Broadcast Network Name (SSID) will disable Wi-Fi Protected Setup (WPS) functionality. Are you sure you want to change?"
-				, "Are You Sure?"
-				,function(ret) {
-				if(!ret) {
-					$("#broadcastSSID").prop("checked", true)
-				}
-			});
+			if ( "CGA4332COM"  ==  "<?% echo( $model_name); ?>" )
+				jConfirm(
+					"WARNING:<br/> Disabling Broadcast Network Name (SSID). Are you sure you want to change?"
+					, "Are You Sure?"
+					,function(ret) {
+					if(!ret) {
+						$("#broadcastSSID").prop("checked", true)
+					}
+				});
+			else
+				jConfirm(
+					"WARNING:<br/> Disabling Broadcast Network Name (SSID) will disable Wi-Fi Protected Setup (WPS) functionality. Are you sure you want to change?"
+					, "Are You Sure?"
+					,function(ret) {
+					if(!ret) {
+						$("#broadcastSSID").prop("checked", true)
+					}
+				});
 		}	
 	});
 
