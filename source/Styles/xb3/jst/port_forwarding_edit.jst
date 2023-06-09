@@ -78,22 +78,11 @@ $v6_begin_addr = "0000:0000:0000:0000";
 $v6_end_addr = "ffff:ffff:ffff:fffe";
 ?>
 
-<style type="text/css">
-
-label{
-	margin-right: 10px !important;
-}
-
-.form-row input.ipv6-input {
-	width: 35px;
-}
-
-</style>
-
 
 <script type="text/javascript">
 $(document).ready(function() {
     comcast.page.init("Advanced > Port Forwarding > Add Service", "nav-port-forwarding");
+    $("label").addClass("port_label");
     $('#service_name').focus();
 
     var jsNetMask = "<?% echo( $LanSubnetMask); ?>";

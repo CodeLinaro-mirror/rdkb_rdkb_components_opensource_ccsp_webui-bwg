@@ -28,10 +28,6 @@
 
 <?% include('includes/nav.jst'); ?>
 
-<style type="text/css">
-	label{	margin-right: 10px !important;}
-	.form-row input.ipv6-input {width: 35px;}
-</style>
 
 <?%
 $enableDMZ		= getStr("Device.NAT.X_CISCO_COM_DMZ.Enable");
@@ -65,7 +61,7 @@ $IPv6Prefix = substr($IPv6Prefix,0, $IPv6Prefix.lastIndexOf("::"));
 <script type="text/javascript">
 $(document).ready(function() {
 	comcast.page.init("Advanced > DMZ", "nav-dmz");
-	
+	$("label").addClass("label_style");
 	var jsEnableDMZ = <?% echo( $enableDMZ );?>;
 	var jsHost = "<?% echo( $host );?>".split(".");
 	var jsHostv6 = "<?% echo( $hostv6); ?>";

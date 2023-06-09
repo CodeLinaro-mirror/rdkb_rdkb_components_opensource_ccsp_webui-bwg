@@ -520,7 +520,7 @@ $(document).ready(function() {
 	<div class="module forms">
 		<h2>WAN IP Setup</h2>
 		<div class="form-row ">
-        <p id="curNatIp"><strong>Current WAN-NAT IP Address:</strong>&nbsp;<span id='curNatIpInfo1'></span><span id='curNatIpInfo2' style="display:none;text-decoration:blink;"> Your IP has been released.Click on "Renew IP" to obtain new ip.</span><span id='curNatIpInfo3' style="display:none;text-decoration:blink;"></span></p>
+        <p id="curNatIp"><strong>Current WAN-NAT IP Address:</strong>&nbsp;<span id='curNatIpInfo1'></span><span id='curNatIpInfo2' class="wan_address"> Your IP has been released.Click on "Renew IP" to obtain new ip.</span><span id='curNatIpInfo3' class="wan_address"></span></p>
 		</div>	
 			<div class="form-row odd" id="row_ipmethod">
 				<label for="wan_ip_method">WAN IP Method:</label>
@@ -546,8 +546,8 @@ $(document).ready(function() {
 			</div>			
 
             <div class="form-btn " id="row_dhcpctrl">
-                    <span id="release"><a id="release_wan" style="position:relative; top: 0px ; left: -220px; cursor: default;" href="javascript:void(0);" rel="release_ip"><img src="cmn/img/release_ip_off.gif" alt="Release IP" name="release_ip" /></a></span>
-					<span id="renew"><a id="renew_wan" style="position:relative; top: 0px ; left: -220px; cursor: default;" href="javascript:void(0);" rel="renew_ip"><img src="cmn/img/renew_ip_off.gif" alt="Renew IP" name="renew_ip" /></a></span>
+                    <span id="release"><a id="release_wan" class="ip_style" href="javascript:void(0);" rel="release_ip"><img src="cmn/img/release_ip_off.gif" alt="Release IP" name="release_ip" /></a></span>
+					<span id="renew"><a id="renew_wan" class="ip_style" href="javascript:void(0);" rel="renew_ip"><img src="cmn/img/renew_ip_off.gif" alt="Renew IP" name="renew_ip" /></a></span>
 			</div>
 
 				  

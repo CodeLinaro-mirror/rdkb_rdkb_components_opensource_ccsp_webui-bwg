@@ -39,17 +39,11 @@ $isManageEnabled = getStr("Device.X_Comcast_com_ParentalControl.ManagedSites.Ena
 	if ("" != $ret){echo( $ret);	exit(0);}
 ?>
 
-<style>
-        label[for="time_start_hour-1"], label[for="on"], label[for="time_end_hour-1"] ,label[for="time_start_hour-2"], label[for="time_end_hour-2"]{
-    margin-right: 10px;
-}
-
-</style>
-
 <script  type="text/javascript">
 
 $(document).ready(function() {
 	comcast.page.init("Content Control > Managed Sites", "nav-sites");
+	$("label[for='time_start_hour-1'],[for='on'],[for='time_end_hour-1'],[for='time_start_hour-2'],[for='time_end_hour-2'").addClass("label_mar");
     var token = "<?% echo(  $_SESSION['Csrf_token'] );?>"; 
     jQuery.validator.addMethod("url2", function(value, element, param) {
        if (value.indexOf('//www.') > 0) {
@@ -748,7 +742,7 @@ $.validator.addMethod("no_space", function(value, element, param) {
 						<td headers='number' class=\"row-label alt\">" +$k+ "</td>\
 						<td headers='device-name' id='HostName-" +$k+ "' >" +$Host[$i.toString()]['HostName']+ "</td>\
 						<td headers='IP' id='IPAddress-" +$k+ "' >" +$Host[$i.toString()]['IPShow']+ "</td>\
-						<td headers='trusted-or-not' style='min-width: 92px;'>\
+						<td headers='trusted-or-not' class='managed_site_table'>\
 						<span id=\"trusted_user_"+$k+"\" switch-val=\""+( $Host[$i.toString()]['Trusted'] == 'true' ? "on" : "off" )+"\"></span>\
 						</td>\
 						</tr>\
@@ -904,7 +898,7 @@ $.validator.addMethod("no_space", function(value, element, param) {
 
     for($i=0; $i<$URLNums; $i++){
      //generate edit blocked URL part 
-    	echo( "<div id=\"edit-" + $blockedSitesURL[$i.toString()]['InstanceID'] + "\" class=\"edit-URL content\" style='display:none'>\
+    	echo( "<div id=\"edit-" + $blockedSitesURL[$i.toString()]['InstanceID'] + "\" class=\"edit-URL content hidden\" >\
     	<h1>Content Control > Managed Sites > Edit Blocked Site</h1>\
       <form id=\"pageForm-" + $blockedSitesURL[$i.toString()]['InstanceID'] + "\" class=\"pageForm\">\
 	    <div class=\"module\">\
@@ -924,7 +918,7 @@ $.validator.addMethod("no_space", function(value, element, param) {
 
     for($i=0; $i<$KeywordNums; $i++){
      //generate edit blocked Keyword part 
-    	echo( "<div id=\"edit-" + $blockedSitesKeyWord[$i.toString()]['InstanceID'] + "\" class=\"edit-Keyword content\" style='display:none'>\
+    	echo( "<div id=\"edit-" + $blockedSitesKeyWord[$i.toString()]['InstanceID'] + "\" class=\"edit-Keyword content hidden\" >\
     	<h1>Content Control > Managed Sites > Edit Blocked Keyword </h1>\
       <form id=\"pageForm-" + $blockedSitesKeyWord[$i.toString()]['InstanceID'] + "\" class=\"pageForm\">\
 	    <div class=\"module\">\

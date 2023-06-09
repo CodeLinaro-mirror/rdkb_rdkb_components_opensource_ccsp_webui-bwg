@@ -53,7 +53,7 @@ $(document).ready(function() {
 							return;
 						}
 						else {
-							document.getElementById('event').innerHTML='<h2>MTA SIP Packet Log</h2><table summary="This table shows SIP Packet Log" id="event_logs_today" class="data" style="word-break:break-all"><thead><th id="sip_value">Description</th><th width="111" id="sip_time">Time</th></thead><tbody></tbody><tfoot><tr class="acs-hide"><td headers="sip_value">null</td><td headers="sip_time">null</td></tr></tfoot></table>';
+							document.getElementById('event').innerHTML='<h2>MTA SIP Packet Log</h2><table summary="This table shows SIP Packet Log" id="event_logs_today" class="data mtaTable"><thead><th id="sip_value">Description</th><th width="111" id="sip_time">Time</th></thead><tbody></tbody><tfoot><tr class="acs-hide"><td headers="sip_value">null</td><td headers="sip_time">null</td></tr></tfoot></table>';
 						}
 						
 						$.each(results,function(key,value) {
@@ -93,7 +93,7 @@ $(document).ready(function() {
 		</div>
 	</div> <!-- end .module -->
 	<div class="form-btn">
-		<input id="showlogs" type="button" value="REFRESH" class="btn" style="position:relative;top:0px;left:300px;"/>
+		<input id="showlogs" type="button" value="REFRESH" class="btn mtaRefresh"/>
 	</div>
 </div><!-- end #content -->
 

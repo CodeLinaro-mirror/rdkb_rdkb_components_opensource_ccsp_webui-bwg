@@ -348,18 +348,6 @@ else {
 	}
 
 ?>
-
-
-<style>
-.forms .readonlyLabel {
-	margin: 4px 40px;
-}
-
-#content {
-	display: none;
-}
-
-</style>
  
 <script type="text/javascript">
 
@@ -777,7 +765,7 @@ $(document).ready(function() {
 	if ("false"=="<?% echo( $wps_config);?>"){
 	/*
 		$(".wps_config").html('<h2>Wi-Fi Client Setup Configuration(WPS)</h2>\
-		<p style="color:red;font-size:130%;font-style:bold;">WPS function is disabled and can not be enabled now!</p>\
+		<p class="wps_mess">WPS function is disabled and can not be enabled now!</p>\
 		<p>You can take these steps to enable WPS:</p>\
 		<p/>(1) enable at least one private Wi-Fi interface</p>\
 		<p/>(2) its security mode is not WEP/WPA-TKIP/WPA2-TKIP</p>\
@@ -834,7 +822,7 @@ $(document).ready(function() {
 	}
 
 	// now we can show target content
-	$("#content").show();
+	$("#content_wifi").css('display', 'inline-block');
 
 	if (isBridge != 'router' || $ForceDisable == 'true') { 
    		if ("mso" == "<?% echo( $_SESSION["loginuser"]); ?>"){
@@ -1240,7 +1228,7 @@ function showSteeringHistoryDialog() {
 		$.virtualDialog({
 			title: "Band Steering History",
 			content: $("#band_steering_history_content"),
-			footer: '<input id="pop_button" type="button" value="Close" style="float: right;" />',
+			footer: '<input id="pop_button" type="button" value="Close" class="wifi_btn" />',
 			width: "600px"
 		});
 		$("#pop_button").off("click").on("click", function(){
@@ -1311,24 +1299,24 @@ function saveBandSteeringSettings()
 }
 </script>
 
-<div id="content">
-<h1>Gateway > Connection > Wi-Fi</h1>
+<div id="content_wifi">
+<h1 class="wifi_heading">Gateway > Connection > Wi-Fi</h1>
 <div id="educational-tip">
 	<p class="tip">Manage your Wi-Fi connection settings.</p>
 	<p class="hidden">Click <strong>EDIT</strong> next to the Network Name you'd like to modify its Wi-Fi network settings: Network Name (SSID), Mode, Security Mode, Channel, Network Password (Key), and Broadcasting feature.</p>
 	<p class="hidden" ><strong>MAC Filter Setting</strong> is specific to each Network Name (SSID). Select a MAC Filtering Mode.</p>
-	<span class="hidden" style="position:relative; top:-15px ; left: 2px;"><ul style="margin: 1.3em; "><li type="disc" >Allow- All (Default): All wireless client stations can connect to the Gateway; no MAC filtering rules.</li>
+	<span class="hidden wifi_manage"><ul class="wifi_ul"><li type="disc" >Allow- All (Default): All wireless client stations can connect to the Gateway; no MAC filtering rules.</li>
 	<li type="disc">Allow: Only the devices in the "Wireless Control List" are allowed to connect to the Gateway.</li>
 	<li type="disc">Deny: Wireless devices in the "Wireless Control List" are not allowed to connect to the Gateway.</li></ul></span>
-	<p class="hidden" style="position:relative; top:-20px ; left: 2px;"><strong>Wireless Control List:</strong> Displays the wireless devices (by Network Name and MAC Address) that were manually added or auto-learned.</p>
-	<p class="hidden" style="position:relative; top:-20px ; left: 2px;"><strong>Auto-Learned Wireless Devices</strong> are currently connected to the Gateway. </p>
-	<p class="hidden" style="position:relative; top:-20px ; left: 2px;"><strong>Manually-Added Wireless Devices:</strong> Enter a unique name and MAC address for the wireless device you want to manually add, then click <strong>ADD.</strong> </p>
+	<p class="hidden wifi_tip"><strong>Wireless Control List:</strong> Displays the wireless devices (by Network Name and MAC Address) that were manually added or auto-learned.</p>
+	<p class="hidden wifi_tip"><strong>Auto-Learned Wireless Devices</strong> are currently connected to the Gateway. </p>
+	<p class="hidden wifi_tip"><strong>Manually-Added Wireless Devices:</strong> Enter a unique name and MAC address for the wireless device you want to manually add, then click <strong>ADD.</strong> </p>
 </div> 
        <?%
             if($ForceDisable == "true") {
          ?>
-                      <div class= "error" style="text-align: center;" >
-                             <h3 style="width:92%"><?% echo( _("WiFi is configured to be disabled"));?></h3>
+                      <div class= "error description" >
+                             <h3 class="wifi_width"><?% echo( _("WiFi is configured to be disabled"));?></h3>
                           </div>
               <?%
              }
@@ -1359,21 +1347,21 @@ function saveBandSteeringSettings()
 		<th id="private-Blank" class="edit" width="10%">&nbsp;</th>
 	</tr>
 	<tr class="form-row odd">
-		<td headers="private-Name" class="noTrimSpace"><b><font color="black" style="white-space: pre-wrap;overflow-wrap: break-word;"><?% echo( $network_name); ?></font></b></td>
+		<td headers="private-Name" class="noTrimSpace"><b><font color="black" class="wifi_ntwrk"><?% echo( $network_name); ?></font></b></td>
 		<td headers="private-Frequency"><?% echo( $feq_band); ?></td>
 		<td headers="private-MAC"><?% echo( $mac_address); ?>   </td>
 		<td headers="private-Security"><?% echo( encrypt_map($encrypt_mode, $encrypt_method));?></td>
 		<td headers="private-Blank"><a href="wireless_network_configuration_edit.jst?id=1" class="btn">Edit</a></td>
 	</tr>
 	<tr class="form-row">
-		<td headers="private-Name" class="noTrimSpace"><b><font color="black" style="white-space: pre-wrap;overflow-wrap: break-word;"><?% echo( $network_name1); ?></font></b></td>
+		<td headers="private-Name" class="noTrimSpace"><b><font color="black" class="wifi_ntwrk"><?% echo( $network_name1); ?></font></b></td>
 		<td headers="private-Frequency"><?% echo( $feq_band1); ?></td>
 		<td headers="private-MAC"><?% echo( $mac_address1); ?>   </td>
 		<td headers="private-Security"><?% echo( encrypt_map($encrypt_mode1, $encrypt_method1)); ?></td>
 		<td headers="private-Blank"><a href="wireless_network_configuration_edit.jst?id=2" class="btn">Edit</a></td>
 	</tr>
 	</table>
-	<div class="btn-group" style="display: none;">
+	<div class="btn-group hidden">
 		<a href="wireless_network_configuration_wps.jst" class="btn">Add Wi-Fi Protected Setup (WPS) Client</a>
 	</div>
 </div> <!-- end .module -->
@@ -1424,7 +1412,7 @@ function saveBandSteeringSettings()
 		?>
 		</tbody>
 	</table>
-	<div id="no_public_wifi" style="display: none;">
+	<div id="no_public_wifi hidden">
 		<p>There are no valid public Wi-Fi found!</p>
 	</div>
 </div>
@@ -1531,76 +1519,76 @@ function saveBandSteeringSettings()
 		<label for="reverse_enabled" class="acs-hide"></label>
 		<input type="radio"  name="Reverse_Direction_Grant" value="enabled"  id="reverse_enabled" <?% if ("true"==$reverse_enabled) echo( 'checked="checked"');?> /><b>Enable</b>
 	</div>
-	<div class="form-row" id="Ext1" style="display:none;">
+	<div class="form-row hidden" id="Ext1">
 		<label for="Extension_Channel1">Extension Channel:</label>
 		<select name="Extension_Channel" id="Extension_Channel1">
 		<option value="AboveControlChannel" selected="selected">2442MHz(Channel5)</option>
 		</select>
 	</div>
-	<div class="form-row" id="Ext2" style="display:none;">
+	<div class="form-row hidden" id="Ext2">
 		<label for="Extension_Channel2">Extension Channel:</label>
 		<select name="Extension_Channel" id="Extension_Channel2">
 		<option value="AboveControlChannel" selected="selected">2447MHz(Channel6)</option>
 		</select>
 	</div>
-	<div class="form-row" id="Ext3" style="display:none;">
+	<div class="form-row hidden" id="Ext3" >
 		<label for="Extension_Channel3">Extension Channel:</label>
 		<select name="Extension_Channel" id="Extension_Channel3">
 		<option value="AboveControlChannel" selected="selected">2452MHz(Channel7)</option>
 		</select>
 	</div>
-	<div class="form-row" id="Ext4" style="display:none;">
+	<div class="form-row hidden" id="Ext4">
 		<label for="Extension_Channel4">Extension Channel:</label>
 		<select name="Extension_Channel" id="Extension_Channel4">
 		<option value="AboveControlChannel" selected="selected">2457MHz(Channel8)</option>
 		</select>
 	</div>
-	<div class="form-row" id="Ext5" style="display:none;">
+	<div class="form-row hidden" id="Ext5" >
 		<label for="Extension_Channel5">Extension Channel:</label>
 		<select name="Extension_Channel" id="Extension_Channel5">
 		<option value="AboveControlChannel" <?% if ("AboveControlChannel"==$ext_channel) echo( 'selected="selected"');?> >2462MHz(Channel9)</option>
 		<option value="BelowControlChannel" <?% if ("BelowControlChannel"==$ext_channel) echo( 'selected="selected"');?> >2437MHz(Channel1)</option>
 		</select>
 	</div>
-	<div class="form-row" id="Ext6" style="display:none;">
+	<div class="form-row hidden" id="Ext6">
 		<label for="Extension_Channel6">Extension Channel:</label>
 		<select name="Extension_Channel" id="Extension_Channel6">
 		<option value="AboveControlChannel" <?% if ("AboveControlChannel"==$ext_channel) echo( 'selected="selected"');?> >2467MHz(Channel10)</option>
 		<option value="BelowControlChannel" <?% if ("BelowControlChannel"==$ext_channel) echo( 'selected="selected"');?> >2427MHz(Channel2)</option>
 		</select>
 	</div>
-	<div class="form-row" id="Ext7" style="display:none;">
+	<div class="form-row hidden" id="Ext7">
 		<label for="Extension_Channel7">Extension Channel:</label>
 		<select name="Extension_Channel" id="Extension_Channel7">
 		<option value="AboveControlChannel" <?% if ("AboveControlChannel"==$ext_channel) echo( 'selected="selected"');?> >2472MHz(Channel11)</option>
 		<option value="BelowControlChannel" <?% if ("BelowControlChannel"==$ext_channel) echo( 'selected="selected"');?> >2432MHz(Channel3)</option>
 		</select>
 	</div>
-	<div class="form-row" id="Ext8" style="display:none;">
+	<div class="form-row hidden" id="Ext8" >
 		<label for="Extension_Channel8">Extension Channel:</label>
 		<select name="Extension_Channel" id="Extension_Channel8">
 		<option value="BelowControlChannel" selected="selected">2437MHz(Channel4)</option>
 		</select>
 	</div>
-	<div class="form-row" id="Ext9" style="display:none;">
+	<div class="form-row hidden" id="Ext9">
 		<label for="Extension_Channel9">Extension Channel:</label>
 		<select name="Extension_Channel" id="Extension_Channel9">
 		<option value="BelowControlChannel" selected="selected">2442MHz(Channel5)</option>
 		</select>
 	</div>
-	<div class="form-row" id="Ext10" style="display:none;">
+	<div class="form-row hidden" id="Ext10" >
 		<label for="Extension_Channel10">Extension Channel:</label>
 		<select name="Extension_Channel" id="Extension_Channel10">
 		<option value="BelowControlChannel" selected="selected">2447MHz(Channel6)</option>
 		</select>
 	</div>
-	<div class="form-row" id="Ext11" style="display:none;">
+	<div class="form-row hidden" id="Ext11">
 		<label for="Extension_Channel11">Extension Channel:</label>
 		<select name="Extension_Channel" id="Extension_Channel11">
 		<option value="BelowControlChannel" selected="selected">2452MHz(Channel7)</option>
 		</select>
 	</div>
-	<div class="form-row" id="Ext0" style="">
+	<div class="form-row" id="Ext0" >
 		<label for="Extension_Channel0">Extension Channel:</label>
 		<select name="Extension_Channel" id="Extension_Channel0">
 		<option value="Auto" selected="selected">Auto</option>
@@ -1731,7 +1719,7 @@ function saveBandSteeringSettings()
 
 <div class="module data data div_radio_setting">
 	<h2>5 GHz Wireless Advanced Setting</h2><br/>
-	<div class="form-row odd" style="display:none;">
+	<div class="form-row odd hidden" >
 		<label for="BG_protection_mode1">BG Protection Mode:</label>
 		<select name="BG_protection_mode1" id="BG_protection_mode1">
 			<option value="Auto" selected="selected">Auto</option>
@@ -1884,7 +1872,7 @@ function saveBandSteeringSettings()
 		<label for="BS_Logging">Physical Rate Threshold(5 GHz):</label>
 		<input type="text" id="PhyRateThreshold2" value="<?% echo($PhyRateThreshold2); ?>" />
 	</div>
-	<div class="form-row " id="band_steering_history_content" class="content_message" style="display: none;">
+	<div class="form-row content_message hidden " id="band_steering_history_content">
 	
 		<table class="data" id="table_band_steering" >
 		<tr>
@@ -1904,7 +1892,7 @@ function saveBandSteeringSettings()
 		</div>
 	</div>
 </div>
-<div class="module data" id="mac_admin_temp" style="display: none;">
+<div class="module data hidden" id="mac_admin_temp" >
 	<h2>MAC Filter Setting</h2>
 	<div>
 		<p>This may take several seconds...</p>
@@ -2047,30 +2035,30 @@ function saveBandSteeringSettings()
 			<option value="2" ><?% /*echo $network_name1;*/?></option>
 		</select>
 	</div-->
-	<div class="form-row" style="display: none;">
+	<div class="form-row hidden">
 		<label for="wps_ssid">SSID:</label>
 		<select name="ssid" id="wps_ssid">
 			<option value="<?% echo($f_e_ssid); ?>" selected="selected"><?% echo($f_e_ssid); ?></option>
 		</select>
 	</div>
 	<div class="form-row odd">
-		<span class="readonlyLabel label">WPS:</span>
+		<span class="readonlyLabel wifireadonlyLabel label">WPS:</span>
 		<span id="wps_switch"></span>
 	</div>
 	<!--div class="form-row ">
-		<span class="readonlyLabel">Security:</span> 
+		<span class="readonlyLabel wifireadonlyLabel">Security:</span> 
 		<span class="value" id="wps_security"></span>
 	</div>
 	<div class="form-row odd">
-		<span class="readonlyLabel">Encryption:</span>
+		<span class="readonlyLabel wifireadonlyLabel">Encryption:</span>
 		<span class="value" id="wps_encryption"></span>
 	</div-->
 	<div class="form-row ">
-		<span class="readonlyLabel">AP PIN:</span> 
+		<span class="readonlyLabel wifireadonlyLabel">AP PIN:</span> 
 		<span class="value" id="wps_pin">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<?% echo($wps_pin); ?></span>
 	</div>
 	<div class="form-row odd">
-		<span class="readonlyLabel label">WPS Pin Method:</span>
+		<span class="readonlyLabel wifireadonlyLabel label">WPS Pin Method:</span>
 		<span id="pin_switch"></span>
 	</div>
 </div>
@@ -2103,7 +2091,7 @@ function saveBandSteeringSettings()
 	</div>
 	<div class="form-btn">
 	<label for="wps_pair" class="acs-hide"></label>
-		<input id="wps_pair"   name="wps_pair"   type="submit" style="text-transform : none;" value="PAIR WITH MY Wi-Fi CLIENT" class="btn" size="3" />
+		<input id="wps_pair"   name="wps_pair"   type="submit" value="PAIR WITH MY Wi-Fi CLIENT" class="btn restore_style" size="3" />
 		<label for="wps_cancel" class="acs-hide"></label>
 		<input id="wps_cancel" name="wps_cancel" type="button" value="CANCEL " class="btn" onclick="pair_cancel()"/>
 	</div>

@@ -34,19 +34,11 @@ $PTEnable=getStr("Device.NAT.X_CISCO_COM_PortTriggers.Enable");
 }*/
 ?>
 
-<style>
-	td:not(.edit) {word-break: break-all;}
-	table td {
-		white-space: pre-wrap;
-		overflow-wrap: break-word;
-	}
-</style>
-
 <script type="text/javascript">
 $(document).ready(function() {
 var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
     comcast.page.init("Advanced > Port Triggering", "nav-port-triggering");
-
+	$("table.data").find("td").addClass("port_table");
 	$("#pt_switch").radioswitch({
 		id: "port-triggering-switch",
 		radio_name: "triggering",
@@ -196,7 +188,7 @@ var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
     		<span class="readonlyLabel label">Port Triggering:</span>	
 			<span id="pt_switch"></span>
     	</div>
-		<!--div class="select-row" style="color:red">Switch this button will make all service Active/Inactive</div-->
+		<!--div class="select-row port_color">Switch this button will make all service Active/Inactive</div-->
 	</div>
 	</form>
 

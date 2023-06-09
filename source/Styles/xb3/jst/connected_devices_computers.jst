@@ -38,25 +38,6 @@
         $encrypt_mode1 = getStr("Device.WiFi.AccessPoint.2.Security.ModeEnabled");
 ?>
 
-<style>
-table a:link, table a:visited {
-        text-decoration: none;
-        color: #808080;
-}
-#host-name, #offline-device-host-name{
-	width : 35%;
-}
-#dhcp-or-reserved, #offline-device-dhcp-reserve{
-	width : 17%;
-}
-#rssi-level, #connection-type, #offline-device-conncection{
-	width : 12%
-}
-#editbutton{
-	padding-left : 0px;
-}
-</style>
-
 <div id="content"  class="cnt-device-main">
         <h1>Connected Devices > Devices</h1>
      <div id="educational-tip">
@@ -795,7 +776,7 @@ table a:link, table a:visited {
                         //$Hotspot_SSID_clientsNum = getStr("Device.X_COMCAST-COM_GRE.Tunnel.1.SSID.1.AssociatedDeviceNumberOfEntries");
                         return $Hotspot_SSID_clients;
                 }
-    echo( '<div  class="module forms data div-pub-network" style="position:relative; top:10px; ">');
+    echo( '<div  class="module forms data div-pub-network condev_div">');
         echo( '<h2>Online Devices-xfinitywifi SSID</h2>');
         echo( '<table   class="data" summary="this table displays online devices connected to xfinitywifi SSID">');
                 echo( '<tr>');
@@ -906,7 +887,7 @@ for ($i=0; $i < $onlinePrivateNetworkHost['hostNum']; $i++) {
         $ID      = $onlinePrivateNetworkHost[$i.toString()]['instanceID'];
         $AddrSrc = $onlinePrivateNetworkHost[$i.toString()]['AddressSource'];
 	echo ("\
-        <div id='edit-device-"+$ID+"'  class='edit-device content' style='display:none'>\
+        <div id='edit-device-"+$ID+"'  class='edit-device content hidden' >\
         <h1>Connected Devices > Devices > Edit Device</h1>\
         <div  class='educational-tip-edit'>\
         <p  class='tip'>Change the IP address assignment method for Online Devices.</p>\
@@ -926,7 +907,7 @@ for ($i=0; $i < $onlinePrivateNetworkHost['hostNum']; $i++) {
                         <span  class='value'>"+$onlinePrivateNetworkHost[$i.toString()]['Connection']+"</span>\
                         </div>\
                         <div  class='form-row'>\
-                                <label for='ip' style='margin:4px 5px 0 0;'>Configuration:</label>\
+                                <label for='ip' class='condev_config'>Configuration:</label>\
                                 <input type='radio' name='ip' value='"+$AddrSrc+"' "+( ($AddrSrc == 'DHCP') ? "checked='checked'" : '' )+ " class='ip_dchp' id='ip_dhcp-" +$ID+"' />\
                                 <label  class=\"radio\" for=\"ip_dhcp-" +$ID+"\">DHCP</label>\
                                 <br/>\
@@ -969,7 +950,7 @@ for ($i=0; $i < $offlinePrivateNetworkHost['hostNum']; $i++) {
         $ID      = $offlinePrivateNetworkHost[$i.toString()]['instanceID'];
         $AddrSrc = $offlinePrivateNetworkHost[$i.toString()]['AddressSource'];
 	echo("\
-        <div id=\"offline-edit-device-" +$ID+ "\"  class=\"edit-device content \" style='display:none'>\
+        <div id=\"offline-edit-device-" +$ID+ "\"  class=\"edit-device content hidden\" >\
         <h1>Connected Devices > Devices > Edit Device</h1>\
                     <div  class=\"educational-tip-edit\">\
                     <p  class=\"tip\">Change the IP address assignment method for Offline Devices.</p>\
@@ -989,7 +970,7 @@ for ($i=0; $i < $offlinePrivateNetworkHost['hostNum']; $i++) {
                 <span  class=\"value\">"+$offlinePrivateNetworkHost[$i.toString()]['Connection']+"</span>\
                 </div>\
                 <div  class=\"form-row\">\
-                <label for=\"ip\" style='margin:4px 5px 0 0;'>Configuration:</label>\
+                <label for=\"ip\" class='condev_config'>Configuration:</label>\
                 <input type=\"radio\" name=\"ip\" value=\"" +$AddrSrc+" \"" +( ($AddrSrc == "DHCP") ? "checked='checked'" : '' )+ " class=\"ip_dchp\" id=\"ip_dhcp-" +$ID+"\"/>\
                 <label  class=\"radio\" for=\"ip_dhcp-" +$ID+"\">DHCP</label>\
                 <br/>\

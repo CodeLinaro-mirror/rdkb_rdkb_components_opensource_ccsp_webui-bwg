@@ -28,35 +28,12 @@
 
 <?% include('includes/nav.jst'); ?>
 
-<style type="text/css">
-.gateway_address{
-	width: 31px;
-}
-
-label{
-	margin-right: 10px !important;
-}
-
-#pageForm3 span, #pageForm3 label, #pageForm4 label{
-	width: 100px;
-}
-
-.traceError{
-	width: 350px;
-}
-
-.noError{
-	width: 554px;
-	height:250px;
-}
-
-</style>
-
 <script type="text/javascript">
 $(document).ready(function() {
 	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
+	$("label").addClass("label_style");
 	comcast.page.init("Troubleshooting > Network Diagnostic Tools", "nav-diagnostic-tools");
-	
+	$('#traceroute_dialog').hide();
 	$.validator.addMethod("url_no_http", function(value, element) {
 		return this.optional(element)||/^(((([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(%[\da-f]{2})|[!\$&'\(\)\*\+,;=]|:)*@)?(((\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])\.(\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])\.(\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5])\.(\d|[1-9]\d|1\d\d|2[0-4]\d|25[0-5]))|((([a-z]|\d|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(([a-z]|\d|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])*([a-z]|\d|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])))\.)+(([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])*([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])))\.?)(:\d*)?)(\/((([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(%[\da-f]{2})|[!\$&'\(\)\*\+,;=]|:|@)+(\/(([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(%[\da-f]{2})|[!\$&'\(\)\*\+,;=]|:|@)*)*)?)?(\?((([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(%[\da-f]{2})|[!\$&'\(\)\*\+,;=]|:|@)|[\uE000-\uF8FF]|\/|\?)*)?(\#((([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(%[\da-f]{2})|[!\$&'\(\)\*\+,;=]|:|@)|\/|\?)*)?$/i.test(value);
 	}, "Please enter a valid URL.");
@@ -398,7 +375,7 @@ function showTracerouteDialog(width) {
 	$.virtualDialog({
 		title: "Traceroute Tool",
 		content: $("#traceroute_dialog"),
-		footer: '<input id="pop_button" type="button" value="Close" style="float: right;" />',
+		footer: '<input id="pop_button" type="button" value="Close" class="diag_float" />',
 		width: width
 	});
 	$("#pop_button").off("click").on("click", function(){
@@ -548,7 +525,7 @@ function checkTraceError(traceResults){
 					<input type="text" maxlength="3" id="trace_ipv4_address_3" name="ipv4_address_3" class="gateway_address" value="" />.
 				<label for="trace_ipv4_address_4"  class="acs-hide"></label>
 					<input type="text" maxlength="3" id="trace_ipv4_address_4" name="ipv4_address_4" class="gateway_address" value="" />
-				<input id="trace_ipv4" name="trace_ipv4" type="button" value="Start Traceroute" class="btn" style="float: right;" />
+				<input id="trace_ipv4" name="trace_ipv4" type="button" value="Start Traceroute" class="btn diag_float"  />
 			</div>	
 			<div class="form-row odd">
 				<label for="trace_ipv6_address_1">IPv6 Address:</label>
@@ -567,17 +544,17 @@ function checkTraceError(traceResults){
 				<input type="text" class="gateway_address" name="ipv6_address_7" id="trace_ipv6_address_7" maxlength="4" value="">:
 				<label for="trace_ipv6_address_8"  class="acs-hide"></label>
 				<input type="text" class="gateway_address" name="ipv6_address_8" id="trace_ipv6_address_8" maxlength="4" value="">
-				<input id="trace_ipv6" name="trace_ipv6" type="button" value="Start Traceroute" class="btn" style="float: right;" />
+				<input id="trace_ipv6" name="trace_ipv6" type="button" value="Start Traceroute" class="btn diag_float" />
 	   		</div>			
 	</div> <!-- end .module -->	
 	</form>
 	
 </div><!-- end #content -->
 
-<div id="traceroute_dialog" class="content_message" style="display: none;">
+<div id="traceroute_dialog" class="content_message" >
 	<p>Traceroute Results:</p>
 	<label for="pop_trace" class="acs-hide"></label>
-	<textarea id="pop_trace" name="pop_trace" readonly="readonly"  style="resize: none;">Loading...
+	<textarea id="pop_trace" name="pop_trace" readonly="readonly"  class="popTrace">Loading...
 	</textarea>
 </div>
 

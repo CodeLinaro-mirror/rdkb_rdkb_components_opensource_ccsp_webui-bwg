@@ -293,24 +293,6 @@ csrfProtector.init();
 	<script type="text/javascript" src="./cmn/js/utilityFunctions.js?v=1"></script>
     <script type="text/javascript" src="./cmn/js/comcast.js"></script>
     
-	<style>
-	#div-skip-to {
-		position:relative; 
-		left: 150px;
-		top: -300px;
-	}
-
-	#div-skip-to a {
-		position: absolute;
-		top: 0;
-	}
-
-	#div-skip-to a:active, #div-skip-to a:focus {
-		top: 300px;
-		color: #0000FF;		
-		/*background-color: #b3d4fc;*/
-	}
-	</style>	
 </head>
 <script type="text/javascript">
 	$(document).ready(function() {
@@ -334,8 +316,8 @@ csrfProtector.init();
 
 		<!--Header-->
 		<div id="header">
-			<h2 id="logo" style="margin-top: 10px"><img src="./cmn/img/logo_xfinity.png" alt="Company logo" title="Company logo" /></h2>
-			<p style="margin: -0.7em 0;">
+			<h2 id="logo" class="logo_title"><img src="./cmn/img/logo_xfinity.png" alt="Company logo" title="Company logo" /></h2>
+			<p class="bridmar">
 				<strong>
 				<?%
 					if($lanMode == "bridge-static") echo(( 'The Device is currently in Advanced Bridge Mode'));
@@ -345,7 +327,7 @@ csrfProtector.init();
 			</p>
 		</div> <!-- end #header -->
 
-		<div id='div-skip-to' style="display: none;">
+		<div id='div-skip-to' class="acs-hide">
 			<a id="skip-link" name="skip-link" href="#content">Skip to content</a>
 		</div>
 		

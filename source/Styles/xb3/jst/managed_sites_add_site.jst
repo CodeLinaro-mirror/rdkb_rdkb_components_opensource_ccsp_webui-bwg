@@ -27,12 +27,6 @@
 </div><!-- end #sub-header -->
 
 <?% include('includes/nav.jst'); ?>
-
-<style>
-        label[for="time_start_hour"], label[for="on"], label[for="time_end_hour"] {
-    margin-right: 10px;
-}
-</style>
 <?%
 $isManageEnabled = getStr("Device.X_Comcast_com_ParentalControl.ManagedSites.Enable");
         if($isManageEnabled == "false"){
@@ -43,7 +37,7 @@ $isManageEnabled = getStr("Device.X_Comcast_com_ParentalControl.ManagedSites.Ena
 <script type="text/javascript">
 $(document).ready(function() {
     comcast.page.init("Content Control > Managed Sites > Add Blocked Domain", "nav-sites");
-
+    $("label[for='time_start_hour'],[for='on'],[for='time_end_hour']").addClass("label_mar");
     jQuery.validator.addMethod("url2", function(value, element, param) {
         if (value.indexOf('//www.') > 0) {
             value = value.replace("//www.","//");

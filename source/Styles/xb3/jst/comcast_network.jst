@@ -26,14 +26,6 @@
 
 <?% include('includes/nav.jst'); ?>
 
-<style type="text/css">
-
-#content {
-	display: none;
-}
-
-</style>
-
 <script type="text/javascript">
 $(document).ready(function() {
     comcast.page.init("Gateway > Connection > Comcast Network", "nav-comcast-network");
@@ -48,7 +40,7 @@ $(document).ready(function() {
 	}
 	
 	// now we can show target content
-	$("#content").show();
+	$("#content_network").css('display', 'inline-block');
 
 });
 </script>
@@ -113,8 +105,7 @@ function sec2dhms($sec)
 
 ?>
 
-<div id="content">
-
+<div id="content_network">
 <h1>Gateway > Connection > Comcast Network</h1>
 
 <div id="educational-tip">
@@ -671,35 +662,35 @@ $device_value["AdditionalSoftwareVersion"] 	= getStr("Device.DeviceInfo.Addition
 <div class="module forms">
 	<h2>Cable Modem</h2>
 	<div class="form-row ">
-		<span class="readonlyLabel" style="color:#333333">HW Version:</span>
+		<span class="readonlyLabel networkColor">HW Version:</span>
 		<span class="value"><?% echo( $device_value['HardwareVersion']);?></span>
 	</div>
 	<div class="form-row odd">
-		<span class="readonlyLabel" style="color:#333333">Vendor:</span>
+		<span class="readonlyLabel networkColor">Vendor:</span>
 		<span class="value"><?% echo( $device_value['Manufacturer']);?></span>
 	</div>
 	<div class="form-row ">
-		<span class="readonlyLabel" style="color:#333333">BOOT Version:</span>
+		<span class="readonlyLabel networkColor">BOOT Version:</span>
 		<span class="value"><?% echo( $device_value['BootloaderVersion']);?></span>
 	</div>
 	<div class="form-row odd">
-		<span class="readonlyLabel" style="color:#333333">Core Version:</span>
+		<span class="readonlyLabel networkColor">Core Version:</span>
 		<span class="value"><?% echo( $CM_value["CoreVersion"]);?></span>
 	</div>
 	<div class="form-row ">
-		<span class="readonlyLabel" style="color:#333333">Model:</span>
+		<span class="readonlyLabel networkColor">Model:</span>
 		<span class="value"><?% echo( $device_value['ModelName']);?></span>
 	</div>
 	<div class="form-row odd">
-		<span class="readonlyLabel" style="color:#333333">Product Type:</span>
+		<span class="readonlyLabel networkColor">Product Type:</span>
 		<span class="value"><?% echo( $device_value['ProductClass']);?></span>
 	</div>
 	<div class="form-row ">
-		<span class="readonlyLabel" style="color:#333333">Flash Part:</span>
+		<span class="readonlyLabel networkColor">Flash Part:</span>
 		<span class="value"><?% echo( $device_value['Hardware']);?> MB</span>
 	</div>
 	<div class="form-row odd">
-		<span class="readonlyLabel" style="color:#333333">Download Version:</span>
+		<span class="readonlyLabel networkColor">Download Version:</span>
 		<span class="value"><?% echo( $device_value['AdditionalSoftwareVersion']);?></span>
 	</div>
 </div>
@@ -724,38 +715,38 @@ for ($i=1, $j=1; $i<count($ds_ids); $i++)
 }
 ?>
 
-<div class="module" style="overflow:auto">
+<div class="module netFlow">
 	<table class="data" cellspacing="0" cellpadding="0">
 	<thead>
 		<tr>
-			<td class="row-label acs-th"><div style="width: 100px">Downstream</div></td>
+			<td class="row-label acs-th"><div class="netWidth">Downstream</div></td>
 			<td class="row-label acs-th" colspan="<?% echo( count($ds_ids));?>">Channel Bonding Value</td>
 		</tr>
 	</thead>
 	<tbody>
 		<tr class="">
 			<th class="row-label ">Index</td>
-			<?% for ($i=1; $i<count($ds_ids); $i++) echo( '<td><div style="width: 100px">'+$i+'</div></td>');?>
+			<?% for ($i=1; $i<count($ds_ids); $i++) echo( '<td><div class="netWidth">'+$i+'</div></td>');?>
 		</tr>
 		<tr class="odd">
 			<th class="row-label ">Lock Status</td>
-			<?% for ($i=1; $i<count($ds_ids); $i++) echo( '<td><div style="width: 100px">'+$ds_tab[$i]['LockStatus']+'</div></td>');?>
+			<?% for ($i=1; $i<count($ds_ids); $i++) echo( '<td><div class="netWidth">'+$ds_tab[$i]['LockStatus']+'</div></td>');?>
 		</tr>
 		<tr class="">
 			<th class="row-label ">Frequency</td>
-			<?% for ($i=1; $i<count($ds_ids); $i++) echo( '<td><div style="width: 100px">'+$ds_tab[$i]['Frequency']+'</div></td>');?>
+			<?% for ($i=1; $i<count($ds_ids); $i++) echo( '<td><div class="netWidth">'+$ds_tab[$i]['Frequency']+'</div></td>');?>
 		</tr>
 		<tr class="odd">
 			<th class="row-label ">SNR</td>
-			<?% for ($i=1; $i<count($ds_ids); $i++) echo( '<td><div style="width: 100px">'+$ds_tab[$i]['SNRLevel']+'</div></td>');?>
+			<?% for ($i=1; $i<count($ds_ids); $i++) echo( '<td><div class="netWidth">'+$ds_tab[$i]['SNRLevel']+'</div></td>');?>
 		</tr>
 		<tr class="">
 			<th class="row-label ">Power Level</td>
-			<?% for ($i=1; $i<count($ds_ids); $i++) echo( '<td><div style="width: 100px">'+$ds_tab[$i]['PowerLevel']+'</div></td>');?>
+			<?% for ($i=1; $i<count($ds_ids); $i++) echo( '<td><div class="netWidth">'+$ds_tab[$i]['PowerLevel']+'</div></td>');?>
 		</tr>
 		<tr class="odd">
 			<th class="row-label ">Modulation</td>
-			<?% for ($i=1; $i<count($ds_ids); $i++) echo( '<td><div style="width: 100px">'+$ds_tab[$i]['Modulation']+'</div></td>');?>
+			<?% for ($i=1; $i<count($ds_ids); $i++) echo( '<td><div class="netWidth">'+$ds_tab[$i]['Modulation']+'</div></td>');?>
 		</tr>
 	</tbody>
 	</table>
@@ -779,42 +770,42 @@ for ($i=1, $j=1; $i<count($us_ids); $i++)
 }
 ?>
 
-<div class="module" style="overflow:auto">
+<div class="module netFlow">
 	<table class="data" cellspacing="0" cellpadding="0">
 	<thead>
 		<tr>
-			<td class="row-label acs-th"><div style="width: 100px">Upstream</div></td>
+			<td class="row-label acs-th"><div class="netWidth">Upstream</div></td>
 			<td class="row-label acs-th" colspan="<?% echo( count($us_ids));?>">Channel Bonding Value</td>
 		</tr>
 	</thead>
 	<tbody>
 		<tr class="">
 			<th class="row-label ">Index</td>
-			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div style="width: 100px">'+$i+'</div></td>');?>
+			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div class="netWidth">'+$i+'</div></td>');?>
 		</tr>
 		<tr class="odd">
 			<th class="row-label ">Lock Status</td>
-			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div style="width: 100px">'+$us_tab[$i]['LockStatus']+'</div></td>');?>
+			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div class="netWidth">'+$us_tab[$i]['LockStatus']+'</div></td>');?>
 		</tr>
 		<tr class="">
 			<th class="row-label ">Frequency</td>
-			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div style="width: 100px">'+$us_tab[$i]['Frequency']+'</div></td>');?>
+			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div class="netWidth">'+$us_tab[$i]['Frequency']+'</div></td>');?>
 		</tr>
 		<tr class="odd">
 			<th class="row-label ">Symbol Rate</td>
-			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div style="width: 100px">'+$us_tab[$i]['SymbolRate']+'</div></td>');?>
+			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div class="netWidth">'+$us_tab[$i]['SymbolRate']+'</div></td>');?>
 		</tr>
 		<tr class="">
 			<th class="row-label ">Power Level</td>
-			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div style="width: 100px">'+$us_tab[$i]['PowerLevel']+'</div></td>');?>
+			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div class="netWidth">'+$us_tab[$i]['PowerLevel']+'</div></td>');?>
 		</tr>
 		<tr class="odd">
 			<th class="row-label ">Modulation</td>
-			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div style="width: 100px">'+$us_tab[$i]['Modulation']+'</div></td>');?>
+			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div class="netWidth">'+$us_tab[$i]['Modulation']+'</div></td>');?>
 		</tr>
 		<tr class="">
 			<th class="row-label ">Channel Type</td>
-			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div style="width: 100px">'+$us_tab[$i]['ChannelType']+'</div></td>');?>
+			<?% for ($i=1; $i<count($us_ids); $i++) echo( '<td><div class="netWidth">'+$us_tab[$i]['ChannelType']+'</div></td>');?>
 		</tr>
 	</tbody>
 	</table>
@@ -834,7 +825,7 @@ for ($i=1, $j=1; $i<count($ec_ids); $i++)
 }
 ?>
 
-<div class="module" style="overflow:auto">
+<div class="module netFlow">
 	<table class="data" cellspacing="0" cellpadding="0">
 	<thead>
 		<tr>
@@ -844,15 +835,15 @@ for ($i=1, $j=1; $i<count($ec_ids); $i++)
 	<tbody>
 		<tr class="">
 			<th class="row-label ">Unerrored Codewords</td>
-			<?% for ($i=1; $i<count($ec_ids); $i++) echo( '<td><div style="width: 100px">'+$ec_tab[$i]['UnerroredCodewords']+'</div></td>');?>
+			<?% for ($i=1; $i<count($ec_ids); $i++) echo( '<td><div class="netWidth">'+$ec_tab[$i]['UnerroredCodewords']+'</div></td>');?>
 		</tr>
 		<tr class="odd">
 			<th class="row-label ">Correctable Codewords</td>
-			<?% for ($i=1; $i<count($ec_ids); $i++) echo( '<td><div style="width: 100px">'+$ec_tab[$i]['CorrectableCodewords']+'</div></td>');?>
+			<?% for ($i=1; $i<count($ec_ids); $i++) echo( '<td><div class="netWidth">'+$ec_tab[$i]['CorrectableCodewords']+'</div></td>');?>
 		</tr>
 		<tr class="">
 			<th class="row-label ">Uncorrectable Codewords</td>
-			<?% for ($i=1; $i<count($ec_ids); $i++) echo( '<td><div style="width: 100px">'+$ec_tab[$i]['UncorrectableCodewords']+'</div></td>');?>
+			<?% for ($i=1; $i<count($ec_ids); $i++) echo( '<td><div class="netWidth">'+$ec_tab[$i]['UncorrectableCodewords']+'</div></td>');?>
 		</tr>
 	</tbody>
 	</table>

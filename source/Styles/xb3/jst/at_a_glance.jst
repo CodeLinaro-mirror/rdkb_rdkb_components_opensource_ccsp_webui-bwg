@@ -110,12 +110,6 @@ else
 
 <?% include('includes/nav.jst'); ?>
 
-<style>
-#bridge_method.disabled:hover {
-	cursor:not-allowed
-}
-</style>
-
 <script type="text/javascript">
 var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 $(document).ready(function() {
@@ -369,7 +363,7 @@ function popUp(URL) {
 				<span class="readonlyLabel label">Bridge Mode:</span>
 				<span id="bridge_switch"></span>
 			</div>
-			<div id="bridge_method" class="select-row <?% if($bridge_mode=='router') echo( 'disabled'); ?>" style="margin-left: 105px;width: 150px;">
+			<div id="bridge_method" class="select-row bridge_style <?% if($bridge_mode=='router') echo( 'disabled'); ?>">
 				<input type="radio" name="bridge_method" value="bridge-static" id="bridge_method_advanced" <?% if($bridge_mode=='router') echo( 'disabled="disabled"'); ?> <?% if($bridge_mode=='bridge-static') echo( 'checked="checked"'); ?> /><b>Advanced</b>
 				<input type="radio" name="bridge_method" value="full-bridge-static" id="bridge_method_basic" <?% if($bridge_mode=='router') echo( 'disabled="disabled"'); ?> <?% if($bridge_mode=='full-bridge-static') echo( 'checked="checked"'); ?> /><b>Basic</b>
 			</div>

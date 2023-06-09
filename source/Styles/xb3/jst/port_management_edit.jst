@@ -106,14 +106,6 @@ for ($i = count($connDevArray) - 1; $i >= 0; --$i) {
 
 ?>
 
-<style type="text/css">
-
-label{
-	margin-right: 10px !important;
-}
-
-</style>
-
 <script type="text/javascript">
 var o_id = <?% echo( isset($id) ? $id : "null"); ?>;
 var o_ruleEntry = <?% echo( (count($ruleEntry)>0) ? json_encode($ruleEntry) : "null"); ?>;
@@ -411,7 +403,7 @@ function onRefreshConnectedDev() {
 
 $(document).ready(function() {
     comcast.page.init("Advanced > Port Management > <?% echo( $pageTypeStr); ?> Rule", "nav-port-management");
-
+	$("label").addClass("label_style");
 	initPmFields();
 	initConnDevTable();
 	initValidation();
@@ -503,7 +495,7 @@ $(document).ready(function() {
 
 		<div class="form-row">
 			<strong><p>Select a device to add IP address</p></strong>
-			<input  id="device" type="button" value="Connected Device" class="btn"  style="position:relative;top:0px;right: 0px;"/>
+			<input  id="device" type="button" value="Connected Device" class="btn portAdd_btn"/>
 		</div>
 
 		<div class="form-btn">
@@ -515,25 +507,7 @@ $(document).ready(function() {
 	</form>
 </div><!-- end #content -->
 
-<style type="text/css">
-
-#pop_btn_group {
-	overflow: hidden;
-	padding: 2px;
-	margin-top: 4px;
-}
-#pop_btn_group #load_ind {
-	display: none;
-}
-#pop_btn_group_right {
-	float: right;
-}
-#pop_btn_group_right #add_btn, #pop_btn_group_right #close_btn {
-	margin-right: 15px;
-}
-
-</style>
-<div id="device_list" style="display: none;">
+<div id="device_list">
 	<table summary="This table lists all connected devices which are in true static ip range">
 	<tr>
 		<th id="hdr_name">Device Name</th>

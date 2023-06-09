@@ -132,7 +132,7 @@ if(!$isMSO) {
 			<h2 id="logo"><img src="./cmn/img/logo_xfinity.png" alt="Company logo" title="Company logo" /></h2>
 		</div> <!-- end #header -->
 
-		<div id='div-skip-to' style="display: none;">
+		<div id='div-skip-to' class="acs-hide">
 			<a id="skip-link" name="skip-link" href="#content">Skip to content</a>
 		</div>
 
@@ -154,8 +154,8 @@ if($webuiIsEnabled == "false"){
 ?>
 <div  id="content">
         <div  id=forwarding-items>
-                <div class="module data" style="width: 717px; margin: 89px">
-                        <div id="content" style="text-align: center;">
+                <div class="module data content-div">
+                        <div id="content" class="description">
                                 <br>
                                 <h3>Web UI is disabled for this gateway.<br></h3>
                                  <br>
@@ -166,25 +166,25 @@ if($webuiIsEnabled == "false"){
 <?% } else { ?>
 <!--div id="nav"-->
 <h1>Admin Tool Login</h1>
-<div style="float: left; margin: 0 20px 20px 0; width: 60%; height:190px;background:white;">
+<div  class="index_div">
 
 	<form action="check.jst" method="post" id="pageForm"  onsubmit="return f();">
 	<div class="form-row">
 		<p>Please login to manage your router.</p>
 	</div>
 	<div>
-		<table style="background:white; text-align:center;">
+		<table class="index_table">
 			<tr>
 				<td><label for="username"><b>Username:</b></label></td>
-				<td><input type="text"     id="username" name="username" style="width: 250px;" class="text" autocomplete="off" /></td>
+				<td><input type="text"     id="username" name="username"  class=" login_width text" autocomplete="off" /></td>
 			</tr>
 			<tr>
 				<td><label for="password"><b>Password:</b></label></td>
-				<td><input type="password" id="password" name="password" style="width: 250px;" class="text" autocomplete="off" /></td>
+				<td><input type="password" id="password" name="password"  class="login_width text" autocomplete="off" /></td>
 			</tr>
 		</table>
 	</div>
-	<div class="form-btn" style="margin-top: 25px;text-align:center;">
+	<div class="form-btn" id="login_btn">
 		<input type="submit" class="btn" value="Login" />
 	</div>
 </form>

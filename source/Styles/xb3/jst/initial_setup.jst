@@ -38,17 +38,10 @@ $DHCPV6Time	= "";
 $HTTPSConfigDownloadEnable   = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.HTTPSConfigDownload.Enabled");
 ?>
 
-<style type="text/css">
-
-label{
-	margin-right: 10px !important;
-}
-
-</style>
-
 <script type="text/javascript">
 $(document).ready(function() {
 	comcast.page.init("Gateway > Initial Setup", "nav-initial-setup");
+	$("label").addClass("label_style");
 	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
 	var isBridge = "<?% echo( $_SESSION["lanMode"]); ?>";
         var login_user = "<?% echo( $_SESSION["loginuser"]); ?>";
@@ -1055,8 +1048,8 @@ function edmz()
 		?>
 
     		<div class="form-row odd" >
-    			<label for="router_name" style="position:relative; top: 0px ; left: -130px;">Router Name:</label>
-    			<input style="position:relative; top: 0px ; left: -130px;" type="text" size="15" maxlength="15" value="<?% echo( $routername); ?>" name="routername" id="router_name" class="" />
+    			<label for="router_name" class="in_setup">Router Name:</label>
+    			<input type="text" size="15" maxlength="15" value="<?% echo( $routername); ?>" name="routername" id="router_name" class=" in_setup" />
     	    </div>			
 
 			<div class="form-btn odd">

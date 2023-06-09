@@ -108,11 +108,6 @@ if("false"==$broadcastSSID_1 && "false"==$broadcastSSID_2) $wps_config	= "false"
 
 ?>
 
-<style>
-span[for="wps"], span[for="pin"], span[for="method"] {
-    margin-right: 10px !important;
-}
-</style>
 <script type="text/javascript">
 function validChecksum(PIN)
 {
@@ -175,7 +170,7 @@ function set_config(target)
 
 $(document).ready(function() {
     comcast.page.init("Gateway > Connection > Wireless > Add Wireless Client", "nav-wifi-config");
-
+	$("span[for='wps'],[for='pin'], [for='method']").addClass("label_style");
 	var G_wps_enabled	= <?% echo( ($wps_enabled === "true" ? "true" : "false")); ?>;
 	var G_wps_method	= "<?% echo( $wps_method); ?>";
 
@@ -274,13 +269,13 @@ $(document).ready(function() {
 	
 	if ("false"=="<?% echo( $wps_config);?>"){
 		$(".wps_config").html('<h2>Add Wi-Fi Client (WPS)</h2>'
-		+'<p style="color:red;font-size:130%;font-style:bold;">WPS function is disabled and can not be enabled now!</p>'
-		+'<p style="color: #838c91;">You can take these steps to enable WPS:</p>'
-		+'<p style="color: #838c91;">(1) Enable at least one private Wi-Fi interface</p>'
-		+'<p style="color: #838c91;">(2) Its security mode is not WEP/WPA-TKIP/WPA2-TKIP</p>'
-		+'<p style="color: #838c91;">(3) Its network name is not hidden</p>'
-		+'<!--p style="color: #838c91;">(4) Its MAC filter function is not enabled</p-->'
-		+'<p style="color: #838c91;">Then please refresh(or back to) this page and try again.</p>');
+		+'<p class="wpsmess">WPS function is disabled and can not be enabled now!</p>'
+		+'<p class="wpscolor">You can take these steps to enable WPS:</p>'
+		+'<p class="wpscolor">(1) Enable at least one private Wi-Fi interface</p>'
+		+'<p class="wpscolor">(2) Its security mode is not WEP/WPA-TKIP/WPA2-TKIP</p>'
+		+'<p class="wpscolor">(3) Its network name is not hidden</p>'
+		+'<!--p class="wpscolor">(4) Its MAC filter function is not enabled</p-->'
+		+'<p class="wpscolor">Then please refresh(or back to) this page and try again.</p>');
 		return;
 
 		$(".wps_config *").not(".radioswitch_cont, .radioswitch_cont *").off("click").prop("disabled", true).addClass("disabled").removeClass("selected");
@@ -301,7 +296,7 @@ $(document).ready(function() {
 	<form method="post" id="wps_form">
 		<div class="module forms enable wps_config">
 			<h2>Add Wi-Fi Client (WPS)</h2>
-			<div class="form-row" style="display: none;">
+			<div class="form-row hidden" >
 				<label for="ssid">SSID:</label>
 				<select name="ssid" id="wps_ssid">
 					<option value="<?% echo( $f_e_ssid); ?>" selected="selected"><?% echo( $f_e_ssid); ?></option>

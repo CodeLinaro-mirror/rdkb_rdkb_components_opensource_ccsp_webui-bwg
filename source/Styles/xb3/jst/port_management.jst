@@ -46,12 +46,6 @@ $ruleType = getStr($baseObjName+'RuleType');
 }*/
 
 ?>
-<style>
-
-	table td {
-		white-space: pre;
-	}
-</style>
 <script type="text/javascript">
 var o_pmEnabled = <?% echo( $pmEnabled ? 'true' : 'false'); ?>;
 var o_ruleType = "<?% echo( $ruleType); ?>";
@@ -348,7 +342,7 @@ function initPmFields() {
 
 $(document).ready(function() {
     comcast.page.init("Advanced > True Static IP Port Management", "nav-port-management");
-
+	$("table.data").find("td").addClass("port_managetable");
 	initPmFields();
 	initEvents();
 });

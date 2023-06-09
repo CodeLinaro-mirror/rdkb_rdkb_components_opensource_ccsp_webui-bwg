@@ -52,28 +52,6 @@ include('includes/hash.jst');
 	<script type="text/javascript" src="./cmn/js/comcast.js"></script>
 	<script type="text/javascript" src="./cmn/js/lib/bootstrap.min.js"></script>
     <script type="text/javascript" src="./cmn/js/lib/bootstrap-waitingfor.js"></script>
-
-	<style>
-		#div-skip-to {
-			position:relative;
-			left: 150px;
-			top: -300px;
-		}
-
-		#div-skip-to a {
-			position: absolute;
-			top: 0;
-		}
-
-		#div-skip-to a:active, #div-skip-to a:focus {
-			top: 300px;
-			color: #0000FF;
-			/*background-color: #b3d4fc;*/
-		}
-		#header{
-			height: 500px;
-		}
-	</style>
 </head>
 
 <body>
@@ -81,11 +59,11 @@ include('includes/hash.jst');
 	<div id="container">
 
 		<!--Header-->
-		<div id="header">
+		<div id="header" class="check_header">
 			<h2 id="logo"><img src="./cmn/img/logo_xfinity.png" alt="Company logo" title="Company logo" /></h2>
 		</div> <!-- end #header -->
 
-		<div id='div-skip-to' style="display: none;">
+		<div id='div-skip-to' class="acs-hide">
 			<a id="skip-link" name="skip-link" href="#content">Skip to content</a>
 		</div>
 		<div id="main-content">

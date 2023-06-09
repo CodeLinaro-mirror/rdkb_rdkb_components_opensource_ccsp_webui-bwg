@@ -31,36 +31,10 @@ csrfProtector.init();
 		<meta name="author" content="">
 		<title>XFINITY Smart Internet</title>
 		<link rel="stylesheet" href="cmn/css/styles.css">
+		<link rel="stylesheet" href="cmn/css/cp.css">
 	</head>
 
 <!-- for Dual Band Network -->
-<style>
-
-#WiFi_Password_01,#WiFi_Name_01,#WiFi_Name_02
-,#WiFi_Password_02,#WiFi_Name_04,#WiFi_Password_04,#WiFi_Password_05,
-#WiFi_Name_05{
-	white-space: pre;
-}
-
-.confirm-text{
-	font-family: 'xfinSansLt';
-	font-size: 14px;
-	line-height: 24px;
-	color: #fff;
-	-webkit-font-smoothing: antialiased;
-}
-
-.left-settings	{
-	padding: 10px 30px 0px 0px;
-	text-align: right;
-	font-family: 'xfinSansLt';
-	font-size: 14px;
-	line-height: 24px;
-	color: #888;
-	-webkit-font-smoothing: antialiased;
-}
-
-</style>
 
 <?% include('includes/utility.jst'); ?>
 <?%
@@ -915,91 +889,91 @@ $(document).ready(function(){
 			</div>
 			<br><br>
 		</div>
-		<div id="personalize" style="display: none;" class="portal">
+		<div id="personalize" class="portal hidden">
 			<br>
-			<h1 style="margin: 20px auto 0 auto;">
+			<h1 class="captive_personalize">
 				Create Your Wi-Fi Name & Password
 			</h1>
-			<p style="width: 500px;">
-				This step is <b style="color: #DC4343;">required</b>, so choose something that you will easily remember.<br>
+			<p class="captive_personalize2">
+				This step is <b class="captive_color">required</b>, so choose something that you will easily remember.<br>
 				You'll have to reconnect your devices using the new credentials.
 			</p>
 			<hr>
-				<p name="dualBand" style="margin: 1px 40px 0 0;">2.4 GHz Network</p>
-				<div id="NameContainer" class="container" style="display: none;">
+				<p name="dualBand" class="captive_2.4">2.4 GHz Network</p>
+				<div id="NameContainer" class="container hidden">
 					<div class="requirements">
 						<div id="NameMessageTop" class="top">Let's try that again.</div>
 						<div id="NameMessageBottom" class="bottom">Choose a different name than the one printed on your gateway.</div>
 						<div class="arrow"></div>
 					</div>
 				</div>
-				<p style="display:inline; margin: 1px 40px 0 0; text-align: right;">Wi-Fi Name</p>
-				<input style="display:inline; margin: 4px 0 0 -8px;" id="WiFi_Name" type="text" placeholder="Example: [account name] Wi-Fi" maxlength="32" class="">
+				<p class="captive_name">Wi-Fi Name</p>
+				<input id="WiFi_Name" type="text" placeholder="Example: [account name] Wi-Fi" maxlength="32" class="captive_example ">
 				<br>
-				<div id="PasswordContainer" class="container" style="display: none;">
+				<div id="PasswordContainer" class="container hidden" >
 					<div class="requirements">
 						<div id="PasswordMessageTop" class="top">Let's try that again.</div>
 						<div id="PasswordMessageBottom" class="bottom">Choose a different name than the one printed on your gateway.</div>
 						<div class="arrow"></div>
 					</div>
 				</div>
-				<p style="display:inline; margin: 1px 40px 0 -60px; text-align: right;">Wi-Fi Password</p>
-				<span style="display:inline; margin: 4px 0 0 -26px;" id="password_field"><input id="WiFi_Password" type="text" placeholder="Minimum Eight Characters" maxlength="63" class="" ></span>
-				<div id="showPass" style="display:inline-table; margin: 4px 0 0 -90px;">
-					<a href="javascript:void(0)" style="white-space: pre;">Hide </a>
+				<p class="captive_pass">Wi-Fi Password</p>
+				<span id="password_field"><input id="WiFi_Password" type="text" placeholder="Minimum Eight Characters" maxlength="63" class="captive_pwdfield " ></span>
+				<div id="showPass" class="captive_showpass">
+					<a href="javascript:void(0)" class="captive_whitespace">Hide </a>
 			    </div>
-				<div id="passwordIndicator" style="display: none;">
+				<div id="passwordIndicator hidden">
 					<div class="progress-bg"><div id="passwordStrength"></div></div>
 					<p id="passwordInfo" class="password-text"></p>
 				</div>
 				<div name="dualBand" id="showDualConfig">
 				<br>
-					<p style="margin: 10px 40px 0 -10px;">5 GHz Network</p>
-					<div id="NameContainer5" class="container" style="display: none;">
+					<p class="captive_net">5 GHz Network</p>
+					<div id="NameContainer5" class="container hidden">
 						<div class="requirements">
 							<div id="NameMessageTop5" class="top">Let's try that again.</div>
 							<div id="NameMessageBottom5" class="bottom">Choose a different name than the one printed on your gateway.</div>
 							<div class="arrow"></div>
 						</div>
 					</div>
-					<p style="display:inline; margin: 1px 40px 0 0; text-align: right;">Wi-Fi Name</p>
-					<input style="display:inline; margin: 4px 0 0 -8px;" id="WiFi5_Name" type="text" placeholder="Example: [account name] Wi-Fi" maxlength="32" class="">
+					<p class="captive_name">Wi-Fi Name</p>
+					<input class="captive_example" id="WiFi5_Name" type="text" placeholder="Example: [account name] Wi-Fi" maxlength="32" class="">
 					<br>
-					<div id="PasswordContainer5" class="container" style="display: none;">
+					<div id="PasswordContainer5" class="container hidden" >
 						<div class="requirements">
 							<div id="PasswordMessageTop5" class="top">Let's try that again.</div>
 							<div id="PasswordMessageBottom5" class="bottom">Choose a different name than the one printed on your gateway.</div>
 							<div class="arrow"></div>
 						</div>
 					</div>
-					<p style="display:inline; margin: 1px 40px 0 -60px; text-align: right;">Wi-Fi Password</p>
-					<span style="display:inline; margin: 4px 0 0 -26px;" id="password5_field"><input id="WiFi5_Password" type="text" placeholder="Minimum Eight Characters" maxlength="63" class="" ></span>
-					<div id="show5Pass" style="display:inline-table; margin: 4px 0 0 -90px;">
-						<a href="javascript:void(0)" style="white-space: pre;">Hide </a>
+					<p class="captive_pass">Wi-Fi Password</p>
+					<span class="captive_pwdfield" id="password5_field"><input id="WiFi5_Password" type="text" placeholder="Minimum Eight Characters" maxlength="63" class="" ></span>
+					<div id="show5Pass" class="captive_showpass">
+						<a href="javascript:void(0)" class="captive_whitespace">Hide </a>
 				    </div>
-					<div id="passwordIndicator5" style="display: none;">
+					<div id="passwordIndicator5" class="hidden">
 						<div class="progress-bg"><div id="passwordStrength5"></div></div>
 						<p id="passwordInfo5" class="password-text"></p>
 					</div>
 				</div>
 			<hr>
-			<div id="showDual" style="display:inline; margin:0 260px 0 0;">
+			<div id="showDual" class="showdual">
 				<a id="showDualText" href="javascript:void(0)">Show More Settings</a>
 			</div>
 			<br>
-			<div id="dualSettings" class="checkbox" style="margin:0 50px; display: none;">
+			<div id="dualSettings" class="checkbox checkbox_mar hidden" >
 				<br><br>
 				<input id="selectSettings" type="checkbox" name="selectSettings">
 			    	<label for="selectSettings" class="insertBox checkLabel"></label> 
-			    	<div class="check-copy" style="color: #888;">Use same settings for 2.4GHz and 5GHz Wi-Fi networks.</div>
+			    	<div class="check-copy captive_copy" >Use same settings for 2.4GHz and 5GHz Wi-Fi networks.</div>
 		    	</div>
 			<br><br>
 			<div>
-				<button id="button_next" style="text-align: center; width: 215px; display: none;">Next</button>
+				<button id="button_next" class="captive_btn">Next</button>
 			</div>
 			<br><br>
 		</div>
-		<div id="confirm" style="display: none;" class="portal">
+		<div id="confirm" class="portal hidden">
 			<h1>Confirm Wi-Fi Settings</h1>
 			<hr>
 			<table align="center" border="0">
@@ -1017,7 +991,7 @@ $(document).ready(function(){
 					<td class="final-settings" id="WiFi_Password_01" ></td>
 					<td class="final-settings" id="WiFi_Password_pass_01" ></td>
 					<td id="showPass01">
-						<a href="javascript:void(0)" style="white-space: pre; display: none;">Hide </a>
+						<a href="javascript:void(0)" class="captive_whitespace hidden">Hide </a>
 				    </td>
 				</tr>
 				<tr>
@@ -1037,28 +1011,28 @@ $(document).ready(function(){
 					<td class="final-settings" id="WiFi5_Password_01" ></td>
 					<td class="final-settings" id="WiFi5_Password_pass_01" ></td>
 					<td id="show5Pass01">
-						<a href="javascript:void(0)" style="white-space: pre; display: none;">Hide </a>
+						<a href="javascript:void(0)" class="captive_whitespace hidden">Hide </a>
 				    </td>
 				</tr>
 			</table>
 			<hr>
-			<p style="text-align: left; margin: 13px 0 0 115px;">
+			<p class="captive_self_text">
 				Send yourself a text with your Wi-Fi name and password.<br>
 				This is an optional one-time-only text.
 			</p>
-			<div id="phoneNumberContainer" class="container" style="display: none;">
-				<div class="requirements" style="top: 20px; left: 495px;">
+			<div id="phoneNumberContainer" class="container hidden" >
+				<div class="requirements captive_requirement">
 					<div id="phoneNumberMessageTop" class="top">Text (SMS)</div>
 					<div id="phoneNumberMessageBottom" class="bottom">Texts are not encrypted. You can always view Wi-Fi name/password under My Account instead.</div>
 					<div class="arrow"></div>
 				</div>
 			</div>
 			<div id="text_sms">
-				<p style="text-align: left; margin: 27px 0 0 115px;">Your Mobile Number (<b>Optional</b>)</p>
+				<p class="captive_mobilenum">Your Mobile Number (<b>Optional</b>)</p>
 				<input id="phoneNumber" type="text" placeholder="1(  )  -  " class=""><br/><br/>
 			</div>
-			<div id="agreementContainer" class="container" style="display: none;">
-				<div class="requirements" style="top: -6px; left: 509px;">
+			<div id="agreementContainer" class="container hidden" >
+				<div class="requirements captive_container">
 					<div id="agreementMessageTop" class="top">Confirmation</div>
 					<div id="agreementMessageBottom" class="bottom">Please confirm your agreement to receive a text message.</div>
 					<div class="arrow"></div>
@@ -1066,8 +1040,8 @@ $(document).ready(function(){
 				</div>
 			<div id="concent_check" class="checkbox">
 				<input id="concent" type="checkbox" name="concent">
-			    	<label for="concent" class="insertBox" style="margin: -40px 10px 0 15px;"></label>
-			    	<div class="check-copy" style="text-align: left; color: #888;">
+			    	<label for="concent" class="insertBox captive_insertBox" ></label>
+			    	<div class="check-copy captive_copy1" >
 					I agree to receive a text message from Comcast via<br/>
 					automated technology to my mobile number provided<br/>
 					regarding my Wi-Fi name and password.<br/>
@@ -1080,7 +1054,7 @@ $(document).ready(function(){
 			</div>
 			<br><br>
 		</div>
-		<div id="setup" style="display: none;" class="portal">
+		<div id="setup"  class="portal hidden">
 			<h1>Join your new Wi-Fi Network</h1>
 			<p>Your Wi-Fi will begin broadcasting in about a minute.<br>
 				<b>You'll have to reconnect your device using the new credentials.</b>
@@ -1100,7 +1074,7 @@ $(document).ready(function(){
 					<td class="final-settings" id="WiFi_Password_02" ></td>
 					<td class="final-settings" id="WiFi_Password_pass_02" ></td>
 					<td id="showPass02">
-						<a href="javascript:void(0)" style="white-space: pre; display: none;">Hide </a>
+						<a href="javascript:void(0)" class="captive_whitespace hidden">Hide </a>
 				    </td>
 				</tr>
 				<tr>
@@ -1119,29 +1093,29 @@ $(document).ready(function(){
 					<td class="final-settings" id="WiFi5_Password_02" ></td>
 					<td class="final-settings" id="WiFi5_Password_pass_02" ></td>
 					<td id="show5Pass02">
-						<a href="javascript:void(0)" style="white-space: pre; display: none;">Hide </a>
+						<a href="javascript:void(0)" class="captive_whitespace hidden">Hide </a>
 				    </td>
 				</tr>
 			</table>
 			<hr>
 			<div class="access-box">
-				<div style="float: left; padding-bottom: 50px;">
+				<div class="captive_box">
 					<a href="http://xfinity.com">
-						<img class="img-hover" src="cmn/img/xfinity_My_Account.png" style="margin: 10px 20px 0 20px;" height="100px"/>
+						<img class="img-hover captive_img" src="cmn/img/xfinity_My_Account.png"  height="100px"/>
 					</a>
 				</div>
 				<div>
-					<p style="margin: 10px 0 0 0; text-align: left; width: 380px; font-size: large;">
+					<p class="captive_para">
 						Want to change your settings at any time?
 					</p>
-					<p style="margin: 10px 0 0 0; text-align: left; width: 400px;">
+					<p class="captive_para2">
 						Download the XFINITY My Account app to access these settings and other features of your service.
 					</p>
 				</div>
 			</div>
 			<br><br>
 		</div>
-		<div id="complete" style="display: none;" class="portal">
+		<div id="complete" class="portal hidden">
 			<h1>Your Wi-Fi is Nearly Complete</h1>
 			<img src="cmn/img/progress.gif" height="75" width="75"/>
 			<div class="link_example">
@@ -1164,7 +1138,7 @@ $(document).ready(function(){
 					<td class="final-settings" id="WiFi_Password_04" ></td>
 					<td class="final-settings" id="WiFi_Password_pass_04" ></td>
 					<td id="showPass03">
-						<a href="javascript:void(0)" style="white-space: pre; display: none;">Hide </a>
+						<a href="javascript:void(0)" class="captive_whitespace hidden">Hide </a>
 				    </td>
 				</tr>
 				<tr>
@@ -1183,29 +1157,29 @@ $(document).ready(function(){
 					<td class="final-settings" id="WiFi5_Password_04" ></td>
 					<td class="final-settings" id="WiFi5_Password_pass_04" ></td>
 					<td id="show5Pass03">
-						<a href="javascript:void(0)" style="white-space: pre; display: none;">Hide </a>
+						<a href="javascript:void(0)" class="captive_whitespace hidden">Hide </a>
 				    </td>
 				</tr>
 			</table>
 			<hr>
 			<div class="access-box">
-				<div style="float: left; padding-bottom: 50px;">
+				<div class="captive_box">
 					<a href="http://xfinity.com">
-						<img class="img-hover" src="cmn/img/xfinity_My_Account.png" style="margin: 10px 20px 0 20px;" height="100px"/>
+						<img class="img-hover" src="cmn/img/xfinity_My_Account.png" class="captive_img" height="100px"/>
 					</a>
 				</div>
 				<div>
-					<p style="margin: 10px 0 0 0; text-align: left; width: 380px; font-size: large;">
+					<p class="captive_para">
 						Want to change your settings at any time?
 					</p>
-					<p style="margin: 10px 0 0 0; text-align: left; width: 400px;">
+					<p class="captive_para2">
 						Download the XFINITY My Account app to access these settings and other features of your service.
 					</p>
 				</div>
 			</div>
 			<br><br>
 		</div>
-		<div id="ready" style="display: none;" class="portal">
+		<div id="ready" class="portal hidden">
 			<h1>Your Wi-Fi is Ready</h1>
 			<img src="cmn/img/success_lg.png"/>
 			<div class="link_example">
@@ -1228,7 +1202,7 @@ $(document).ready(function(){
 					<td class="final-settings" id="WiFi_Password_05" ></td>
 					<td class="final-settings" id="WiFi_Password_pass_05" ></td>
 					<td id="showPass04">
-						<a href="javascript:void(0)" style="white-space: pre; display: none;">Hide </a>
+						<a href="javascript:void(0)" class="captive_whitespace hidden">Hide </a>
 				    </td>
 				</tr>
 				<tr>
@@ -1247,22 +1221,22 @@ $(document).ready(function(){
 					<td class="final-settings" id="WiFi5_Password_05" ></td>
 					<td class="final-settings" id="WiFi5_Password_pass_05" ></td>
 					<td id="show5Pass04">
-						<a href="javascript:void(0)" style="white-space: pre; display: none;">Hide </a>
+						<a href="javascript:void(0)" class="captive_whitespace hidden">Hide </a>
 				    </td>
 				</tr>
 			</table>
 			<hr>
 			<div class="access-box">
-				<div style="float: left; padding-bottom: 50px;">
+				<div class="captive_box">
 					<a href="http://xfinity.com">
-						<img class="img-hover" src="cmn/img/xfinity_My_Account.png" style="margin: 10px 20px 0 20px;" height="100px"/>
+						<img class="img-hover captive_img" src="cmn/img/xfinity_My_Account.png"  height="100px"/>
 					</a>
 				</div>
 				<div>
-					<p style="margin: 10px 0 0 0; text-align: left; width: 380px; font-size: large;">
+					<p class="captive_para">
 						Want to change your settings at any time?
 					</p>
-					<p style="margin: 10px 0 0 0; text-align: left; width: 400px;">
+					<p class="captive_para2">
 						Download the XFINITY My Account app to access these settings and other features of your service.
 					</p>
 				</div>

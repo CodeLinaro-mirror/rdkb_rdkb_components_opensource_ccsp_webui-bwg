@@ -34,33 +34,12 @@ if($enableMD == "false"){
 }
 ?>
 
-<style>
-
-	.form-row-message{
-    	position: relative;
-    	padding-bottom: 44px;
-	}
-
-	[for=custom_name]{
-    	position: absolute;
-    	top: 66px;
-	}
-
-	[for=custom_mac]{
-    	top: 66px;
-    	position: absolute;
-    	right: 69px;
-    	max-width: 120px;
-	}
-
-label{
-		margin-right: 10px !important;
-	}
-</style>
-
 <script type="text/javascript">
 $(document).ready(function() {
     comcast.page.init("Content Control > Managed Devices > Add Blocked Device", "nav-devices");
+    $("label").addClass("label_style");
+    $("[for='custom_name']").addClass("custom_name");
+    $("[for='custom_mac']").addClass("custom_mac");
     $("input[name='computer']").focus();
 
 /*	$("input[name='computer']").click(function(event,value) {
@@ -294,7 +273,7 @@ $(document).ready(function() {
 			<h2>Add Device to be Blocked</h2>
 
             <h3>Set Blocked Device</h3>
-            <label style="margin:20px 0 0 20px">Auto-Learned Devices:</label>
+            <label class="autoLearned_device">Auto-Learned Devices:</label>
 			<div class="form-row">
 			<table id="add_allowed_device" class="data">
 		    	<tr>
@@ -331,7 +310,7 @@ $(document).ready(function() {
 				?>
 
 			</table>
-			<label style="margin:20px 0 0 15px">Custom Device:</label>
+			<label class="customDevice">Custom Device:</label>
 			<div class="form-row form-row-message">
 				<table id="add_allowed_device" class="data">
 					<tr>

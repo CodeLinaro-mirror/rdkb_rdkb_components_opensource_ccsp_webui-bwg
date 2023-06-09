@@ -377,7 +377,7 @@ $(document).ready(function() {
 						<td headers='number' class=\"row-label alt\">" +$k+ "</td>\
 						<td headers='device-name'  id='HostName-" +$k+ "' >" +$Host[$i.toString()]['HostName']+ "</td>\
 						<td headers='IP'  id='IPAddress-" +$k+ "' >" +$Host[$i.toString()]['IPShow']+ "</td>\
-						<td headers='trusted-or-not' style='min-width: 92px;'>\
+						<td headers='trusted-or-not' class='service_trusted'>\
 							<span id=\"trusted_user_"+$k+"\" switch-val=\""+( $Host[$i.toString()]['Trusted'] == 'true' ? "on" : "off" )+"\"></span>\
 						</td>\
 						</tr>\

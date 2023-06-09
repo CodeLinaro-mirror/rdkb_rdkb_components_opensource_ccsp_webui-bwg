@@ -106,7 +106,7 @@ setTimeout(function() {
 				}
 			}, 1000);
 			// use jAlert instead of alert, or it will not auto log out untill OK pressed!
-			jAlert('Press <b>OK</b> to continue session. Otherwise you will be logged out in <span id="count_down" style="font-size: 200%; color: red;">'+cnt+'</span> seconds!'
+			jAlert('Press <b>OK</b> to continue session. Otherwise you will be logged out in <span id="count_down" class="count_down_style" color: red;">'+cnt+'</span> seconds!'
 			, 'You are being logged out due to inactivity!'
 			, function(){
 				clearInterval(h_cntd);
@@ -129,19 +129,13 @@ setTimeout(function() {
 
 </script>
 
-<style>
-#status a:link, #status a:visited {
-	text-decoration: none;
-	color: #808080;
-}
-</style>
 
 <ul id="userToolbar" class="on">
 	<li class="first-child"> Hi <?% echo(( $_SESSION["loginuser"])); ?></li>
-	<li style="list-style:none outside none; margin-left:0">&nbsp;&nbsp;&#8226;&nbsp;&nbsp;<a href="home_loggedout.jst" tabindex="0">Logout</a></li>
+	<li class="toolbar_style">&nbsp;&nbsp;&#8226;&nbsp;&nbsp;<a href="home_loggedout.jst" tabindex="0">Logout</a></li>
 	<?%
 		if($_SESSION["loginuser"] == "cusadmin")
-		echo(( '<li style="list-style:none outside none; margin-left:0">&nbsp;&nbsp;&#8226;&nbsp;&nbsp;<a href="password_change.jst" tabindex="0">Change Password</a></li>'));
+		echo(( '<li class="toolbar_style">&nbsp;&nbsp;&#8226;&nbsp;&nbsp;<a href="password_change.jst" tabindex="0">Change Password</a></li>'));
 	?>
 </ul>
 

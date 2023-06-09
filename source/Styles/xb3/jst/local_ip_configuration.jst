@@ -126,21 +126,11 @@ $local_ipv6_arr = explode(':', $local_ipv6);
 
 ?>
 
-<style type="text/css">
-
-label{
-    margin-right: 10px !important;
-}
-
-.form-row input.ipv6-input {
-    width: 34px;
-}
-
-</style>
 
 <script type="text/javascript">
 $(document).ready(function() {
     comcast.page.init("Gateway > Connection > Local IP Configuration", "nav-local-ip-network");
+    $("label").addClass("local_label");
     /*
     ** view management: if admin login, pop up alert msg if change gw ip addr
     */
@@ -1600,21 +1590,21 @@ $('#restore_ipv6').click(function(e) {
            <div class="form-row odd">                
 
                 <label for="LLGA_1">Link-Local Gateway Address:</label>
-                <input type="text"  class="ipv6-input" size="2" maxlength="2"  id="LLGA_1" name="LLGA_1" disabled="disabled" value="fe80"/>
+                <input type="text"  class="ipv6-input-local" size="2" maxlength="2"  id="LLGA_1" name="LLGA_1" disabled="disabled" value="fe80"/>
                 <label for="LLGA_2" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="2" id="LLGA_2" name="LLGA_2"  disabled="disabled" value="0"/>
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="2" id="LLGA_2" name="LLGA_2"  disabled="disabled" value="0"/>
                 <label for="LLGA_3" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="2" id="LLGA_3" name="LLGA_3" disabled="disabled" value="0"/>
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="2" id="LLGA_3" name="LLGA_3" disabled="disabled" value="0"/>
                 <label for="LLGA_4" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="2" id="LLGA_4" name="LLGA_4" disabled="disabled" value="0"/>
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="2" id="LLGA_4" name="LLGA_4" disabled="disabled" value="0"/>
                 <label for="LLGA_5" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="2" id="LLGA_5" name="LLGA_5" disabled="disabled" value="<?% echo( $local_ipv6_arr[0]); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="2" id="LLGA_5" name="LLGA_5" disabled="disabled" value="<?% echo( $local_ipv6_arr[0]); ?>" />
                 <label for="LLGA_6" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="2" id="LLGA_6" name="LLGA_6" disabled="disabled" value="<?% echo( $local_ipv6_arr[1]); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="2" id="LLGA_6" name="LLGA_6" disabled="disabled" value="<?% echo( $local_ipv6_arr[1]); ?>" />
                 <label for="LLGA_7" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="2" id="LLGA_7" name="LLGA_7" disabled="disabled" value="<?% echo( $local_ipv6_arr[2]); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="2" id="LLGA_7" name="LLGA_7" disabled="disabled" value="<?% echo( $local_ipv6_arr[2]); ?>" />
                 <label for="LLGA_8" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="2" id="LLGA_8" name="LLGA_8" disabled="disabled" value="<?% echo( $local_ipv6_arr[3]); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="2" id="LLGA_8" name="LLGA_8" disabled="disabled" value="<?% echo( $local_ipv6_arr[3]); ?>" />
                     
                 <br/>
                 
@@ -1624,21 +1614,21 @@ $('#restore_ipv6').click(function(e) {
                 
 
                 <label for="GGA_1">Global Gateway Address:</label>
-                <input type="text"  class="ipv6-input" size="2" maxlength="4"  id="GGA_1" name="GGA_1" disabled="disabled" >
+                <input type="text"  class="ipv6-input-local" size="2" maxlength="4"  id="GGA_1" name="GGA_1" disabled="disabled" >
                 <label for="GGA_2" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="GGA_2" name="GGA_2" disabled="disabled" >
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="GGA_2" name="GGA_2" disabled="disabled" >
                 <label for="GGA_3" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="GGA_3" name="GGA_3" disabled="disabled" >
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="GGA_3" name="GGA_3" disabled="disabled" >
                 <label for="GGA_4" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="GGA_4" name="GGA_4" disabled="disabled" > 
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="GGA_4" name="GGA_4" disabled="disabled" > 
                 <label for="GGA_5" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="GGA_5" name="GGA_5" disabled="disabled" >
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="GGA_5" name="GGA_5" disabled="disabled" >
                 <label for="GGA_6" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="GGA_6" name="GGA_6" disabled="disabled" >
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="GGA_6" name="GGA_6" disabled="disabled" >
                 <label for="GGA_7" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="GGA_7" name="GGA_7" disabled="disabled" >
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="GGA_7" name="GGA_7" disabled="disabled" >
                 <label for="GGA_8" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="GGA_8" name="GGA_8" disabled="disabled" >
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="GGA_8" name="GGA_8" disabled="disabled" >
                     
                 <br/>
                 
@@ -1669,23 +1659,23 @@ $('#restore_ipv6').click(function(e) {
                 ?>    
 
                 <label for="DBA_1">DHCPv6 Beginning Address:</label>
-                <input type="text"  class="ipv6-input" size="2" maxlength="4"  id="DBA_1" name="DBA_1" disabled="disabled" value="<?% echo( $ipv6_prefix_arr[0]); ?>" />
+                <input type="text"  class="ipv6-input-local" size="2" maxlength="4"  id="DBA_1" name="DBA_1" disabled="disabled" value="<?% echo( $ipv6_prefix_arr[0]); ?>" />
                 <label for="DBA_2" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DBA_2" name="DBA_2" disabled="disabled" value="<?% if($ipa_size > 1) echo( $ipv6_prefix_arr[1]); else echo( "0"); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DBA_2" name="DBA_2" disabled="disabled" value="<?% if($ipa_size > 1) echo( $ipv6_prefix_arr[1]); else echo( "0"); ?>" />
                 <label for="DBA_3" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DBA_3" name="DBA_3" disabled="disabled" value="<?% if($ipa_size > 2) echo( $ipv6_prefix_arr[2]); else echo( "0"); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DBA_3" name="DBA_3" disabled="disabled" value="<?% if($ipa_size > 2) echo( $ipv6_prefix_arr[2]); else echo( "0"); ?>" />
                 <label for="DBA_4" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DBA_4" name="DBA_4" disabled="disabled" value="<?% if($ipa_size > 3) echo( $ipv6_prefix_arr[3]); else echo( "0"); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DBA_4" name="DBA_4" disabled="disabled" value="<?% if($ipa_size > 3) echo( $ipv6_prefix_arr[3]); else echo( "0"); ?>" />
                 <label for="DBA_5" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DBA_5" name="DBA_5" disabled="disabled" value="<?% echo( $v6_beg_add_arr[0]); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DBA_5" name="DBA_5" disabled="disabled" value="<?% echo( $v6_beg_add_arr[0]); ?>" />
                 <label for="DBA_6" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DBA_6" name="DBA_6" disabled="disabled" value="<?% echo( $v6_beg_add_arr[1]); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DBA_6" name="DBA_6" disabled="disabled" value="<?% echo( $v6_beg_add_arr[1]); ?>" />
                 <label for="DBA_7" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DBA_7" name="DBA_7" disabled="disabled" value="<?% echo( $v6_beg_add_arr[2]); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DBA_7" name="DBA_7" disabled="disabled" value="<?% echo( $v6_beg_add_arr[2]); ?>" />
                 <label for="DBA_8" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DBA_8" name="DBA_8" disabled="disabled" value="<?% echo( $v6_beg_add_arr[3]); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DBA_8" name="DBA_8" disabled="disabled" value="<?% echo( $v6_beg_add_arr[3]); ?>" />
                 <label for="DBA_9" class="acs-hide"></label>
-                    /<input type="text" class="ipv6-input" size="2" maxlength="4" id="DBA_9" name="DBA_9" disabled="disabled" value="64"/>
+                    /<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DBA_9" name="DBA_9" disabled="disabled" value="64"/>
                     
                 <br/>
                 
@@ -1699,23 +1689,23 @@ $('#restore_ipv6').click(function(e) {
                 ?>    
 
                 <label for="DEA_1">DHCPv6 Ending Address:</label>
-                <input type="text"  class="ipv6-input" size="2" maxlength="4"  id="DEA_1" name="DEA_1" disabled="disabled" value="<?% echo( $ipv6_prefix_arr[0]); ?>" />
+                <input type="text"  class="ipv6-input-local" size="2" maxlength="4"  id="DEA_1" name="DEA_1" disabled="disabled" value="<?% echo( $ipv6_prefix_arr[0]); ?>" />
                 <label for="DEA_2" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DEA_2" name="DEA_2" disabled="disabled" value="<?% if($ipa_size > 1) echo( $ipv6_prefix_arr[1]); else echo( "0"); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DEA_2" name="DEA_2" disabled="disabled" value="<?% if($ipa_size > 1) echo( $ipv6_prefix_arr[1]); else echo( "0"); ?>" />
                 <label for="DEA_3" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DEA_3" name="DEA_3" disabled="disabled" value="<?% if($ipa_size > 2) echo( $ipv6_prefix_arr[2]); else echo( "0"); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DEA_3" name="DEA_3" disabled="disabled" value="<?% if($ipa_size > 2) echo( $ipv6_prefix_arr[2]); else echo( "0"); ?>" />
                 <label for="DEA_4" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DEA_4" name="DEA_4" disabled="disabled" value="<?% if($ipa_size > 3) echo( $ipv6_prefix_arr[3]); else echo( "0"); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DEA_4" name="DEA_4" disabled="disabled" value="<?% if($ipa_size > 3) echo( $ipv6_prefix_arr[3]); else echo( "0"); ?>" />
                 <label for="DEA_5" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DEA_5" name="DEA_5" disabled="disabled" value="<?% echo( $v6_end_add_arr[0]); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DEA_5" name="DEA_5" disabled="disabled" value="<?% echo( $v6_end_add_arr[0]); ?>" />
                 <label for="DEA_6" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DEA_6" name="DEA_6" disabled="disabled" value="<?% echo( $v6_end_add_arr[1]); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DEA_6" name="DEA_6" disabled="disabled" value="<?% echo( $v6_end_add_arr[1]); ?>" />
                 <label for="DEA_7" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DEA_7" name="DEA_7" disabled="disabled" value="<?% echo( $v6_end_add_arr[2]); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DEA_7" name="DEA_7" disabled="disabled" value="<?% echo( $v6_end_add_arr[2]); ?>" />
                 <label for="DEA_8" class="acs-hide"></label>
-                    :<input type="text" class="ipv6-input" size="2" maxlength="4" id="DEA_8" name="DEA_8" disabled="disabled" value="<?% echo( $v6_end_add_arr[3]); ?>" />
+                    :<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DEA_8" name="DEA_8" disabled="disabled" value="<?% echo( $v6_end_add_arr[3]); ?>" />
                 <label for="DEA_9" class="acs-hide"></label>
-                    /<input type="text" class="ipv6-input" size="2" maxlength="4" id="DEA_9" name="DEA_9" disabled="disabled" value="64"/>
+                    /<input type="text" class="ipv6-input-local" size="2" maxlength="4" id="DEA_9" name="DEA_9" disabled="disabled" value="64"/>
                     
                 <br/>
                 
@@ -1734,21 +1724,21 @@ $('#restore_ipv6').click(function(e) {
                         $ipv6_primary_dns = $ipv6_primary_dns;
                         $ipv6dns = explode(":", $ipv6_primary_dns);
                     ?>
-                    <input type="text" size="3" maxlength="4" id="ipv6_primary_dns_1" name="ipv6_primary_dns_1" class="ipv6-input" value="<?% echo( $ipv6dns[0]); ?>"/>
+                    <input type="text" size="3" maxlength="4" id="ipv6_primary_dns_1" name="ipv6_primary_dns_1" class="ipv6-input-local" value="<?% echo( $ipv6dns[0]); ?>"/>
                     <label for="primary_dns_ipv6_2" class="acs-hide"></label>
-                    :<input type="text" size="3" maxlength="4" id="ipv6_primary_dns_2" name="ipv6_primary_dns_2" class="ipv6-input" value="<?% echo( $ipv6dns[1]); ?>" />
+                    :<input type="text" size="3" maxlength="4" id="ipv6_primary_dns_2" name="ipv6_primary_dns_2" class="ipv6-input-local" value="<?% echo( $ipv6dns[1]); ?>" />
                     <label for="primary_dns_ipv6_3" class="acs-hide"></label>
-                    :<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_3" name="ipv6_primary_dns_3" class="ipv6-input" value="<?% echo( $ipv6dns[2]); ?>"/>
+                    :<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_3" name="ipv6_primary_dns_3" class="ipv6-input-local" value="<?% echo( $ipv6dns[2]); ?>"/>
                     <label for="primary_dns_ipv6_4" class="acs-hide"></label>
-                    :<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_4" name="ipv6_primary_dns_4" class="ipv6-input" value="<?% echo( $ipv6dns[3]); ?>" />
+                    :<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_4" name="ipv6_primary_dns_4" class="ipv6-input-local" value="<?% echo( $ipv6dns[3]); ?>" />
                     <label for="primary_dns_ipv6_5" class="acs-hide"></label>
-                    :<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_5" name="ipv6_primary_dns_5" class="ipv6-input" value="<?% echo( $ipv6dns[4]); ?>" />
+                    :<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_5" name="ipv6_primary_dns_5" class="ipv6-input-local" value="<?% echo( $ipv6dns[4]); ?>" />
                     <label for="primary_dns_ipv6_6" class="acs-hide"></label>
-                    :<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_6" name="ipv6_primary_dns_6" class="ipv6-input" value="<?% echo( $ipv6dns[5]); ?>" />
+                    :<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_6" name="ipv6_primary_dns_6" class="ipv6-input-local" value="<?% echo( $ipv6dns[5]); ?>" />
                     <label for="primary_dns_ipv6_7" class="acs-hide"></label>
-                    :<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_7" name="ipv6_primary_dns_7" class="ipv6-input" value="<?% echo( $ipv6dns[6]); ?>" />
+                    :<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_7" name="ipv6_primary_dns_7" class="ipv6-input-local" value="<?% echo( $ipv6dns[6]); ?>" />
                     <label for="primary_dns_ipv6_8" class="acs-hide"></label>
-                    :<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_8" name="ipv6_primary_dns_8" class="ipv6-input" value="<?% echo( $ipv6dns[7]); ?>" />
+                    :<input type="text" size="3" maxlength="4"  id="ipv6_primary_dns_8" name="ipv6_primary_dns_8" class="ipv6-input-local" value="<?% echo( $ipv6dns[7]); ?>" />
                 </div>
                 <div class="form-row odd">
                     <label for="secondary_dns_ipv6_1">Secondary DNS:</label>
@@ -1759,21 +1749,21 @@ $('#restore_ipv6').click(function(e) {
                             $ipv6secdns = [];
                         }
                     ?>
-                    <input type="text" size="2" maxlength="4" id="ipv6_secondary_dns_1" name="ipv6_secondary_dns_1" class="ipv6-input" value="<?% echo( $ipv6secdns[0]); ?>"/>
+                    <input type="text" size="2" maxlength="4" id="ipv6_secondary_dns_1" name="ipv6_secondary_dns_1" class="ipv6-input-local" value="<?% echo( $ipv6secdns[0]); ?>"/>
                     <label for="secondary_dns_ipv6_2" class="acs-hide"></label>
-                    :<input type="text" size="2" maxlength="4" id="ipv6_secondary_dns_2" name="ipv6_secondary_dns_2" class="ipv6-input" value="<?% echo( $ipv6secdns[1]); ?>"/>
+                    :<input type="text" size="2" maxlength="4" id="ipv6_secondary_dns_2" name="ipv6_secondary_dns_2" class="ipv6-input-local" value="<?% echo( $ipv6secdns[1]); ?>"/>
                     <label for="secondary_dns_ipv6_3" class="acs-hide"></label>
-                    :<input type="text" size="2" maxlength="4"  id="ipv6_secondary_dns_3" name="ipv6_secondary_dns_3" class="ipv6-input" value="<?% echo( $ipv6secdns[2]); ?>"/>
+                    :<input type="text" size="2" maxlength="4"  id="ipv6_secondary_dns_3" name="ipv6_secondary_dns_3" class="ipv6-input-local" value="<?% echo( $ipv6secdns[2]); ?>"/>
                     <label for="secondary_dns_ipv6_4" class="acs-hide"></label>
-                    :<input type="text" size="2" maxlength="4"  id="ipv6_secondary_dns_4" name="ipv6_secondary_dns_4" class="ipv6-input" value="<?% echo( $ipv6secdns[3]); ?>" />
+                    :<input type="text" size="2" maxlength="4"  id="ipv6_secondary_dns_4" name="ipv6_secondary_dns_4" class="ipv6-input-local" value="<?% echo( $ipv6secdns[3]); ?>" />
                     <label for="secondary_dns_ipv6_5" class="acs-hide"></label>
-                    :<input type="text" size="2" maxlength="4"  id="ipv6_secondary_dns_5" name="ipv6_secondary_dns_5" class="ipv6-input" value="<?% echo( $ipv6secdns[4]); ?>" />
+                    :<input type="text" size="2" maxlength="4"  id="ipv6_secondary_dns_5" name="ipv6_secondary_dns_5" class="ipv6-input-local" value="<?% echo( $ipv6secdns[4]); ?>" />
                     <label for="secondary_dns_ipv6_6" class="acs-hide"></label>
-                    :<input type="text" size="2" maxlength="4"  id="ipv6_secondary_dns_6" name="ipv6_secondary_dns_6" class="ipv6-input" value="<?% echo( $ipv6secdns[5]); ?>" />
+                    :<input type="text" size="2" maxlength="4"  id="ipv6_secondary_dns_6" name="ipv6_secondary_dns_6" class="ipv6-input-local" value="<?% echo( $ipv6secdns[5]); ?>" />
                     <label for="secondary_dns_ipv6_7" class="acs-hide"></label>
-                    :<input type="text" size="2" maxlength="4"  id="ipv6_secondary_dns_7" name="ipv6_secondary_dns_7" class="ipv6-input" value="<?% echo( $ipv6secdns[6]); ?>" />
+                    :<input type="text" size="2" maxlength="4"  id="ipv6_secondary_dns_7" name="ipv6_secondary_dns_7" class="ipv6-input-local" value="<?% echo( $ipv6secdns[6]); ?>" />
                     <label for="secondary_dns_ipv6_8" class="acs-hide"></label>
-                    :<input type="text" size="2" maxlength="4"  id="ipv6_secondary_dns_8" name="ipv6_secondary_dns_8" class="ipv6-input" value="<?% echo( $ipv6secdns[7]); ?>" />
+                    :<input type="text" size="2" maxlength="4"  id="ipv6_secondary_dns_8" name="ipv6_secondary_dns_8" class="ipv6-input-local" value="<?% echo( $ipv6secdns[7]); ?>" />
                 </div>
 
                   <div class="form-btn">

@@ -122,7 +122,7 @@ echo( '<li class="nav-gateway">');
 		echo( '<li class="nav-wifi-config"><a role="menuitem"  href="wireless_network_configuration.jst">Wi-Fi</a></li>');
 		if ($eMTA) {
 			echo( '<li class="nav-mta"><a role="menuitem"  title="click to toggle sub menu"  href="javascript:;">MTA</a>');
-				echo( '<ul style="padding-left:10px">');
+				echo( '<ul class="nav_style">');
 				echo( '<li class="nav-line-status"><a role="menuitem"  href="mta_Line_Status.jst">Status</a></li>');
 				if(!$isCusadmin)
 				{

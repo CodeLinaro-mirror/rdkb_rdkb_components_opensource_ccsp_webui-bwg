@@ -305,10 +305,10 @@ $(document).ready(function() {
 				title: "Select from below Connected Devices:",
 				content: $("#device_list"),
 				footer: '<div id="pop-btn-group">' +
-							'<div style="float:left; position:relative; left:140px">' +
+							'<div class="nat_addbtn">' +
 							'<input id="add_btn" type="button" value="Add"/>' +
 							'</div>' +
-							'<div style="position:relative; left:200px">' +
+							'<div class="nat_closebtn">' +
 							'<input id="close_btn" type="button" value="Close" />' +
 							'</div>' +
 						'</div>'
@@ -379,7 +379,7 @@ $(document).ready(function() {
 		</div>	
 		<div class="form-row">
 			<strong><p>Select a device to add IPv4 address</p></strong>
-			<input  id="device" type="button" value="Connected Device" class="btn"  style="position:relative;top:0px;right: 0px;"/>
+			<input  id="device" type="button" value="Connected Device" class="btn nat_btn" />
 		</div>
 
 		<div class="form-btn">
@@ -391,7 +391,7 @@ $(document).ready(function() {
 </form>
 
 </div><!-- end #content -->
-<div id="device_list" style="display: none;">
+<div id="device_list" class="hidden">
 	<table summary="This table lists connected devices">
 	<tr>
 		<th id="device-nmae">Device Name</th>

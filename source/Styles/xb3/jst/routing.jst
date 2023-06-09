@@ -46,26 +46,13 @@
 	$jsRIPEntry = json_encode($RIPEntry);
 
 ?>
-
-<style type="text/css">
-
-label{
-	margin-right: 10px !important;
-}
-
-#authentication_key {
-	width: 125px;
-}
-
-</style>
-
 <script type="text/javascript">
 
 var jsRIPEntry = <?% echo( $jsRIPEntry); ?>;
 
 $(document).ready(function() {
     comcast.page.init("Advanced > Routing", "nav-routing");
-
+	$("label").addClass("label_style");
     var $send_version    = $('#send_version');
 	var $receive_version = $('#receive_version');
 	var $update_interval = $('#update_interval');

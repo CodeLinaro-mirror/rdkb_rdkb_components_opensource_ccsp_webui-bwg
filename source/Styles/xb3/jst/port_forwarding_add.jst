@@ -61,21 +61,10 @@ $v6_begin_addr = "0000:0000:0000:0001";
 $v6_end_addr = "ffff:ffff:ffff:fffe";
 ?>
 
-<style type="text/css">
-
-label{
-	margin-right: 10px !important;
-}
-
-.form-row input.ipv6-input {
-	width: 35px;
-}
-
-</style>
-
 <script type="text/javascript">
 $(document).ready(function() {
     comcast.page.init("Advanced > Port Forwarding > Add Service", "nav-port-forwarding");
+    $("label").addClass("port_label");
     $('#service_name').focus();
 
     var jsNetMask	= "<?% echo( $LanSubnetMask); ?>";
@@ -407,10 +396,10 @@ $('#device').click(function(){
 		title: "Select from below Connected Devices:",
 		content: $("#device_list"),
 		footer: '<div id="pop-btn-group">' +
-					'<div style="float:left; position:relative; left:140px">' +
+					'<div class="portAdd_div1">' +
 					'<input id="add_btn" type="button" value="Add"/>' +
 					'</div>' +
-					'<div style="position:relative; left:200px">' +
+					'<div class="portAdd_div2">'+
 					'<input id="close_btn" type="button" value="Close" />' +
 					'</div>' +
 				'</div>'
@@ -538,7 +527,7 @@ $('#device').click(function(){
 
 		<div class="form-row">
 			<strong><p>Select a device to add IPv4 and IPv6 address</p></strong>
-			<input  id="device" type="button" value="Connected Device" class="btn"  style="position:relative;top:0px;right: 0px;"/>
+			<input  id="device" type="button" value="Connected Device" class="btn portAdd_btn" />
 		</div>
 
 		<div class="form-btn">
@@ -550,7 +539,7 @@ $('#device').click(function(){
 	</form>
 </div><!-- end #content -->
 
-<div id="device_list" style="display: none;">
+<div id="device_list" class="hidden">
 	<table summary="This table lists connected devices">
 	<tr>
 		<th id="device-nmae">Device Name</th>
