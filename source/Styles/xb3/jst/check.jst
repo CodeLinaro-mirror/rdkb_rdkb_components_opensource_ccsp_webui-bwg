@@ -148,7 +148,7 @@ $clientIp = client_IP();
 
 
 function create_session(){
-		session_start();
+		session_create();
                 $curr_sessID = session_id();
                 $curr_IP = $_SERVER['REMOTE_ADDR'];
                 if (($modelName != "CGA4131COM") && ($modelName != "CGA4332COM")) {
