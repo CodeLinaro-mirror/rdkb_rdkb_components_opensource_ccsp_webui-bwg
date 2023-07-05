@@ -429,13 +429,13 @@ var csrfProtector = {
         //var now = new Date(); 
         //now.setTime(now.getTime()+(csrfProtector.$cookieExpiryTime * 1000));
         //header("Set-Cookie: " +csrfProtector.$config['CSRFP_TOKEN']+ "=" + $token + "; Expires="+now.toUTCString()+"; Path="+csrfProtector.$cookieConfig.path+"; Domain="+csrfProtector.$cookieConfig.domain+";");
-        if (host == false){
-	    header("Set-Cookie: csrfp_token=" + $token + "; Path=/");
-        }
-        else
-        {
-            header("Set-Cookie: csrfp_token=" + $token + "; Path=/" + ";secure=true" + "; httponly=true");
-        }
+	if (host == false){
+		header("Set-Cookie: csrfp_token=" + $token + "; Path=/" + "; httponly");
+	}
+	else
+	{
+		header("Set-Cookie: csrfp_token=" + $token + "; Path=/" + "; httponly" + "; secure");
+	}
     },
 
     /*
