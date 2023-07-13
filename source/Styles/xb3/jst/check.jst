@@ -665,16 +665,6 @@ function create_session(){
 		// print_r($lan_ip);
 		// print_r($cm_ip);
 	}
-	function create_session(){
-		session_start();
-        
-		//echo("You are logging...");
-		$timeout_val 		= intval(getStr("Device.X_CISCO_COM_DeviceControl.WebUITimeout"));
-		("" == $timeout_val) && ($timeout_val = 900);
-		$_SESSION["timeout"]	= $timeout_val - 60;	//dmcli param is returning 900, GUI expects 840 - then GUI adds 60
-		$_SESSION["sid"]	= session_id();
-		$_SESSION["loginuser"]	= $_POST["username"];
-	}
 
 function getAuthenticationUrl( $auth_endpoint, $redirect_uri )
 {
