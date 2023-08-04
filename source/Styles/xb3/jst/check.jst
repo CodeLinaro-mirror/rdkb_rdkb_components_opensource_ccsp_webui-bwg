@@ -124,87 +124,6 @@ $iface = "";
 $Device_IP = "";
 $clientIp = client_IP();
 
-
-function create_session(){
-		session_create();
-                $curr_sessID = session_id();
-                $curr_IP = $_SERVER['REMOTE_ADDR'];
-                if (($modelName != "CGA4131COM") && ($modelName != "CGA4332COM")) {
-                    // session IP binding
-                    if (!isset($_SESSION['PREV_REMOTEADDR'])) {
-                        $_SESSION['PREV_REMOTEADDR'] = $_SERVER['REMOTE_ADDR'];
-                    }
-                    if ($_SERVER['REMOTE_ADDR'] != $_SESSION['PREV_REMOTEADDR']) {
-                        session_destroy(); // Destroy all data in session
-                        echo( '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.jst";</script>');
-                        exit(0);
-                    }
-                }
-                else
-                {
-			if ( strcmp($_SERVER['REMOTE_ADDR'], "172.31.255.45") == 0 ||
-		        strcasecmp($_SERVER['REMOTE_ADDR'], "fe80::ffff:ac1f:ff2d") == 0 ||
-		        strcasecmp($_SERVER['REMOTE_ADDR'], "fd00::ffff:ac1f:ff2d") == 0 ) {
-                        $SID = session_id();
-                        $FILEID = "/tmp/IPADDR";
-                        $FILEID += $SID;
-			exec("/usr/bin/snmpget -v 2c -c private -t 0.5 -r 1 172.31.255.45 1.3.6.1.4.1.4413.2.2.2.1.2.12161.1.1.27.0 |  awk '/STRING/ {print}' | awk '{print $4,$7}' | sed 's/\"/\/' > "+ $FILEID);
-			$fp=fopen($FILEID,"r");
-                        if($fp)
-                        {
-
-                                $pos = 0;
-                                $buffer=trim(substr(fgets($fp),$pos));
-                                fclose($fp);
-                                $OutIP = explode(" ", $buffer);
-                                exec("rm "+ $FILEID);
-                                $AcPort = $OutIP[1];
-                                if ($AcPort == 80 || $AcPort == 443)
-                                {
-                                    $IP_ADDR = $OutIP[0];
-                                    if (!isset($_SESSION['PREV_REMOTEADDR'])) {
-                                        $_SESSION['PREV_REMOTEADDR'] = $IP_ADDR;
-                                    }
-                                }
-                                else
-                                {
-                                    if (isset($_SESSION['PREV_REMOTEADDR'])) {
-                                        $IP_ADDR = $_SESSION['PREV_REMOTEADDR'];
-                                    }
-                                }
-                        }
-                    }
-                    else {
-                       $IP_ADDR = $_SERVER['REMOTE_ADDR'];
-                       if (!isset($_SESSION['PREV_REMOTEADDR'])) {
-                           $_SESSION['PREV_REMOTEADDR'] = $IP_ADDR;
-                       }
-                    }
-                    if(isset($_SESSION['PREV_REMOTEADDR'])){
-                        $curr_IP = $IP_ADDR;
-                        if ($IP_ADDR != $_SESSION['PREV_REMOTEADDR']) {
-                            session_destroy(); // Destroy all data in session
-                            echo( '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.jst";</script>');
-                            exit(0);
-                        }
-                    }
-                    if (!isset($_SESSION['PREV_SESSID'])) {
-                        $_SESSION['PREV_SESSID'] = session_id();
-                    }
-
-                    if ($curr_sessID != $_SESSION['PREV_SESSID']) {
-                        session_destroy(); // Destroy all data in session
-                        echo( '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.jst";</script>');
-                        exit(0);
-                    }
-                }
-		//echo("You are logging...");
-		$timeout_val 		= intval(getStr("Device.X_CISCO_COM_DeviceControl.WebUITimeout"));
-		("" == $timeout_val) && ($timeout_val = 900);
-		$_SESSION["timeout"]	= $timeout_val - 60;	//dmcli param is returning 900, GUI expects 840 - then GUI adds 60
-		$_SESSION["sid"]	= session_id();
-		$_SESSION["loginuser"]	= $_POST["username"];
-	}
     if (isset($_POST["username"]))
 	{
                 $iface = if_type( $server_ip );
@@ -421,6 +340,7 @@ function create_session(){
 					setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_success",true);
 					exec("/usr/bin/logger -t GUI -p local5.notice 'User:cusadmin login'");
 					if($passVal=="Default_PWD"){
+							create_session();
 							$newLoginAttempt=$cusAdminLoginCount+1;
 							if($newLoginAttempt>10)
 								$newLoginAttempt=10;
@@ -432,13 +352,11 @@ function create_session(){
 								echo( 'jConfirm("There are '+$remainingCount+' remaining login attempts for remind me later option; after '+$remainingCount+' attempts, you will be required to change your password.",\
 									"Are You Sure?", function(ret) {\
 											if(ret) {');
-												create_session();	
 												$_SESSION["password_change"] = "default_pwd";
 												echo( 'location.href = "user_password_change.jst";\
 											}\
 											else {');
                                                                                                 LogStr( " : Password SUCCESS" );
-												create_session();
 												echo( 'location.href = "at_a_glance.jst";\
 											}\
 							});');
@@ -643,7 +561,84 @@ function create_session(){
 		// print_r($lan_ip);
 		// print_r($cm_ip);
 	}
-
+function create_session(){
+		session_create();
+                $curr_sessID = session_id();
+                $curr_IP = $_SERVER['REMOTE_ADDR'];
+                if (($modelName != "CGA4131COM") && ($modelName != "CGA4332COM")) {
+                    // session IP binding
+                    if (!isset($_SESSION['PREV_REMOTEADDR'])) {
+                        $_SESSION['PREV_REMOTEADDR'] = $_SERVER['REMOTE_ADDR'];
+                    }
+                    if ($_SERVER['REMOTE_ADDR'] != $_SESSION['PREV_REMOTEADDR']) {
+                        session_destroy(); // Destroy all data in session
+                        echo( '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.jst";</script>');
+                        exit(0);
+                    }
+                }
+                else
+                {
+			if ( strcmp($_SERVER['REMOTE_ADDR'], "172.31.255.45") == 0 ||
+		        strcasecmp($_SERVER['REMOTE_ADDR'], "fe80::ffff:ac1f:ff2d") == 0 ||
+		        strcasecmp($_SERVER['REMOTE_ADDR'], "fd00::ffff:ac1f:ff2d") == 0 ) {
+                        $SID = session_id();
+                        $FILEID = "/tmp/IPADDR";
+                        $FILEID += $SID;
+			exec("/usr/bin/snmpget -v 2c -c private -t 0.5 -r 1 172.31.255.45 1.3.6.1.4.1.4413.2.2.2.1.2.12161.1.1.27.0 |  awk '/STRING/ {print}' | awk '{print $4,$7}' | sed 's/\"/\/' > "+ $FILEID);
+			$fp=fopen($FILEID,"r");
+                        if($fp)
+                        {
+                                $pos = 0;
+                                $buffer=trim(substr(fgets($fp),$pos));
+                                fclose($fp);
+                                $OutIP = explode(" ", $buffer);
+                                exec("rm "+ $FILEID);
+                                $AcPort = $OutIP[1];
+                                if ($AcPort == 80 || $AcPort == 443)
+                                {
+                                    $IP_ADDR = $OutIP[0];
+                                    if (!isset($_SESSION['PREV_REMOTEADDR'])) {
+                                        $_SESSION['PREV_REMOTEADDR'] = $IP_ADDR;
+                                    }
+                                }
+                                else
+                                {
+                                    if (isset($_SESSION['PREV_REMOTEADDR'])) {
+                                        $IP_ADDR = $_SESSION['PREV_REMOTEADDR'];
+                                    }
+                                }
+                        }
+                    }
+                    else {
+                       $IP_ADDR = $_SERVER['REMOTE_ADDR'];
+                       if (!isset($_SESSION['PREV_REMOTEADDR'])) {
+                           $_SESSION['PREV_REMOTEADDR'] = $IP_ADDR;
+                       }
+                    }
+                    if(isset($_SESSION['PREV_REMOTEADDR'])){
+                        $curr_IP = $IP_ADDR;
+                        if ($IP_ADDR != $_SESSION['PREV_REMOTEADDR']) {
+                            session_destroy(); // Destroy all data in session
+                            echo( '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.jst";</script>');
+                            exit(0);
+                        }
+                    }
+                    if (!isset($_SESSION['PREV_SESSID'])) {
+                        $_SESSION['PREV_SESSID'] = session_id();
+                    }
+                    if ($curr_sessID != $_SESSION['PREV_SESSID']) {
+                        session_destroy(); // Destroy all data in session
+                        echo( '<script type="text/javascript">alert("Please Login First!"); location.href="home_loggedout.jst";</script>');
+                        exit(0);
+                    }
+                }
+		//echo("You are logging...");
+		$timeout_val 		= intval(getStr("Device.X_CISCO_COM_DeviceControl.WebUITimeout"));
+		("" == $timeout_val) && ($timeout_val = 900);
+		$_SESSION["timeout"]	= $timeout_val - 60;	//dmcli param is returning 900, GUI expects 840 - then GUI adds 60
+		$_SESSION["sid"]	= session_id();
+		$_SESSION["loginuser"]	= $_POST["username"];
+	}
 function getAuthenticationUrl( $auth_endpoint, $redirect_uri )
 {
     $parameters = {
