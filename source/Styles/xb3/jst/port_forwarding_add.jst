@@ -66,7 +66,7 @@ $(document).ready(function() {
     comcast.page.init("Advanced > Port Forwarding > Add Service", "nav-port-forwarding");
     $("label").addClass("port_label");
     $('#service_name').focus();
-
+    $("#device_list").css("display","none");
     var jsNetMask	= "<?% echo( $LanSubnetMask); ?>";
     var beginAddr	= "<?% echo( $beginAddr); ?>";
     var endAddr		= "<?% echo( $endAddr); ?>";
@@ -539,7 +539,7 @@ $('#device').click(function(){
 	</form>
 </div><!-- end #content -->
 
-<div id="device_list" class="hidden">
+<div id="device_list" >
 	<table summary="This table lists connected devices">
 	<tr>
 		<th id="device-nmae">Device Name</th>
