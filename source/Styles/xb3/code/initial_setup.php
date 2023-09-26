@@ -35,7 +35,6 @@ $DHCPTime   = getStr("Device.DHCPv4.Server.Pool.1.LeaseTime");
 $begin_addr = getStr("Device.DHCPv4.Server.Pool.1.MinAddress");
 $end_addr   = getStr("Device.DHCPv4.Server.Pool.1.MaxAddress");
 $DHCPV6Time	= "";
-$HTTPSConfigDownloadEnable   = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.HTTPSConfigDownload.Enabled");
 ?>
 
 <style type="text/css">
@@ -52,11 +51,6 @@ $(document).ready(function() {
 
 	var isBridge = "<?php echo $_SESSION["lanMode"]; ?>";
         var login_user = "<?php echo $_SESSION["loginuser"]; ?>";
-	var HTTPSConfigDownloadEnable  = "<?php echo $HTTPSConfigDownloadEnable; ?>";
-
-    if (HTTPSConfigDownloadEnable == 'false'){
-      $('#pageForm2 *').hide();
-    };
 
     if(isBridge != 'router'){
       //local network configuration should not be editable in bridge mode
@@ -658,58 +652,6 @@ $('#submit_ipv4').click(function(e){
    	setIPconfiguration(IPv4Config,ipaddr);
 });
 
-$('#submit_download').click(function () {
-	if ($('#pageForm2').valid()) {
-		var str = 'File is being downloaded. Attempting to download file[' + $('#https_filename').val() + '] from the server.';
-		jProgress(str, 180);
-		$.ajax({
-			type: 'POST',
-			url: 'actionHandler/ajax_https_conf_download.php',
-			data: {
-				https_filename: $('#https_filename').val()
-			},
-			dataType: 'json',
-			success: function (data) {
-				jHide();
-				if (data.status != 'success') {
-					if (data.msg=="FileNotFound"){
-					str = 'HTTPS server responded but the requested file [' + $('#https_filename').val() + '] was not found on the server.';
-					}
-					else if (data.msg=="InvalidFileName"){
-						str = 'File name is invalid, aborting configuration update!';
-					}
-					else if (data.msg=="InProgress"){
-						str = 'File is being downloaded. The HTTPS server is responding. Attempting to download file[' + $('#https_filename').val() + '].';
-					}
-					else if (data.msg=="ServerNotFound"){
-						str = 'HTTPS server was not found or is not responding.';
-					}
-					else if (data.msg=="IncorrectFileFormat"){
-						str = 'HTTPS server responded and file [' + $('#https_filename').val() + '] was found but the formatting in this file is not correct. File rejected.';
-					}
-					else if (data.msg=="InProgressFailed"){
-						str = 'File download took too long, aborting configuration update!';
-					}
-					else{
-						str = 'Failed';
-					}
-
-					jAlert(str);
-					return;
-				}
-				else {
-					var str = 'Configuration Success. HTTPS server responded and the gateway configuration was successfully updated from file [' + $('#https_filename').val() + '].';
-					jAlert(str);
-				}
-			},
-			error: function () {
-				jHide();
-				jAlert('Failure, please try again.');
-			}
-		});
-	}
-});
-
 function setIPconfiguration(configuration,ipaddr){
 
 	if($("#pageForm").valid()){
@@ -1066,29 +1008,5 @@ function edmz()
 
 			</form>
 
-			<form action="#TBD" method="post" id="pageForm2">
-
-			<div class="module forms">
-			<h2>HTTPS Configuration Download</h2>
-
-			<?php
-				$httpsServer = getStr('Device.X_CISCO_COM_FileTransfer.Server');//'1.1.1.1';//getStr("");
-				$httpsFilename = getStr('Device.X_CISCO_COM_FileTransfer.FileName');//'downloadCfg.bin';
-				// Do not echo back invalid persisted file name (SECVULN-10825)
-				if(preg_match('/^[0-9A-Za-z]+\.[0-9A-Za-z]+$/', $httpsFilename) != 1) {
-					$httpsFilename = "";
-				}
-			?>
-				<div class="form-row ">
-					<label for="https_filename">File Name:</label>
-					<input type="text" size="30" maxlength="128"  id="https_filename" name="https_filename" value="<?php echo $httpsFilename; ?>"/>
-				</div> 		
-
-				<div class="form-btn odd">
-					<input id="submit_download" type="button" value="Download" class="btn"/>
-					<!--input id="restore-default-settings-ipv4" type="button" value="Restore Default Settings" class="btn alt" /-->
-				</div>				
-			</div> <!-- end .module -->
-			</form>
 </div><!-- end #content -->
 <?php include('includes/footer.php'); ?>
