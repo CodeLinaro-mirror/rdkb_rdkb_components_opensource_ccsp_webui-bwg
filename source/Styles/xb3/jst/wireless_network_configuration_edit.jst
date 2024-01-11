@@ -79,6 +79,12 @@ $wifi_param = {
 	"1_SupportedStandards"	: "Device.WiFi.Radio.1.SupportedStandards",
 	"2_SupportedStandards"	: "Device.WiFi.Radio.2.SupportedStandards" 
 	}/*p2j-array*/;
+if(getStr("Device.WiFi.AccessPoint."+$id+".Security.X_CISCO_COM_WEPKey64BitNumberOfEntries")=="0")
+delete $wifi_param["network_pass_64"];
+if(getStr("Device.WiFi.AccessPoint."+$id+".Security.X_CISCO_COM_WEPKey128BitNumberOfEntries")=="0")
+delete $wifi_param["network_pass_128"];
+
+$wifi_param = cleanJsonDms("Device.WiFi.AccessPoint.", $wifi_param);
 $wifi_param[Radio_Enable] = 'Device.WiFi.Radio.'+$rf+'.Enable';
 $model_name		= getStr("Device.DeviceInfo.ModelName");
 $isDeviceCBR 	= ($model_name == "CGA4131COM")||($model_name == "CGA4131")||($model_name == "CGA4332COM");
