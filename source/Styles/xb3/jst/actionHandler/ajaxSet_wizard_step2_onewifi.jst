@@ -30,6 +30,9 @@ $arConfig = json_decode($jsConfig, true);
 // this method for only restart a certain SSID
 
 $response_message = '';
+$Mesh_Enable = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_xOpsDeviceMgmt.Mesh.Enable");
+$Mesh_State = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_xOpsDeviceMgmt.Mesh.State");
+$Mesh_Mode = ($Mesh_Enable == 'true' && $Mesh_State == 'Full')?true:false;
 $thisUser = $_SESSION['loginuser'];
 $network_pass_1 = getStr("Device.WiFi.AccessPoint.1.Security.X_COMCAST-COM_KeyPassphrase");
 $network_pass_2 = getStr("Device.WiFi.AccessPoint.2.Security.X_COMCAST-COM_KeyPassphrase");
@@ -79,6 +82,7 @@ if($validation && ($DefaultKeyPassphrase5 == $arConfig['network_password1']) && 
                         $response_message = 'Please change Network Password !';
 }
 if($validation){
+if(!$Mesh_Mode){
         //for WiFi 2.4G
         switch ($arConfig['security'])
         {
@@ -213,7 +217,7 @@ if($validation){
         // setStr("Device.WiFi.Radio.2.X_CISCO_COM_ApplySetting", "true", true);
         // MiniApplySSID(2);
         setStr("Device.WiFi.ApplyAccessPointSettings", "true", true);
-
+}
         //changing password for cusadmin case
         if($arConfig['newPassword']) setStr("Device.Users.User.2.X_CISCO_COM_Password", $arConfig['newPassword'], true);
 }

@@ -42,7 +42,9 @@ $(document).ready(function() {
 	$mem_total			= getStr("Device.DeviceInfo.MemoryStatus.Total");
 	$mem_used			= getStr("Device.DeviceInfo.MemoryStatus.Used");
 	$mem_free			= getStr("Device.DeviceInfo.MemoryStatus.Free");
-	$hardware			= getStr("Device.DeviceInfo.Hardware");
+        $hardware_mem_used      = getStr("Device.DeviceInfo.Hardware_MemUsed");
+        $hardware_mem_free      = getStr("Device.DeviceInfo.Hardware_MemFree");
+        $hardware                       = Number($hardware_mem_used) + Number($hardware_mem_free);
 ?>
 <div id="content">
 	<h1>Gateway > Hardware > System Hardware</h1>
@@ -88,6 +90,14 @@ $(document).ready(function() {
 			<span class="readonlyLabel">Flash Total Memory:</span> <span class="value">
 			<?% echo( $hardware); ?> MB</span>
 		</div>
+                <div class="form-row">
+                        <span class="readonlyLabel">Flash Used Memory:</span> <span class="value">
+                        <?% echo( $hardware_mem_used); ?> MB</span>
+                </div>
+                <div class="form-row odd">
+                        <span class="readonlyLabel">Flash Available Memory:</span> <span class="value">
+                        <?% echo( $hardware_mem_free); ?> MB</span>        
+                </div>
 	</div> <!-- end .module -->
 </div><!-- end #content -->
 

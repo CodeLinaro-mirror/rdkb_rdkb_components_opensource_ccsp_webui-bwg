@@ -70,6 +70,9 @@
 	$defaultKeyPassphrase2	= $wifi_value['defaultKeyPassphrase2'];
 	//don't show current password for mso user
 	$password_mso_user = !($_SESSION["loginuser"] == "mso");
+        $Mesh_Enable 	= getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_xOpsDeviceMgmt.Mesh.Enable");
+	$Mesh_State 	= getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_xOpsDeviceMgmt.Mesh.State");
+	$Mesh_Mode = ($Mesh_Enable == 'true' && $Mesh_State == 'Full')?true:false;
 ?>
 
 <script type="text/javascript">
@@ -83,7 +86,8 @@ $(document).ready(function() {
 		}
 	?>
        $ForceDisable = '<?% echo( $ForceDisable); ?>';
-     if($ForceDisable == "true"){
+       var mesh_mode = '<?% echo( $Mesh_Mode); ?>';
+       if(JSON.parse(mesh_mode) || $ForceDisable == "true"){
 		//disable >>  Network Name:, Password: , Security:
 		 $('#network_name,#security, #network_password, #password_check, #network_name1 , #security1 ,#network_password1,#password_check1').prop("disabled", true);
 	}
@@ -110,7 +114,7 @@ $(document).ready(function() {
 				$("#div_change_password").show();
 			}
 			else {
-                             if($ForceDisable == "true") {
+                             if(mesh_mode || $ForceDisable == "true"){
                                 $("#network_password").prop("disabled", true);
                                }
                              else
@@ -142,7 +146,7 @@ $(document).ready(function() {
 				$("#div_change_password1").show();
 			}
 			else {
-                             if($ForceDisable == "true") {
+                             if(mesh_mode || $ForceDisable == "true"){
                                 $("#network_password1").prop("disabled", true);
                                }
                              else

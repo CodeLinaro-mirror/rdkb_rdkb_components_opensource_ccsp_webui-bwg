@@ -18,6 +18,9 @@
  limitations under the License.
 */
 ?>
+<?%
+$CloudUIEnable = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_CloudUIEnable");
+?>
 <?% include('includes/header.jst'); ?>
 <?% include('includes/utility.jst'); ?>
 <!-- $Id: managed_devices.jst 3158 2010-01-08 23:32:05Z slemoine $ -->
@@ -34,6 +37,7 @@
 ?>
 
 <?%
+$modelName= getStr("Device.DeviceInfo.ModelName");
 $enableMD = getStr("Device.X_Comcast_com_ParentalControl.ManagedDevices.Enable");
 $allowAll = getStr("Device.X_Comcast_com_ParentalControl.ManagedDevices.AllowAll");
 /*if ($_DEBUG) {
@@ -45,6 +49,10 @@ $allowAll = getStr("Device.X_Comcast_com_ParentalControl.ManagedDevices.AllowAll
 ("" == $enableMD) && ($enableMD = "false");
 ("" == $allowAll) && ($allowAll = "false");
 
+$deviceSupported = "false";
+if(($modelName=="CGA4332COM")){
+        $deviceSupported = "true";
+}
 ?>
 
 <script  type="text/javascript">
@@ -121,7 +129,7 @@ $(document).ready(function() {
 	// only run once on init
 	if (false == jsEnableMD)
 	{
-		$('.module *').not(".radioswitch_cont, .radioswitch_cont *").addClass("disabled");
+		$('.module *').not(".radioswitch_cont, .radioswitch_cont *").not("#content_cloudui > .module.data *").addClass("disabled");
 		$("#allow_block_switch").radioswitch("doEnable", false);
 	}	
 
@@ -161,7 +169,7 @@ $(document).ready(function() {
 				if(isUMGDDisabled) {
 					// $("#allowed-devices").prop("disabled",true).addClass("disabled");
 					// $("#blocked-devices").prop("disabled",true).addClass("disabled");
-					$('.module *').not(".radioswitch_cont, .radioswitch_cont *").addClass("disabled");
+					$('.module *').not(".radioswitch_cont, .radioswitch_cont *").not("#content_cloudui > .module.data *").addClass("disabled");
 					$("#allow_block_switch").radioswitch("doEnable", false);
                                         location.reload();
 				} else {
@@ -217,6 +225,21 @@ $(document).ready(function() {
 });
 
 </script>
+
+<?% if($CloudUIEnable == "true"){ ?>
+<?% if($deviceSupported=="true"){ ?>
+<div  id="content_cloudui">
+        <h1>Content Control > Managed Devices</h1>
+		<div class="module data">
+                        <div id="content" class="description">
+                                <br>
+                                <h3><p class="tip">Managing your home network settings is now easier than ever.<br>Please download the <?% echo(getBrandProductName());?> app to set up Managed Devices, among many other<br>features and settings.</p></h3>
+                                <br>
+                        </div>
+		</div>
+</div><!-- end #content -->
+<?% } ?>
+<?% } else { ?>
 
 <div  id="content" class="main_content">
 	<h1>Content Control > Managed Devices</h1>
@@ -380,7 +403,7 @@ $(document).ready(function() {
 		</table>
 	</div> <!-- end .module -->
 </div><!-- end #content -->
-
+<?% } ?>
 <?% include('includes/footer.jst'); ?>
 
 

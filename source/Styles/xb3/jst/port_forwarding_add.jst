@@ -18,6 +18,10 @@
  limitations under the License.
 */
 ?>
+<?%
+$CloudUIEnable = "";
+$CloudUIEnable = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_CloudUIEnable");
+?>
 <?% include('includes/header.jst'); ?>
 <?% include('includes/utility.jst'); ?>
 <!-- $Id: port_forwarding_add.jst 3158 2010-01-08 23:32:05Z slemoine $ -->
@@ -59,6 +63,11 @@ $prefix_arr = explode('::/', getStr("Device.IP.Interface.1.IPv6Prefix.1.Prefix")
 //$prefix_arr = explode('::/', "2040:1:2:3::/64");
 $v6_begin_addr = "0000:0000:0000:0001";
 $v6_end_addr = "ffff:ffff:ffff:fffe";
+$modelName= getStr("Device.DeviceInfo.ModelName");
+$deviceSupported = "false";
+if(($modelName=="CGA4332COM")){
+        $deviceSupported = "true";
+}
 ?>
 
 <script type="text/javascript">
@@ -441,6 +450,22 @@ $('#device').click(function(){
 });//end of document ready
 </script>
 
+<?% if($CloudUIEnable == "true"){ ?>
+<?% if($deviceSupported=="true"){ ?>
+<div  id="content">
+        <h1>Advanced > Port Forwarding > Add Service</h1>
+        <div  id=forwarding-items>
+                <div class="module data">
+                        <div id="content" class="description">
+                                <br>
+                                <h3><p class="tip">Managing your home network settings is now easier than ever.<br>Please download the <?% echo(getBrandProductName());?> app to set up port forwards, among many other features<br>and settings.</p></h3>
+                                <br>
+                        </div>
+                </div> <!-- end .module -->
+        </div>
+</div><!-- end #content -->
+<?% } ?>
+<?% } else { ?>
 <div id="content">
 	<h1>Advanced > Port Forwarding > Add Service</h1>
     <div id="educational-tip">
@@ -603,5 +628,5 @@ $('#device').click(function(){
 
    </table>
 </div>
-
+<?% } ?>
 <?% include('includes/footer.jst'); ?>
