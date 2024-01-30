@@ -41,11 +41,12 @@ setTimeout(function() {
 	* but for screen reader we have to load all status once
 	* below code can easily rollback
 	*/
-	var sessionCsrf= "<?% echo( $_SESSION['Csrf_token']);?>";
-	if(document.cookie==""){
-		sessionStorage.setItem("Csrfp_token",sessionCsrf);
-	}
 	//update user bar
+	//var sessionCsrf= "<?% echo( $_SESSION['Csrf_token']);?>";
+	//if(document.cookie==""){
+	//	sessionStorage.setItem("Csrfp_token",sessionCsrf);
+	//}
+	var partner_id = '<?% echo ($partnerId); ?>';
 	$.ajax({
 		type: "GET",
 		url: "actionHandler/ajaxSet_userbar.jst",

@@ -313,6 +313,7 @@ function ajaxDo(mode,timef){
 		url:"actionHandler/ajax_parental_reports.jst",
 		data:{mode:mode,timef:timef},
 		dataType:"json",
+		headers: { csrfp_token: token },
 		success:function(results){
 			jHide();
 			var length=0;
