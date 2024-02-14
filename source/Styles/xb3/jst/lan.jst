@@ -121,7 +121,7 @@ $(document).ready(function() {
                 switch ($str)
                 {
                         case "Up":
-                                if(($autoWanEnable=="true") && ($i==($wanPort+1))){
+                                if(($autoWanEnable=="true") && ($i==(parseInt($wanPort)+1))){
                                         if(strtolower($selectedOperationalMode)=="ethernet"){
                                                 return "Active Ethernet WAN";
                                         }else if(strtolower($selectedOperationalMode)=="docsis"){
