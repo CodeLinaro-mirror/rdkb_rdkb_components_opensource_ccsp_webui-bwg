@@ -200,17 +200,26 @@ else if ("WPA2-Enterprise" == $encrypt_mode){
 else if ("WPA-WPA2-Enterprise" == $encrypt_mode){
 		$security = "WPA_WPA2_Enterprise";
 }
+else if ("WPA3-Personal" == $encrypt_mode){
+    if ("AES" == $encrypt_method)
+        	$security = "WPA3-Personal Only";
+}else if ("WPA3-Personal-Transition" == $encrypt_mode){
+    if ("AES" == $encrypt_method)
+        	$security = "WPA3-Personal Transition";
+}
 else{
 		$security = "None";
 }
 //for SSID 1 and 2 don't show password for mso user
 $password_mso_user = !(($id == 1 || $id == 2) && ($_SESSION["loginuser"] == "mso"));
+$WPA3_enable = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.WPA3_Personal_Transition.Enable");
 ?>
 
 <script type="text/javascript">
 
 function showDialog() {
 $Mesh_Mode = '<?% echo( $Mesh_Mode); ?>';
+$wpa3_enabled = '<?% echo($WPA3_enable); ?>';
 	if($Mesh_Mode == 'true'){
 		$("#pop_dialog").find("input[value='None']").prop("disabled", true);
 		$("#pop_dialog").find("input[value='None']").next().css('color', 'grey');
@@ -250,7 +259,10 @@ $Mesh_Mode = '<?% echo( $Mesh_Mode); ?>';
 	});
 
 	//init status of this pop-up
-	$("#pop_dialog").find("[value="+$security_val+"]").prop("checked", true);
+	if($wpa3_enabled == "true")
+            $("#pop_dialog").find("[value='WPA3-Personal Transition']").prop("checked", true);
+        else
+            $("#pop_dialog").find("[value='WPA2_PSK_AES']").prop("checked", true);
 	update_security_val($security_val);
 
 	$("#pop_ok").off("click").on("click", function(){
@@ -270,6 +282,9 @@ $Mesh_Mode = '<?% echo( $Mesh_Mode); ?>';
 		}
 		else if ("WPA_WPA2_Enterprise" == popSec) {
 			$("#security").prepend('<option value="WPA_WPA2_Enterprise" title="WPA-WPA2-Enterprise uses a RADIUS servers for authentication purposes.">WPA-WPA2-Enterprise</option>');
+		}
+                else if ("WPA3-Personal Only" == popSec) {
+                $("#security").prepend('<option value="WPA3-Personal Only" title="WPA3-Personal is a Wi-Fi security protocol and successor to WPA2.">WPA3-Personal</option>');
 		}
 		$("#security").val(popSec);
 		$.virtualDialog("hide");
@@ -328,6 +343,13 @@ function restyle_div(){
 }
 	var fromOther;
 
+function removeControlChars(value) {
+    if (typeof value === 'string') {
+        value = value.replace(/[\x00-\x1F\x7F]/g, '');
+    }
+    return value;
+}
+
 $(document).ready(function() {
     comcast.page.init("Gateway > Connection > Wireless > Edit <?% echo( $radio_band); ?> GHz", "nav-wifi-config");
 	$('#pop_dialog').hide();
@@ -345,6 +367,26 @@ $(document).ready(function() {
 
 	init_form();
 	fromOther = false;
+
+	//To remove control chars like squares in the input if back end sends such invalid data, such data will cause error while saving page.
+	var paramsToSanitize = [
+		'RadiusServerIPAddr',
+		'RadiusServerPort',
+		'RadiusSecret',
+		'SecRadiusServerIPAddr',
+		'SecRadiusServerPort',
+		'SecRadiusSecret'
+	];
+
+	paramsToSanitize.forEach(function(param_name) {
+		var element = $("[name='" + param_name + "']");
+		if (element.length > 0) {
+			var value = element.val();
+			value = removeControlChars(value);
+			element.val(value);
+		}
+	});
+        
 
 	$(":radio[name='channel']").change(function() {		//alert("hahaha");
 		if ($("#channel_automatic").is(":checked") || (MeshEnable=="true")) {
@@ -393,10 +435,44 @@ $(document).ready(function() {
 			showDialog();
 		}
 		else {
-			if (fromOther && ($("#security").val()=="WEP_64" || $("#security").val()=="WEP_128" || $("#security").val()=="None"))
+			if (fromOther && ($("#security").val()=="WEP_64" || $("#security").val()=="WEP_128" || $("#security").val()=="None" || $("#security").val()=="WPA3-Personal Only"  || $("#security").val()=="WPA3-Personal Transition"))
 			{
 				var security_val = $("#security").val();
-				jConfirm(
+                                if($("#security").val()=="WPA3-Personal Only" || $("#security").val()=="WPA3-Personal Transition"){
+                                    var jConfirmMess ="";
+                                    if($("#wireless_mode").val().includes("ax")){
+                                        if($("#security").val()=="WPA3-Personal Only"){
+                                        jConfirmMess = "WARNING:<br/> Selection of WPA3-Personal Only mode will not permit devices that are only capable of WPA2-Personal to connect to the wireless network";
+                                        }
+                                    }else{
+                                        jConfirmMess = "WARNING:<br/>Selection of WPA3-Personal Only mode will not permit devices that are only capable of WPA2-Personal to connect to the wireless network";
+                                    }
+                                    jConfirm(
+                                        jConfirmMess , "Are You Sure?"
+                                        ,function(ret) {
+                                            if(!ret) {
+                                                $('#security option[value="' + $security_val + '"]').prop('selected', true);
+                                                if("None" == $security_val){
+                                                    $("#network_password").prop("disabled", true);
+                                                    } else {
+                                                        var pass_val = $("#network_password").val();
+                                                        $("#div_network_password").show();
+                                                        $("#network_password").val(pass_val);
+                                                        $("#netPassword-footnote").text($("option:selected", $("#security")).attr("title"));
+                                                        if(password_mso_user){
+                                                        $("#div_password_show").show();
+                                                        $("#network_password").prop("disabled", false);  
+                                                        }else{
+                                                            $("#div_change_password").show();
+                                                            $("#network_password").prop("disabled", true);
+                                                        }
+                                                    }
+                                              } else {
+                                                   $security_val = security_val;
+                                              }
+                                         });
+                                         } else {
+				         jConfirm(
 					"WARNING:<br/>Changing the Security Mode to Open. Anybody can connect to your Wi-Fi network . Are you sure you want to change?"
 					, "Are You Sure?"
 					,function(ret) {
@@ -422,6 +498,7 @@ $(document).ready(function() {
 					}
 				});
 			}
+                        }
 
 			if ("None" == $("#security").val()) {
                                 $("#div_password_show").hide();
@@ -455,7 +532,7 @@ $(document).ready(function() {
 			});
 		}
 		//cacheye user option before going to "more"
-		if ("more" != $("#security").val() && "WEP_64" != $("#security").val() && "WEP_128" != $("#security").val() && "None" != $("#security").val()) {
+		if ("more" != $("#security").val() && "WEP_64" != $("#security").val() && "WEP_128" != $("#security").val() && "None" != $("#security").val() && "WPA3-Personal Transition" != $("#security").val() && "WPA3-Personal Only" != $("#security").val()) {
 			$security_val = $("#security").val();
 		}
 		$("#security").find("[value^='WEP'],[value='None'],[value$='_Enterprise']").prop('disabled',true);
@@ -808,12 +885,25 @@ function click_save()
 	var broadcastSSID		= $("#broadcastSSID").prop("checked");
 	var enableWMM			= $("#enableWMM").prop("checked");
 	var channel_bandwidth	= $('[name="channel_bandwidth'+rf+'"]:checked').attr("value");
-	var RadiusServerIPAddr		= $("#RadiusServerIPAddr").val();
-	var RadiusServerPort		= $("#RadiusServerPort").val();
-	var RadiusSecret			= $("#RadiusSecret").val();
-	var SecRadiusServerIPAddr	= $("#SecRadiusServerIPAddr").val();
-	var SecRadiusServerPort		= $("#SecRadiusServerPort").val();
-	var SecRadiusSecret			= $("#SecRadiusSecret").val();
+
+	var RadiusServerIPAddr = "";
+	var RadiusServerPort = "";
+	var RadiusSecret = "";
+	var SecRadiusServerIPAddr = "";
+	var SecRadiusServerPort = "";
+	var SecRadiusSecret = "";
+
+	//Sending actual values only if below security modes are selected
+	if(security  == "WPA2_Enterprise" || security == "WPA_WPA2_Enterprise") {
+		//Note: using 'name' for elements as there are multiple instances in the page. Using ID will cause issues for the second instance
+		var RadiusServerIPAddr		= $("[name='RadiusServerIPAddr']").val();
+		var RadiusServerPort		= $("[name='RadiusServerPort']").val();
+		var RadiusSecret			= $("[name='RadiusSecret']").val();
+		var SecRadiusServerIPAddr	= $("[name='SecRadiusServerIPAddr']").val();
+		var SecRadiusServerPort		= $("[name='SecRadiusServerPort']").val();
+		var SecRadiusSecret			= $("[name='SecRadiusSecret']").val();
+	}
+
 	var jsConfig = '{"radio_enable":"'+radio_enable
 	+'", "network_name":"'+network_name
 	+'", "wireless_mode":"'+wireless_mode
@@ -891,7 +981,11 @@ function setResetInfo(info) {
 		<?% } else{ ?>
 		<p class="hidden"><strong>Mode:</strong>  <?% echo( $radio_band); ?> GHz operates in <?% echo($support_mode_2g); ?> modes. Unless you have older Wi-Fi devices that use only 'b' mode, use the default 802.11 g/n for faster performance.</p>
 		<?% } ?>
-		<p class="hidden"><strong>Security Mode:</strong> Secures data between your Wi-Fi devices and the Gateway. The default WPAWPA2-PSK (TKIP/AES) setting is compatible with most devices and provides the best security and performance.</p>
+		<?% if($WPA3_enable == "true"){ ?>
+                <p class="hidden"><strong>Security Mode:</strong> Secures data between your Wi-Fi devices and the Gateway. The default WPA3-Personal Transition setting is compatible with most devices and provides the best security and performance.</p>
+                <?% } else { ?>
+                <p class="hidden"><strong>Security Mode:</strong> Secures data between your Wi-Fi devices and the Gateway. The default WPA2-PSK (AES) setting is compatible with most devices and provides the best security and performance.</p>
+                <?% } ?>
 		<p class="hidden"><strong>Channel Selection:</strong>  Channel to be used for your home Wi-Fi network. In Automatic mode (default), the Gateway will select the channel with the least amount of Wi-Fi interference. In Manual mode, you can choose the channel to be used.</p>
 		<p class="hidden"><strong>Network Password(Key):</strong> Required by Wi-Fi products to connect to your secure network. The default setting can be found on the bottom label of the Gateway. </p>
 		<p class="hidden"><strong>Broadcast Network Name (SSID):</strong>  If enabled, the Network Name (SSID) will be shown in the list of available networks. (If unchecked, you'll need to enter the exact Network Name (SSID) to connect.)</p>
@@ -962,13 +1056,21 @@ function setResetInfo(info) {
 		<div class="form-row">
 			<label for="security">Security Mode:</label>
 			<select name="encryption_method" id="security">
+                        <?% if($WPA3_enable == "true"){ ?>
+                                <option value="WPA3-Personal Transition" <?% if ("WPA3-Personal Transition"==$security) echo( "selected");?> >WPA3-Personal Transition (Recommended)</option>
+                                <option value="WPA3-Personal Only" <?% if ("WPA3-Personal Only"==$security) echo( "selected");?> >WPA3-Personal Only</option>
+                                <option value="WPA2_PSK_AES" title="WPA requires an 8-63 ASCII character password." <?% if ("WPA2_PSK_AES"==$security) echo( "selected");?> >WPA2-PSK (AES)</option>
+                        <?%
+			}else{
+			?>
+                                <option value="WPA2_PSK_AES" 		title="WPA requires an 8-63 ASCII character password." <?% if ("WPA2_PSK_AES"==$security)        echo( "selected");?> >WPA2-PSK (AES)(Recommended)</option>
+                        <?% } ?>
 				<option value="None" 				title="Open networks do not have a password." 			<?% if ("None"==$security) echo( "selected");?> >Open (risky)</option>
 				<option value="WEP_64" 				title="WEP  64 requires a  5 ASCII character or  10 hex character password. Hex means only the following characters can be used: ABCDEF0123456789." <?% if ("WEP_64"==$security)              echo( "selected");?> >WEP 64 (risky)</option>
 				<option value="WEP_128" 			title="WEP 128 requires a 13 ASCII character or  26 hex character password. Hex means only the following characters can be used: ABCDEF0123456789." <?% if ("WEP_128"==$security)             echo( "selected");?> >WEP 128 (risky)</option>
 				<option value="WPA_PSK_TKIP" 		title="WPA requires an 8-63 ASCII character or a 64 hex character password. Hex means only the following characters can be used: ABCDEF0123456789." <?% if ("WPA_PSK_TKIP"==$security)        echo( "selected");?> >WPA-PSK (TKIP)</option>
 				<option value="WPA_PSK_AES" 		title="WPA requires an 8-63 ASCII character or a 64 hex character password. Hex means only the following characters can be used: ABCDEF0123456789." <?% if ("WPA_PSK_AES"==$security)         echo( "selected");?> >WPA-PSK (AES)</option>
 				<option value="WPA2_PSK_TKIP" 		title="WPA requires an 8-63 ASCII character or a 64 hex character password. Hex means only the following characters can be used: ABCDEF0123456789." <?% if ("WPA2_PSK_TKIP"==$security)       echo( "selected");?> >WPA2-PSK (TKIP)</option>
-				<option value="WPA2_PSK_AES" 		title="WPA requires an 8-63 ASCII character password." <?% if ("WPA2_PSK_AES"==$security)        echo( "selected");?> >WPA2-PSK (AES)(Recommended)</option>
 				<option value="WPA2_PSK_TKIPAES"	title="WPA requires an 8-63 ASCII character or a 64 hex character password. Hex means only the following characters can be used: ABCDEF0123456789." <?% if ("WPA2_PSK_TKIPAES"==$security)    echo( "selected");?> >WPA2-PSK (TKIP/AES)</option>
 				<option value="WPAWPA2_PSK_TKIPAES" title="WPA requires an 8-63 ASCII character password." <?% if ("WPAWPA2_PSK_TKIPAES"==$security) echo( "selected");?> >WPAWPA2-PSK (TKIP/AES)</option>
 		<?%
@@ -1064,11 +1166,32 @@ function setResetInfo(info) {
 
 <div id="pop_dialog" class="content_message">
 	<div class="form-row odd">
-		<p class="wifi_color"><b>The recommended security mode is "WPA2-PSK (AES)" as this mode gives best WiFi performance and optimum security.</b></p>
+		<?%
+                if($WPA3_enable == "true"){
+                ?>
+                <p class="wifi_color"><b>The recommended security mode is "WPA3-Personal Transition" as this mode gives the best WiFi performance and optimum security.</b></p>
+                <?%
+                }else{ ?>
+                <p class="wifi_color"><b>The recommended security mode is "WPA2-PSK (AES)" as this mode gives the best Wi-Fi performance and optimum security.</b></p>
+                <?%
+                }
+                ?>
 	</div>
 	<div class="form-row">
-		<input name="path" id="path1" type="radio" value="WPAWPA2_PSK_TKIPAES" checked="checked"><b>WPAWPA2-PSK (TKIP/AES)</b><br><span>This mixed mode option will allow Wi-Fi devices to connect with WPA (with TKIP or AES encryption) or WPA2 (with TKIP or AES encryption). To achieve best Wi-Fi performace in this mode, the Wi-Fi devices must connect using WPA2 with AES encryption.</span><br>
-		<input name="path" id="path2" type="radio" value="WPA2_PSK_AES" checked="checked"><b>WPA2-PSK (AES) (Recommended)</b><br><span>Select this option only if you are sure that all the Wi-Fi devices in your home network support WPA2 with AES encryption. Any older Wi-Fi devices which doesn't support WPA2 and AES encryption will not be able to connect to your Wi-Fi network in this mode.</span><br>
+		<?%
+                if($WPA3_enable == "true"){
+                ?>
+                <input name="path" id="path7" type="radio" value="WPA3-Personal Transition"><b>WPA3-Personal Transition (Recommended)</b><br><span>This is the recommended and default option as this mode gives the best WiFi performance and optimum security.</span><br> 
+                <input name="path" id="path8" type="radio" value="WPA3-Personal Only"><b >WPA3-Personal Only</b><br>
+                <input name="path" id="path2" type="radio" value="WPA2_PSK_AES" ><b>WPA2-PSK (AES) </b><br>
+                <?%
+                }else{
+                ?>
+                <input name="path" id="path1" type="radio" value="WPAWPA2_PSK_TKIPAES" checked="checked"><b>WPAWPA2-PSK (TKIP/AES)</b><br><span>This mixed mode option will allow Wi-Fi devices to connect with WPA (with TKIP or AES encryption) or WPA2 (with TKIP or AES encryption). To achieve best Wi-Fi performace in this mode, the Wi-Fi devices must connect using WPA2 with AES encryption.</span><br>
+                <input name="path" id="path2" type="radio" value="WPA2_PSK_AES" checked="checked"><b>WPA2-PSK (AES) (Recommended)</b><br><span>Select this option only if you are sure that all the Wi-Fi devices in your home network support WPA2 with AES encryption. Any older Wi-Fi devices which doesn't support WPA2 and AES encryption will not be able to connect to your Wi-Fi network in this mode.</span><br>
+                <?%
+                }
+                ?>
 		<!--input name="path" id="path3" type="radio" value="WEP_64"><b>WEP (64)</b><br><span class="wifi_color2">This is only applicable for legacy Wi-Fi devices. Using this option will impact your Wi-Fi performance and less secure. Select this option only if you have very old Wi-Fi device and if it does not support WPA or WPA2 option.</span><br>
 		<input name="path" id="path4" type="radio" value="WEP_128"><b>WEP (128)</b><br><span class="wifi_color2">This is only applicable for legacy Wi-Fi devices. Using this option will impact your Wi-Fi performance and less secure.Select this option only if you have very old Wi-Fi device and if it does not support WPA or WPA2 option.</span><br-->
 		<input name="path" id="path5" type="radio" value="None"><b>Open (Risky)</b><br><span class="wifi_color2">This is not recommended as it doesn't have any security and anybody can connect to your Wi-Fi network.</span><br>

@@ -166,6 +166,14 @@ if ("true" == getStr("Device.WiFi.Radio."+$r+".Enable")) {
                           $encrypt_mode   = "WPA-WPA2-Enterprise";
                           $encrypt_method = "AES+TKIP";
                           break;
+                        case "WPA3-Personal Only":
+                          $encrypt_mode   = "WPA3-Personal";
+                          $encrypt_method = "AES";
+                          break;
+                        case "WPA3-Personal Transition":
+                          $encrypt_mode   = "WPA3-Personal-Transition";
+                          $encrypt_method = "AES";
+                          break;
                         default:
                           $encrypt_mode   = "None";
                           $encrypt_method = "None";

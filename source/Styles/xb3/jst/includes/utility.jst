@@ -113,7 +113,11 @@ function encrypt_map($mode, $method)
 	case "WPA2-Enterprise":
 		return "WPA2-ENTRP ("+$method+")"; 
 	case "WPA-WPA2-Enterprise":
-		return "WPAWPA2-ENTRP ("+$method+")"; 
+		return "WPAWPA2-ENTRP ("+$method+")";
+        case "WPA3-Personal":
+		return "WPA3-Personal Only";
+	case "WPA3-Personal-Transition":
+                return "WPA3-Personal Transition";
 	default:
 		return "WPAWPA2-PSK (TKIP/AES)";
 	}
