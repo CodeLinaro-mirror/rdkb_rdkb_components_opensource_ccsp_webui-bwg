@@ -513,15 +513,22 @@ $clientIp = client_IP();
                 $remote_ip      = get_ips("erouter0");
                 $server_port = $_SERVER["SERVER_PORT"];
                 if (in_array($ip_addr, $remote_ip)){
-                        if(strtolower($currentOpMode) =="ethernet"){
+                        if((strtolower($currentOpMode) =="ethernet") && ($_POST["username"] == "cusadmin"))
+                        {
                                 $remoteAcess= getStr("Device.UserInterface.X_CISCO_COM_RemoteAccess.Enable");
+                                $httpRemoteEnable= getStr("Device.UserInterface.X_CISCO_COM_RemoteAccess.HttpEnable");
+                                $httpRemotePort= getStr("Device.UserInterface.X_CISCO_COM_RemoteAccess.HttpPort");
                                 $httpsRemoteEnable=getStr("Device.UserInterface.X_CISCO_COM_RemoteAccess.HttpsEnable");
                                 $httpsRemotePort= getStr("Device.UserInterface.X_CISCO_COM_RemoteAccess.HttpsPort");
-                                if($remoteAcess==true  && $httpsRemoteEnable==true && $server_port==$httpsRemotePort){
-                                                        return "rm_ip";
+                                if( $remoteAcess && ($httpRemoteEnable || $httpsRemoteEnable) && (($server_port==$httpRemotePort)|| ($server_port==$httpsRemotePort)))
+                                {
+                                     return "remote_ip";
                                 }
                         }
+                        else
+                        {
                                 return "eth_ip";
+                        }
                 }
         }
 	function if_type($ip_addr){
@@ -552,7 +559,7 @@ $clientIp = client_IP();
 		}
 		else if (in_array($ip_addr, $remote_ip)){
 			if(strtolower($currentOpMode) =="ethernet"){
-                                return "eth_ip";
+                                return checkCusadminAccess($ip_addr);
                         }else{
 
 				if (strpos($ip_addr, ':') !== false && ($server_port == '80' || $server_port == '443')) {
