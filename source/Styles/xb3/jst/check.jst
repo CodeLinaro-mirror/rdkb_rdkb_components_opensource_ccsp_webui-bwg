@@ -157,6 +157,11 @@ $clientIp = client_IP();
 
         if ($_POST["username"] == "mso")
 	{
+            if(typeof $_POST["password"] == "undefined")
+            {
+                sendError( '<script type="text/javascript"> alert($.i18n("Username or password is incorrect!"));history.back(); </script>');
+                exit(0);
+            }
             $authmode=getStr( "Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.OAUTH.AuthMode" );
             if( $authmode != "sso" )
             {
@@ -203,7 +208,7 @@ $clientIp = client_IP();
 				if($flag_mso==0){
                         LogStr( " : potd FAILED " );
             		session_destroy();
-                	echo( '<script type="text/javascript"> alert("Access denied!"); history.back(); </script>');
+                	echo( '<script type="text/javascript"> alert("Username or password is incorrect!");history.back(); </script>');
                 }
             }
             else if ($curPwd1 == "Good_PWD" && $return_status)
@@ -264,7 +269,7 @@ $clientIp = client_IP();
 					setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_failed",true);
                                         LogStr( " : potd FAILED" );
 				 	session_destroy();
-					echo( '<script type="text/javascript"> alert("Username or password is incorrect!"); history.back(); </script>');
+					echo( '<script type="text/javascript"> alert("Username or password is incorrect!");history.back(); </script>');
 				}
             }
         }
@@ -273,6 +278,11 @@ $clientIp = client_IP();
         }
         else if ($_POST["username"] == "cusadmin")
 		{
+                        if(typeof $_POST["password"] == "undefined")
+                        {
+                            sendError( '<script type="text/javascript"> alert($.i18n("Username or password is incorrect!"));history.back(); </script>');
+                            exit(0);
+                        }
                         LogStr( " : Authentication = password" );
                         $pass_sha = SHA256($_POST["password"]);
                         $pass_hex = asc2hex($pass_sha);
@@ -396,7 +406,7 @@ $clientIp = client_IP();
             {
 		        session_destroy();
             }
-		    echo( '<script type="text/javascript"> alert("Username or password is incorrect!"); history.back(); </script>');
+		    echo( '<script type="text/javascript"> alert("Username or password is incorrect!");history.back(); </script>');
         }
     }
     else
