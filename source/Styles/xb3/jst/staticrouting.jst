@@ -28,15 +28,15 @@
 	$ft = []/*p2j-array*/;
 	$id = explode(",", getInstanceIds("Device.Routing.Router.1.IPv4Forwarding."));
 	for(var $keytmp in $id) { $i=$id[$keytmp];/*p2j-foreach*/
-		if ("true" == getStr("Device.Routing.Router.1.IPv4Forwarding"+$i+"StaticRoute"))
+		if ("true" == getStr("Device.Routing.Router.1.IPv4Forwarding."+$i+".StaticRoute"))
 		{		
 			array_push($ft, [
 				$i,
-				getStr("Device.Routing.Router.1.IPv4Forwarding"+$i+"Alias"),
-				getStr("Device.Routing.Router.1.IPv4Forwarding"+$i+"DestIPAddress"),
-				getStr("Device.Routing.Router.1.IPv4Forwarding"+$i+"DestSubnetMask"),
-				getStr("Device.Routing.Router.1.IPv4Forwarding"+$i+"GatewayIPAddress"),
-				getStr("Device.Routing.Router.1.IPv4Forwarding"+$i+"Enable")			
+				getStr("Device.Routing.Router.1.IPv4Forwarding."+$i+".Alias"),
+				getStr("Device.Routing.Router.1.IPv4Forwarding."+$i+".DestIPAddress"),
+				getStr("Device.Routing.Router.1.IPv4Forwarding."+$i+".DestSubnetMask"),
+				getStr("Device.Routing.Router.1.IPv4Forwarding."+$i+".GatewayIPAddress"),
+				getStr("Device.Routing.Router.1.IPv4Forwarding."+$i+".Enable")			
 			]/*p2j-array*/);
 		}	
 	}
