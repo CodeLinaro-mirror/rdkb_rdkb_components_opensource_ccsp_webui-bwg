@@ -110,7 +110,6 @@ if (strcasecmp("TrueStatic", $wanMode) == 0) {
                         $result="Invalid Ip";
                         handleConfError($result);
         }else{
-	setStr("Device.X_CISCO_COM_TrueStaticIP.Enable", "true", false);
     setStr("Device.X_CISCO_COM_TrueStaticIP.IPAddress", $wanStaticIP, false);
     setStr("Device.X_CISCO_COM_TrueStaticIP.SubnetMask", $wanSubnetMask, true);
     //setStr("Device.X_CISCO_COM_TrueStaticIP.GatewayIPAddress", $wanGatewayIP, true);
@@ -118,6 +117,7 @@ if (strcasecmp("TrueStatic", $wanMode) == 0) {
 		$natDisable === 'false' ? 'true' : 'false', false);
 	setStr('Device.X_CISCO_COM_DeviceControl.LanManagementEntry.1.LanNaptOnDhcp',
 		$natDhcp === 'true' ? 'true' : 'false', true);
+	setStr("Device.X_CISCO_COM_TrueStaticIP.Enable", "true", false);
         }
 }
 else {
