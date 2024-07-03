@@ -19,6 +19,7 @@
 */
 ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
+<?% include('includes/jwt.jst') ?>
 <?%
 
 session_start();
@@ -140,7 +141,8 @@ else if(strcasecmp("true", $staticDnsEnabled) == 0) {
 else {
     setStr("Device.X_CISCO_COM_DeviceControl.EnableStaticNameServer", $staticDnsEnabled, true);
 }
-
+$logstr = ": webui_event:wanmode:" + $wanInfo['wanMode'];
+LogStr($logstr);
 handleConfSuccess($result);
 ?>
 

@@ -19,6 +19,7 @@
 */
 ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
+<?% include('includes/jwt.jst') ?>
 <?%
 session_start();
 if (!isset($_SESSION["loginuser"])) {
@@ -54,6 +55,13 @@ $response_message = '';
 $network_pass = getStr("Device.WiFi.AccessPoint."+$i+".Security.X_COMCAST-COM_KeyPassphrase");
 if ("true" == getStr("Device.WiFi.Radio."+$r+".Enable")) {
         //change SSID status first, if disable, no need to configure following
+          if($arConfig['radio_enable'] == "true"){
+              $logstr = " : webui_event:wifissid_enable" + " for radio " + $r;
+              LogStr($logstr);
+        } else {
+              $logstr = " : webui_event:wifissid_disable" + " for radio " + $r;
+              LogStr($logstr);
+        }
         setStr("Device.WiFi.SSID."+$i+".Enable", $arConfig['radio_enable'], true);
         if ("true" == $arConfig['radio_enable'] && (!$Mesh_Mode) )
         {
@@ -61,6 +69,10 @@ if ("true" == getStr("Device.WiFi.Radio."+$r+".Enable")) {
                 if ($i == 1 || $i == 2) {
                         if(($arConfig['password_update']=="false") && ("mso" == $thisUser)){
                                 $arConfig['network_password']=$network_pass;
+                        }
+                        if($arConfig['password_update']=="true"){
+                             $logstr = " : webui_event:wifinetworkpassword_changed" + " for radio " + $r;
+                             LogStr($logstr);
                         }
                 }
         //Remove XHS and XfinityWiFi SSID information pages from MSO and CUSADMIN GUIs (Commercial products)
@@ -224,7 +236,8 @@ if ("true" == getStr("Device.WiFi.Radio."+$r+".Enable")) {
 
                 setStr("Device.WiFi.SSID."+$i+".SSID", $arConfig['network_name'], true);
                 setStr("Device.WiFi.AccessPoint."+$i+".SSIDAdvertisementEnabled", $arConfig['broadcastSSID'], true);
-
+                $logstr = " : webui_event:wifisecuritymode:" + $arConfig['security'] + " for radio " + $r;
+                LogStr($logstr);
                 if ("mso" == $thisUser){
                         // if ("false" == $arConfig['enableWMM']){
                                 // setStr("Device.WiFi.AccessPoint."+$i+".UAPSDEnable", "false", true);

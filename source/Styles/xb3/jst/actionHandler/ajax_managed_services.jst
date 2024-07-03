@@ -20,6 +20,7 @@
 ?>
 <?% include('includes/utility.jst') ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
+<?% include('includes/jwt.jst'); ?>
 <?%
 session_start();
 $enableMS = getStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Enable");
@@ -50,6 +51,11 @@ if (isset($_POST['set'])){
 	}
 	$UMSStatus=getStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Enable");
 	$UMSStatus=($UMSStatus=="true")?"Enabled":"Disabled";
+        if($UMSStatus == "Enabled"){
+            LogStr(" : webui_event:managedservices_enable");
+        } else {
+            LogStr(" : webui_event:managedservices_disable");
+        }
 	header("Content-Type: application/json");
 	echo( htmlspecialchars(json_encode({"status":$UMSStatus}), ENT_NOQUOTES, 'UTF-8'));
 //	echo json_encode("Disabled");

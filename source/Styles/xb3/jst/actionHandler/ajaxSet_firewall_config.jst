@@ -19,6 +19,7 @@
 */
 ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
+<?% include('includes/jwt.jst') ?>
 <?%
 session_start();
 if (!isset($_SESSION["loginuser"])) {
@@ -30,6 +31,8 @@ if (!isset($_SESSION["loginuser"])) {
 $firewall_config = json_decode($_POST['configInfo'], true);
 $validation = true;
 if($validation) $validation = isValInArray($firewall_config['firewallLevel'], ['High', 'Medium', 'Low', 'Custom', 'None']/*p2j-array*/);
+$logstr = " : webui_event:firewalllevel_ipv4:" + $firewall_config['firewallLevel'];
+LogStr($logstr);
 if ( $validation && $firewall_config['firewallLevel'] == "Custom" ){
     if($validation) $validation = isValInArray($firewall_config['block_http'], ["Enabled", "Disabled"]/*p2j-array*/);
     if($validation) $validation = isValInArray($firewall_config['block_icmp'], ["Enabled", "Disabled"]/*p2j-array*/);
