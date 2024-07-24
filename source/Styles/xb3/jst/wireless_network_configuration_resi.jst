@@ -220,46 +220,13 @@ $RSSIThreshold2			= $wifi_value['RSSIThreshold2'];
 $PhyRateThreshold2		= $wifi_value['PhyRateThreshold2'];
 $feq_band                     = (strstr($feq_band,"2.4G")) ? "2.4 GHz" : "2.4 GHz";
 $feq_band1                     = (strstr($feq_band1,"5G")) ? "5 GHz" : "5 GHz";
-/**********************get WPS status, manual-disabled or auto-disabled?*******************************/
-// $ssidsWPS			= explode(",", getInstanceIds("Device.WiFi.SSID."));
-$ssidsWPS			= explode(",", "1,2");	//Currently, only SSID.1(2.4G) and SSID.2(5G) are involved with WPS
-$wps_enabled	= "false";
-$wps_pin		= "";
-$wps_method		= "PushButton";
-$f_e_ssid		= "1";
-// $wps_enabled	= "true";
 
-//get the first WPS enabled SSID, in principle all WPS should be enabled or disabled simultaneously
-for(var $keytmp in $ssidsWPS) { $i=$ssidsWPS[$keytmp];/*p2j-foreach*/
-	if ("true" == $wifi_value['WPS_Enable'+$i]){
-		$wps_enabled	= "true";
-		$wps_pin	= $wifi_value['WPS_Pin'+$i];
-		$wps_method	= $wifi_value['WPS_Config'+$i];
-		$f_e_ssid	= $i;
-		break;
-	}
-}
+//Note: All WPS functionalities are removed from this page. Just keeping some dmcli's. All other HTML and JS codes are removed. 
+//First Round changes done for Ticket CBR2-2014 and in Second Round more clean up done. 
 
 //if wps_config is false, then show WPS disabled, and do not allow to enable it
 $wps_config = "false";
-for(var $keytmp in $ssidsWPS) { $i=$ssidsWPS[$keytmp];/*p2j-foreach*/
-	if ("true"==$wifi_value['SSID_Enable'+$i] && "true"==$wifi_value['Radio_Enable'+$i]){
-		$wps_encrypt_mode	= $wifi_value['ModeEnabled'+$i];
-		$wps_encrypt_method	= $wifi_value['EncrypMethod'+$i];
-		$wps_broadcastSSID	= $wifi_value['SSIDAdvert'+$i];	
-		//$wps_filter_enable	= getStr("Device.WiFi.AccessPoint."+$i+".X_CISCO_COM_MACFilter.Enable");
-		// do not detect ACL for WPS at this time 0509
-		$wps_filter_enable	= "false";
-		if (strstr($wps_encrypt_mode, "WEP") || (strstr($wps_encrypt_mode, "WPA") && $wps_encrypt_method=="TKIP") || "false"==$wps_broadcastSSID || "true"==$wps_filter_enable){
-			$wps_config	= "false";
-		}
-		else
-		{
-			$wps_config	= "true";
-			break;
-		}			
-	}
-}
+
 
 /*if ($_SESSION['_DEBUG']){
 	$wps_config = "true";
@@ -360,8 +327,7 @@ else {
 
 var G_radio_enable	= <?% echo( ($radio_enable === "true" ? "true" : "false")); ?>;
 var G_radio_enable1	= <?% echo( ($radio_enable1 === "true" ? "true" : "false")); ?>;
-var G_wps_enabled	= <?% echo( ($wps_enabled === "true" ? "true" : "false")); ?>;
-var G_wps_method	= "<?% echo( $wps_method); ?>";
+
 var isBridge		= "<?% echo( $_SESSION["lanMode"]); ?>";
 var modeEnabled		= "<?% echo( $encrypt_mode); ?>";
 var modeEnabled1	= "<?% echo( $encrypt_mode1); ?>";
@@ -435,24 +401,7 @@ $(document).ready(function() {
 	}).change(function(){
 		save_enable("radio_enable1");
 	});
-	$("#wps_switch").radioswitch({
-		id: "wps-switch",
-		radio_name: "wps",
-		id_on: "wps_enabled",
-		id_off: "wps_disabled",
-		title_on: "Enable WPS",
-		title_off: "Disable WPS",
-		state: G_wps_enabled ? "on" : "off"
-	});
-	$("#pin_switch").radioswitch({
-		id: "pin-switch",
-		radio_name: "pin_switch",
-		id_on: "pin_enable",
-		id_off: "pin_disable",
-		title_on: "Enable WPS PIN",
-		title_off: "Disable WPS PIN",
-		state: G_wps_method !== "PushButton" ? "on" : "off"
-	});
+	
 	function disable_ssid_options(element, index){
 		$("#"+element+" tbody tr:nth-child("+index+")").addClass('disabled');
 		$("#"+element+" tbody tr:nth-child("+index+") td:nth-child(1) b font").css('color', 'grey');
@@ -660,67 +609,6 @@ $(document).ready(function() {
 		}
 	}).trigger("change");
 	
-	$("#pair_method_form").validate({
-		debug: true,
-		rules: {
-			pin_number: {
-    			required: function() {
-    				return ($("#wps_enabled").prop("checked") && $("#pair_method_pin").prop("checked"));
-    			},
-			maxlength:9
-				     }
-			},
-		submitHandler: function() {
-			if($("#wps_disabled").is(":checked")) {
-				jAlert("Please enable WPS first!");
-			}
-			else {
-				pair_client();
-			}
-		}
-	});
-
-    $("#pin_switch").change(function(e, skipSave) {
-		var wps_method		= $(this).radioswitch("getState").on ? "PushButton,PIN" : "PushButton";
-
-		if ($("#wps_switch").radioswitch("getState").on === false) {
-			$(this).radioswitch("doSwitch", G_wps_method == "PushButton,PIN" ? "on" : "off").radioswitch("doEnable", false);
-			return;
-		}			
-		
-		if (wps_method != "PushButton") {
-			$("#div_method_pin input").prop("disabled", false);
-		}
-		else {
-			$("#div_method_pin input").prop("disabled", true);
-		}
-		
-		document.getElementById('pair_method_push').checked = true;
-
-		if (!skipSave) {
-			save_enable("wps_method");
-		}
-	});	
-
-    $("#wps_switch").change(function(e, skipSave) {
-		var wps_enabled		= $(this).radioswitch("getState").on;
-
-		if (wps_enabled) {
-			$("#pair_method_form *").removeClass("disabled").prop("disabled", false);
-			$("#pin_switch").radioswitch("doEnable", true).trigger("change", [true]);
-		}
-		else {
-			$("#pair_method_form *").addClass("disabled").prop("disabled", true);
-			$("#pin_switch").radioswitch("doEnable", false);
-		}
-
-		if (!skipSave) {
-			save_enable("wps_enabled");
-		}
-	});	
-
-	$("#wps_switch").trigger("change", [true]);
-
 	// do not detect ACL for WPS at this time 0509
 	
 /* 	$("#filtering_mode").change(function() {
@@ -772,20 +660,13 @@ $(document).ready(function() {
 		$(".div_enable_radio").remove();
 		$(".div_public_wifi").remove();
 		$(".div_radio_setting").remove();
-		$(".div_wps_setting").remove();
 		$(".band_steering").remove();
 		if(modeEnabled=="None" || modeEnabled1=="None")
 			$(".btn-group").hide();
 		else
 			$(".btn-group").show();
 	}
-        /*
-        if ( "CGA4332COM"  ==  "<?% echo( $modelName); ?>" )
-        {
-                $(".btn-group").hide();
-                $(".div_wps_setting").hide();
-        }
-        */
+
 	// xb3_R1_4: just for now, remove public WiFi
 	// $(".div_public_wifi").remove();
 
@@ -853,14 +734,7 @@ $(document).ready(function() {
 
 	if (isBridge != 'router' || $ForceDisable == 'true') { 
    		if ("mso" == "<?% echo( $_SESSION["loginuser"]); ?>"){
-	        $(".div_wps_setting input, .div_wps_setting select").addClass('disabled').attr('disabled',true);
-	        $("#wps_switch, #pin_switch").radioswitch("doEnable", false);
 			$("#mac_admin option[value = '1'], #mac_admin option[value = '2']").addClass('disabled').attr('disabled',true);
-			$('.div_wps_setting *').addClass('disabled');
-	        $('.div_wps_setting .btn').prop('disabled',true);
-	        $('.div_wps_setting .btn').click(function(e) {
-	            e.preventDefault();
-	        });
 		}
 	}
 	//BS_Capability to grey out
@@ -1135,9 +1009,7 @@ function save_config(ssid_number, sub_target)
 function save_enable(sub_target)
 {
 	var radio_enable	= $("#radio24_switch").radioswitch("getState").on;
-	var ssid_number		= $("#wps_ssid").attr("value");
-	var wps_enabled		= $("#wps_switch").radioswitch("getState").on;
-	var wps_method		= $("#pin_switch").radioswitch("getState").on ? "PushButton,PIN" : "PushButton";
+	var ssid_number		= "1";
 
 	if ("radio_enable" == sub_target) {
 		ssid_number = "1";
@@ -1151,113 +1023,12 @@ function save_enable(sub_target)
 		if (G_radio_enable1 == radio_enable) return;
 		G_radio_enable1 = radio_enable;
 	}
-	else if ("wps_enabled" == sub_target) {
-		if (G_wps_enabled == wps_enabled) return;
-		G_wps_enabled = wps_enabled;
-	}
-	else if ("wps_method" == sub_target) {
-		if (G_wps_method == wps_method || !wps_enabled) return;
-		G_wps_method = wps_method;
-	}
 	
-	var jsConfig = '{"radio_enable":"'+radio_enable+'", "wps_enabled":"'+wps_enabled+'", "wps_method":"'+wps_method
-					+'", "target":"'+"save_enable"+'", "sub_target":"'+sub_target+'", "ssid_number":"'+ssid_number+'"}';	
+	var jsConfig = '{"radio_enable":"'+radio_enable+'", "target":"'+"save_enable"+'", "sub_target":"'+sub_target+'", "ssid_number":"'+ssid_number+'"}';	
 	
 	set_config(jsConfig);	
 }
 
-function validChecksum(PIN)
-{
-	if (PIN.search(/^(\d{4}|\d{8}|\d{4}[\-|\s]\d{4})$/) != 0) return false;
-	PIN = PIN.replace(" ","");
-	PIN = PIN.replace("-","");
-	var accum = 0;
-	accum += 3 * (parseInt(PIN / 10000000) % 10);
-	accum += 1 * (parseInt(PIN / 1000000) % 10);
-	accum += 3 * (parseInt(PIN / 100000) % 10);
-	accum += 1 * (parseInt(PIN / 10000) % 10);
-	accum += 3 * (parseInt(PIN / 1000) % 10);
-	accum += 1 * (parseInt(PIN / 100) % 10);
-	accum += 3 * (parseInt(PIN / 10) % 10);
-	accum += 1 * (parseInt(PIN / 1) % 10);
-	return (0 == (accum % 10));
-}
-
-
-function pair_client()
-{
-	var ssid_number	=	$("#wps_ssid").attr("value");
-	var pair_method =	$('[name="pair_method"]:checked').attr("value");
-	var pin_number = 	$("#pin_number").attr("value");
-        var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
-	var jsConfig = '{"ssid_number":"'+ssid_number+'", "pair_method":"'+pair_method+'", "pin_number":"'+pin_number
-					+'", "target":"'+"pair_client"+'"}';	
-	
-	if ("PushButton"!=pair_method && !validChecksum(pin_number))
-	{
-		jAlert("Invalid PIN!");
-		return;
-	}
-	
-	jProgress('This may take several seconds...', 60);
-	$.ajax({
-		type: "POST",
-		url: "actionHandler/ajaxSet_wireless_network_configuration.jst",
-		data: { configInfo: jsConfig,csrfp_token: token },
-		success: function(msg) {
-			jHide();
-			jAlert("WPS in Progress!");
-			// if (msg.pair_res == "success")
-			// {
-				// jAlert("Connection established!");
-			// }
-			// else
-			// {
-				// jAlert("Error, please try again!");
-			// }
-		},
-		error: function(){            
-			jHide();
-			jAlert("Failure, please try again.");
-		}
-	});	
-}
-
-function pair_cancel()
-{
-	var ssid_number		= $("#wps_ssid").attr("value");
-	var wps_enabled		= $("#wps_switch").radioswitch("getState").on;
-        var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
-	var jsConfig = '{"ssid_number":"'+ssid_number+'", "target":"'+"pair_cancel"+'"}';	
-
-	if (!wps_enabled) {
-		jAlert("Please enable WPS first!");
-		return;
-	}	
-	
-	jConfirm(
-		"Are you sure you want to cancel WPS progress?"
-		,"Confirm:"
-		,function(ret) {
-			if(ret) {
-				jProgress('WPS progress cancelling...', 60);
-				$.ajax({
-					type: "POST",
-					url: "actionHandler/ajaxSet_wireless_network_configuration.jst",
-					data: { configInfo: jsConfig,csrfp_token: token },
-					success: function(msg) {
-						jHide();
-						jAlert("WPS progress is canceled!");
-					},
-					error: function(){            
-						jHide();
-						jAlert("Failure, please try again.");
-					}
-				});	
-			}
-		}
-	);	
-}
 function showSteeringHistoryDialog() {
 		$.virtualDialog({
 			title: "Band Steering History",
