@@ -481,6 +481,9 @@ else if ("save_filter" == $arConfig['target'])
 			}
 
 			setStr("Device.WiFi.AccessPoint."+$i+".X_CISCO_COM_MACFilter.Enable", $filter_enable, false);
+                        if($filter_enable == "false") {
+                            LogStr(" : webui_event:wifi_device_added");
+                        }
 			setStr("Device.WiFi.AccessPoint."+$i+".X_CISCO_COM_MACFilter.FilterAsBlackList", $filter_block, true);	
 			
 			//Saving ACL should not set ApplySetting

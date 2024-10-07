@@ -19,6 +19,7 @@
 */
 ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
+<?% include('includes/jwt.jst') ?>
 <?%
 session_start();
 if (!isset($_SESSION["loginuser"])) {
@@ -68,6 +69,11 @@ if ("wps_enabled" == $arConfig['target'])
 	// setStr("Device.WiFi.Radio.2.X_CISCO_COM_ApplySetting", "true", true);
 	MiniApplySSID(1);
 	MiniApplySSID(2);	
+        if($arConfig['wps_enabled'] == "true") {
+            LogStr(" : webui_event:WPS_PUSH_enabled");
+        } else {
+            LogStr(" : webui_event:WPS_PUSH_disabled");
+        }
 }
 else if("wps_method" == $arConfig['target'])
 {
@@ -82,6 +88,11 @@ else if("wps_method" == $arConfig['target'])
 	// setStr("Device.WiFi.Radio.2.X_CISCO_COM_ApplySetting", "true", true);
 	MiniApplySSID(1);
 	MiniApplySSID(2);
+        if ($arConfig['wps_method'] == "PushButton,PIN") {
+            LogStr(" : webui_event:WPS_PIN_enabled");
+        } else {
+            LogStr(" : webui_event:WPS_PIN_disabled");
+        }
 }
 else if ("pair_client" == $arConfig['target'])
 {

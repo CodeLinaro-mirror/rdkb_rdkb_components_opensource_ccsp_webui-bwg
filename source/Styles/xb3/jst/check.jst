@@ -162,7 +162,8 @@ $clientIp = client_IP();
                 sendError('<script type="text/javascript"> alert($.i18n("Incorrect username to access this page!")); history.back(); </script>');
                 exit(0);
             }
-            LogStr( ": webui_event:mso_login" );
+            $logstr = " : webui_event:mso_login: cm_ip =" + $Device_IP;
+            LogStr($logstr);
             if(typeof $_POST["password"] == "undefined")
             {
                 sendError( '<script type="text/javascript"> alert($.i18n("Username or password is incorrect!"));history.back(); </script>');
@@ -208,7 +209,6 @@ $clientIp = client_IP();
 					if($failedAttempt_mso==$passLockoutAttempt){
 						$flag_mso=1;
 						echo( '<script type="text/javascript"> alert("You have '+$passLockoutAttempt+' failed login attempts and your account will be locked for '+$passLockoutTimeMins+' minutes");history.back();</script>');
-								
 					}
 				}
 				if($flag_mso==0){
@@ -222,7 +222,6 @@ $clientIp = client_IP();
             	if(($passLockEnable == "true") && ($failedAttempt_mso==$passLockoutAttempt)){
 						$flag_mso=1;
 						echo( '<script type="text/javascript"> alert("You have '+$passLockoutAttempt+' failed login attempts and your account will be locked for '+$passLockoutTimeMins+' minutes");history.back();</script>');
-								
 				}else{
 					$failedAttempt_mso=0;
 					setStr("Device.DeviceInfo.X_RDKCENTRAL-COM_UI_ACCESS","ui_success",true);
@@ -267,7 +266,6 @@ $clientIp = client_IP();
                                                 LogStr( " : potd FAILED" );
 						$flag_mso=1;
 						echo( '<script type="text/javascript"> alert("You have '+$passLockoutAttempt+' failed login attempts and your account will be locked for '+$passLockoutTimeMins+' minutes");history.back();</script>');
-								
 					}
 				}
 	
@@ -289,7 +287,8 @@ $clientIp = client_IP();
                             sendError('<script type="text/javascript"> alert($.i18n("Incorrect username to access this page!")); history.back(); </script>');
                             exit(0);
                         }
-                        LogStr( " : webui_event:lanwebui_login" );
+                        $logstr = " : webui_event:lanwebui_login: lan_ip = " + $Device_IP;
+                        LogStr($logstr);
                         if(typeof $_POST["password"] == "undefined")
                         {
                             sendError( '<script type="text/javascript"> alert($.i18n("Username or password is incorrect!"));history.back(); </script>');
@@ -322,7 +321,7 @@ $clientIp = client_IP();
 					if($failedAttempt_cusadmin==$passLockoutAttempt){
 						$flag_cusadmin=1;
 						echo( '<script type="text/javascript"> alert("You have '+$passLockoutAttempt+' failed login attempts and your account will be locked for '+$passLockoutTimeMins+' minutes");history.back();</script>');
-								
+                                                LogStr(" : webui_event:cusadmin_account_locked");
 					}
 				}
 				if($flag_cusadmin==0){
@@ -341,7 +340,7 @@ $clientIp = client_IP();
 					if($failedAttempt_cusadmin==$passLockoutAttempt){
 						$flag_cusadmin=1;
 						echo( '<script type="text/javascript"> alert("You have '+$passLockoutAttempt+' failed login attempts and your account will be locked for '+$passLockoutTimeMins+' minutes");history.back();</script>');
-								
+                                                LogStr(" : webui_event:cusadmin_account_locked");
 					}
 				}
 	
@@ -356,6 +355,7 @@ $clientIp = client_IP();
                                                 LogStr( " : Password FAIL" );
 						$flag_cusadmin=1;
 						echo( '<script type="text/javascript"> alert("You have '+$passLockoutAttempt+' failed login attempts and your account will be locked for '+$passLockoutTimeMins+' minutes");history.back();</script>');
+                                                LogStr(" : webui_event:cusadmin_account_locked");
 				}else{
 					$failedAttempt_cusadmin=0;
 					setStr("Device.Users.User.2.NumOfFailedAttempts",$failedAttempt_cusadmin.toString(),true);

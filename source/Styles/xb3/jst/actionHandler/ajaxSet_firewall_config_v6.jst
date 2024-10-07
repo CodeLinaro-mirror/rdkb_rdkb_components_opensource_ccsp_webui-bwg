@@ -40,6 +40,8 @@ if ( $validation && $firewall_config['firewallLevel'] == "Custom" ){
 		if($validation) $validation = isValInArray($firewall_config['block_ident'], ["true", "false"]/*p2j-array*/);
     if($validation) $validation = isValInArray($firewall_config['wan_ping'], ["true", "false"]/*p2j-array*/);
 }
+$logstr = " : webui_event:firewall_wan_ping_ipv6:" + $firewall_config['wan_ping'];
+LogStr($logstr);
 if($validation) {
 	if ( $firewall_config['firewallLevel'] == "Custom" )
 	{

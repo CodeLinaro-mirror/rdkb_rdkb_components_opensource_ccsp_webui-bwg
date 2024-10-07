@@ -124,20 +124,24 @@ switch ($infoArray[0]) {
 			setStr("Device.Users.User.2.X_CISCO_COM_Password", "highspeed", true);
 			setStr("Device.Users.User.3.X_CISCO_COM_Password", "password", true);
 			echo( "mso");
+                        LogStr(" : mso_webui_event:def_pwd_set");
 		}
 		else if ("cusadmin"==$thisUser) {
 			setStr("Device.Users.User.2.X_RDKCENTRAL-COM_PasswordReset", "true", true);
 			echo( "cusadmin");
+                        LogStr(" : local_webui_event:def_pwd_set");
 		}
 		else {
 			setStr("Device.Users.User.3.X_CISCO_COM_Password", "password", true);
 			echo( "admin");
+                        LogStr(" : local_webui_event:def_pwd_set");
 		}
 		break;
 	case "btn7" :
 		$ret["mta"] = true;
 		echo( htmlspecialchars(json_encode($ret), ENT_NOQUOTES, 'UTF-8'));
     	setStr("Device.X_RDKCENTRAL-COM_MTA.pktcMtaDevResetNow", "true",true);
+                LogStr(" : mso_webui_event:MTA_Reset");
 		exit(0);
 	default:
 		break;

@@ -19,6 +19,7 @@ limitations under the License.
 */
 ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
+<?% include('includes/jwt.jst') ?>
 <?%
 session_start();
 if (!isset($_SESSION["loginuser"])) {
@@ -218,6 +219,7 @@ if( !array_key_exists('delFlag', $deviceInfo) ) {
             setStr("Device.DHCPv4.Server.Pool.1.StaticAddress."+$instanceid+".X_CISCO_COM_Comment", $deviceInfo['Comments'], true);
 
             if(setStr("Device.DHCPv4.Server.Pool.1.StaticAddress."+$instanceid+".Yiaddr", $deviceInfo['reseverd_ipAddr'], true)){
+                LogStr(" : webui_event:Reserved_ip_added");
                 $result = "success";
             }
 

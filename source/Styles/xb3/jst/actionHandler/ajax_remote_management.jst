@@ -108,7 +108,7 @@ if($validation) {
 	if ($_POST['endIPv6']!="notset")	setStr("Device.UserInterface.X_CISCO_COM_RemoteAccess.EndIpV6",$_POST['endIPv6'],true);
 
 	if ($_POST['cus_mgmt']!="notset")	setStr("Device.X_CISCO_COM_DeviceControl.EnableCusadminRemoteMgmt",$_POST['cus_mgmt'],true);
-        if($_POST['cus_mgmt'] == "true") {
+        if($_POST['https'] == "true") {
             LogStr(" : webui_event:remotemanagement_enable");
         } else {
             LogStr(" : webui_event:remotemanagement_disable");

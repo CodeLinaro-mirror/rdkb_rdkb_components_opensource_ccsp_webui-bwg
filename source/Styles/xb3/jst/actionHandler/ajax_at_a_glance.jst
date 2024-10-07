@@ -19,6 +19,7 @@
 */
 ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
+<?% include('includes/jwt.jst'); ?>
 <?%
 session_start();
 if (!isset($_SESSION["loginuser"])) {
@@ -35,6 +36,11 @@ if (isset($_POST['Bridge'])){
 	$bridgeMode=$_POST['bridgeMode'];
 	if(isValInArray($bridgeMode, ['router', 'bridge-static', 'full-bridge-static']/*p2j-array*/)){
 		setStr("Device.X_CISCO_COM_DeviceControl.LanManagementEntry.1.LanMode",$bridgeMode,true);		
+                if($bridgeMode == "true") {
+                    LogStr(" : webui_event:Bridgemode_enabled");
+                } else {
+                    LogStr(" : webui_event:Routermode_enabled");
+                }
 		//20140523
 		//set LanManagementEntry_ApplySettings after change LanManagementEntry table
 		setStr("Device.X_CISCO_COM_DeviceControl.LanManagementEntry_ApplySettings", "true", true);

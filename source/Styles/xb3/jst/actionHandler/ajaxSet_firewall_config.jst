@@ -100,19 +100,23 @@ if($validation) {
 	if ( $firewall_config['true_static_ip'] == "Enabled" )
 	{
 		setStr("Device.X_CISCO_COM_Security.Firewall.TrueStaticIpEnable", "true", true);
+                LogStr(" : webui_event:Firewall_static_ip_disable");
 	}
 	else
 	{
 		setStr("Device.X_CISCO_COM_Security.Firewall.TrueStaticIpEnable", "false", true);
+                LogStr(" : webui_event:Firewall_static_ip_enable");
 	}
 
 	if ( $firewall_config['wan_ping'] == "Enabled" )
 	{
 		setStr("Device.X_CISCO_COM_Security.Firewall.WanPingEnable", "true", true);
+                LogStr(" : webui_event:Firewall_wan_ping_disable");
 	}
 	else
 	{
 		setStr("Device.X_CISCO_COM_Security.Firewall.WanPingEnable", "false", true);
+                LogStr(" : webui_event:Firewall_wan_ping_enable");
 	}
 
 }

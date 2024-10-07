@@ -20,6 +20,7 @@
 ?>
 <?% include('includes/utility.jst') ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
+<?% include('includes/jwt.jst') ?>
 <?%
 session_start();
 if (!isset($_SESSION["loginuser"])) {
@@ -47,11 +48,16 @@ function PORTTEST($sport,$eport,$arraySPort,$arrayEPort) {
 
 if (isset($_POST['set'])){
         if (isValInArray($_POST['UFWDStatus'], ["Enabled", "Disabled"]/*p2j-array*/)){
-        $UFWDStatus=(($_POST['UFWDStatus']=="Enabled")?"true":"false");
-        setStr("Device.NAT.X_Comcast_com_EnablePortMapping",$UFWDStatus,true);
-        while(getStr("Device.NAT.X_Comcast_com_EnablePortMapping")!=$UFWDStatus) sleep(2);
-        //$UFWDStatus=(getStr("Device.NAT.X_Comcast_com_EnablePortMapping")=="true"?"Enabled":"Disabled");
-        //echo json_encode($UFWDStatus);
+            $UFWDStatus=(($_POST['UFWDStatus']=="Enabled")?"true":"false");
+            if($UFWDStatus == "true"){
+                LogStr(" : webui_event:PortForwarding_enabled");
+            } else {
+                LogStr(" : webui_event:PortForwarding_disabled");
+            }
+            setStr("Device.NAT.X_Comcast_com_EnablePortMapping",$UFWDStatus,true);
+            while(getStr("Device.NAT.X_Comcast_com_EnablePortMapping")!=$UFWDStatus) sleep(2);
+            //$UFWDStatus=(getStr("Device.NAT.X_Comcast_com_EnablePortMapping")=="true"?"Enabled":"Disabled");
+            //echo json_encode($UFWDStatus);
         }
 }
 
@@ -102,8 +108,12 @@ if (isset($_POST['add'])){
                         }
                         $retStatus = DmExtSetStrsWithRootObj($rootObjName, true, $paramArray);
                         if (!$retStatus){
-                                if ($isToOneOneNat) $result = {'status':'success'}/*p2j-array*/;
-                                else $result="Success!";
+                                if ($isToOneOneNat) {
+                                    $result = {'status':'success'}/*p2j-array*/;
+                                } else {
+                                    $result="Success!";
+                                    LogStr(" : webui_event:PortForwarding_Service:added");
+                                }
                         }
                 }
                 else {
@@ -271,8 +281,12 @@ if (isset($_POST['edit'])){
                         }
                         $retStatus = DmExtSetStrsWithRootObj($rootObjName, true, $paramArray);
                         if (!$retStatus){
-                                if ($isToOneOneNat) $result = {'status':'success'}/*p2j-array*/;
-                                else $result="Success!";
+                                if ($isToOneOneNat) {
+                                    $result = {'status':'success'}/*p2j-array*/;
+                                } else {
+                                    $result="Success!";
+                                    LogStr( " : webui_event:PortForwarding_Service:edited");
+                                }
                         }
                         else {
                                 $result = 'Failed to edit';
@@ -299,6 +313,7 @@ if (isset($_POST['active'])){
 if (isset($_POST['del'])){
         $validation = true;
         if($validation) $validation = validId($_POST['del']);
+        LogStr(" : webui_event:PortForwarding_Service:deleted");
         if($validation)
                 delTblObj("Device.NAT.PortMapping."+$_POST['del']+".");
         if ($isToOneOneNat) {

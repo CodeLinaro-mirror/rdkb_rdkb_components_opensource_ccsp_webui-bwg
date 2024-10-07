@@ -19,6 +19,7 @@
 */
 ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
+<?% include('includes/jwt.jst'); ?>
 <?%
 session_start();
 if (!(isset($_SESSION["loginuser"]) || isset($_SESSION["password_change"]))) {
@@ -33,10 +34,13 @@ if (($_POST['FileName'] != "") && ($_POST['UserInputPassword'] != "")) {
 		$command = "save_restore_config save"+" "+escapeshellarg($Filename)+" "+escapeshellarg($Password);
                 $output = exec($command);
         }
-        if ($output == "")
+        if ($output == "") {
                 $result = "Failure!";
-        else
+                LogStr(" : webui_event:save_restore_config_failed");
+        } else {
                 $result = "Success!";
+                LogStr(" : webui_event:save_restore_config_success");
+        }
 }
 echo( htmlspecialchars(json_encode($result), ENT_NOQUOTES, 'UTF-8'));
 ?>

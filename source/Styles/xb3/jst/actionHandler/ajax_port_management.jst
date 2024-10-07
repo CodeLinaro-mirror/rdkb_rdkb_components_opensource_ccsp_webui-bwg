@@ -35,6 +35,7 @@
 ?>
 <?% include('includes/utility.jst') ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
+<?% include('includes/jwt.jst'); ?>
 <?%
 session_start();
 if (!isset($_SESSION["loginuser"])) {
@@ -167,6 +168,7 @@ try {
                                 [$rootObjName+$r_id+".Enable", "bool", $r_enable]
                         ];
                 $retStatus = DmExtSetStrsWithRootObj($rootObjName, true, $paramArray);
+                LogStr(" : webui_event:PortManagement:rule_edited");
                 if ($retStatus !== 0) {
                         throw "Failed to set data to backend data model. ErrCode $retStatus";
                 }
@@ -232,6 +234,7 @@ try {
                                 [$rootObjName+$addId+".Enable", "bool", $r_enable]
                         ];
                 $retStatus = DmExtSetStrsWithRootObj($rootObjName, true, $paramArray);
+                LogStr(" : webui_event:PortManagement:rule_added");
                 if ($retStatus !== 0) {
                         throw "Failed to set data to backend data model. ErrCode $retStatus";
                 }
@@ -239,6 +242,7 @@ try {
         else if ($opType === 'del') {
                 /* delete a rule */
                 $ret = delTblObj($rootObjName+$r_id+".");
+                LogStr(" : webui_event:PortManagement:rule_deleted");
                 if ($ret !== 0) {
                         throw "Failed to delete port management rule entry. ErrCode $ret";
                 }
@@ -257,6 +261,11 @@ try {
         }
         else if ($opType === 'disableAllPm') {
                 $ret = setStr($baseObjName+"Enable", ($r_isDisabling === 'true' ? 'false' : 'true'), true);
+                if($r_isDisabling === 'true') {
+                    LogStr(" : webui_event:PortManagement_disabled");
+                } else {
+                    LogStr(" : webui_event:PortManagement_enabled");
+                }
                 if ($ret !== true) {
                         throw 'Failed to '+($r_isDisabling === 'true' ? 'disable' : 'enable')+' port management.';
                 }

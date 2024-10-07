@@ -251,6 +251,11 @@ else if ("save_enable" == $arConfig['target'])
                 // MiniApplySSID(1);
                 // MiniApplySSID(2);
                 setStr("Device.WiFi.ApplyAccessPointSettings", "true", true);
+                if($arConfig['wps_enabled'] == "true") {
+                    LogStr(" : webui_event:WPS_PUSH_enabled");
+                } else {
+                    LogStr(" : webui_event:WPS_PUSH_disabled");
+                }
         }
         else if ("wps_method" == $arConfig['sub_target'] && $Radio_Enable) {
                 //$ssids = explode(",", getInstanceIds("Device.WiFi.SSID."));
@@ -265,6 +270,11 @@ else if ("save_enable" == $arConfig['target'])
                 // MiniApplySSID(1);
                 // MiniApplySSID(2);
                 setStr("Device.WiFi.ApplyAccessPointSettings", "true", true);
+                if ($arConfig['wps_method'] == "PushButton,PIN") {
+                    LogStr(" : webui_event:WPS_PIN_enabled");
+                } else {
+                    LogStr(" : webui_event:WPS_PIN_disabled");
+                }
         }
 
         echo( htmlspecialchars($jsConfig, ENT_NOQUOTES, 'UTF-8'));
@@ -488,6 +498,9 @@ else if ("save_filter" == $arConfig['target'])
                         }
 
                         setStr("Device.WiFi.AccessPoint."+$i+".X_CISCO_COM_MACFilter.Enable", $filter_enable, false);
+                        if($filter_enable == "false") {
+                            LogStr(" : webui_event:wifi_device_added");
+                        }
                         setStr("Device.WiFi.AccessPoint."+$i+".X_CISCO_COM_MACFilter.FilterAsBlackList", $filter_block, true);
 
                         //Saving ACL should not set ApplySetting

@@ -44,6 +44,7 @@
 ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
 <?% include('includes/utility.jst') ?>
+<?% include('includes/jwt.jst') ?>
 <?%
 session_start();
 if (!isset($_SESSION["loginuser"])  || $_SESSION['loginuser'] != 'mso') {
@@ -68,6 +69,7 @@ try {
         $exp = "/^(((128|192|224|240|248|252|254)\.0\.0\.0)|(255\.(0|128|192|224|240|248|252|254)\.0\.0)|(255\.255\.(0|128|192|224|240|248|252|254)\.0)|(255\.255\.255\.(0|128|192|224|240|248|252|254)))$/";
 	if ($opType === 'edit') {
 		/* editing a subnet */
+                LogStr(" : webui_event:WAN_STATIC_IP_edited");
 		if(isPrivate_Addr($publicIp)){
                         throw 'The IP address is within the private IP range.';
         	}
@@ -82,6 +84,7 @@ try {
 	}
 	else if ($opType === 'add'){
 		/* try to add an entry */
+                LogStr(" : webui_event:WAN_STATIC_IP_added");
 		if(isPrivate_Addr($publicIp)){
                         throw 'The IP address is within the private IP range.';
         	}
@@ -110,6 +113,7 @@ try {
 	}
 	else if ($opType === 'del') {
 		/* delete a subnet */
+                LogStr(" : webui_event:WAN_STATIC_IP_deleted");
 		$ret = delTblObj("Device.X_CISCO_COM_TrueStaticIP.AdditionalSubnet."+$id+".");
 		if ($ret !== 0) {
 			throw "Failed to delete subnet entry. ErrCode "+$ret;

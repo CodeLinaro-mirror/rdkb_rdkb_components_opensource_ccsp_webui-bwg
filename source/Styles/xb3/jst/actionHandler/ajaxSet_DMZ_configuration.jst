@@ -19,6 +19,7 @@
 */
 ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
+<?% include('includes/jwt.jst') ?>
 <?% 
 session_start();
 if (!isset($_SESSION["loginuser"])) {
@@ -50,10 +51,12 @@ if($validation){
 				[$rootObjName+"IPv6Host", "string", $hostv6],
 				[$rootObjName+"Enable", "bool", $isEnabledDMZ]
 			];
+                LogStr(" : webui_event:DMZ_enabled");
 		$retStatus = DmExtSetStrsWithRootObj($rootObjName, true, $paramArray);	
 	}
 	else if($isEnabledDMZ == "false") {
 		setStr($rootObjName+"Enable", $isEnabledDMZ,true);
+                LogStr(" : webui_event:DMZ_disabled");
 	}
 }
 ?>

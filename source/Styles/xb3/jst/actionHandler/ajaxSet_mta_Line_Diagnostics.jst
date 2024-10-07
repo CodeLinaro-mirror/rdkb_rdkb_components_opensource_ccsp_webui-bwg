@@ -19,6 +19,7 @@
 */
 ?>
 <?% include('includes/actionHandlerUtility.jst') ?>
+<?% include('includes/jwt.jst'); ?>
 <?%
 session_start();
 if (!isset($_SESSION["loginuser"]) || (!isset($_GET['restore_reboot']) && $_SESSION['loginuser'] != 'mso')) {
@@ -96,6 +97,7 @@ else if (isset($_GET['get_status8']))
 else if (isset($_GET['start_diagnostics1']))
 {
 	setStr("Device.X_CISCO_COM_MTA.LineTable.1.TriggerDiagnostics", "true", true);
+        LogStr( " : webui_event:MTA_line1_diag" );
 	sleep(15);
 	$line1hp 	= getStr("Device.X_CISCO_COM_MTA.LineTable.1.HazardousPotential");
 	$line1femf 	= getStr("Device.X_CISCO_COM_MTA.LineTable.1.ForeignEMF");
@@ -108,6 +110,7 @@ else if (isset($_GET['start_diagnostics1']))
 else if (isset($_GET['start_diagnostics2']))
 {
 	setStr("Device.X_CISCO_COM_MTA.LineTable.2.TriggerDiagnostics", "true", true);
+        LogStr( " : webui_event:MTA_line2_diag" );
 	sleep(15);
 	$line2hp 	= getStr("Device.X_CISCO_COM_MTA.LineTable.2.HazardousPotential");
 	$line2femf 	= getStr("Device.X_CISCO_COM_MTA.LineTable.2.ForeignEMF");
@@ -120,6 +123,7 @@ else if (isset($_GET['start_diagnostics2']))
 else if (isset($_GET['start_diagnostics3']))
 {
         setStr("Device.X_CISCO_COM_MTA.LineTable.3.TriggerDiagnostics", "true", true);
+        LogStr( " : webui_event:MTA_line3_diag" );
         sleep(15);
         $line3hp        = getStr("Device.X_CISCO_COM_MTA.LineTable.3.HazardousPotential");
         $line3femf      = getStr("Device.X_CISCO_COM_MTA.LineTable.3.ForeignEMF");
@@ -131,6 +135,7 @@ else if (isset($_GET['start_diagnostics3']))
 else if (isset($_GET['start_diagnostics4']))
 {
         setStr("Device.X_CISCO_COM_MTA.LineTable.4.TriggerDiagnostics", "true", true);
+        LogStr( " : webui_event:MTA_line4_diag" );
         sleep(15);
         $line4hp        = getStr("Device.X_CISCO_COM_MTA.LineTable.4.HazardousPotential");
         $line4femf      = getStr("Device.X_CISCO_COM_MTA.LineTable.4.ForeignEMF");
@@ -142,6 +147,7 @@ else if (isset($_GET['start_diagnostics4']))
 else if (isset($_GET['start_diagnostics5']))
 {
         setStr("Device.X_CISCO_COM_MTA.LineTable.5.TriggerDiagnostics", "true", true);
+        LogStr( " : webui_event:MTA_line5_diag" );
         sleep(15);
         $line5hp        = getStr("Device.X_CISCO_COM_MTA.LineTable.5.HazardousPotential");
         $line5femf      = getStr("Device.X_CISCO_COM_MTA.LineTable.5.ForeignEMF");
@@ -153,6 +159,7 @@ else if (isset($_GET['start_diagnostics5']))
 else if (isset($_GET['start_diagnostics6']))
 {
         setStr("Device.X_CISCO_COM_MTA.LineTable.6.TriggerDiagnostics", "true", true);
+        LogStr( " : webui_event:MTA_line6_diag" );
         sleep(15);
         $line6hp        = getStr("Device.X_CISCO_COM_MTA.LineTable.6.HazardousPotential");
         $line6femf      = getStr("Device.X_CISCO_COM_MTA.LineTable.6.ForeignEMF");
@@ -164,6 +171,7 @@ else if (isset($_GET['start_diagnostics6']))
 else if (isset($_GET['start_diagnostics7']))
 {
         setStr("Device.X_CISCO_COM_MTA.LineTable.7.TriggerDiagnostics", "true", true);
+        LogStr( " : webui_event:MTA_line7_diag" );
         sleep(15);
         $line7hp        = getStr("Device.X_CISCO_COM_MTA.LineTable.7.HazardousPotential");
         $line7femf      = getStr("Device.X_CISCO_COM_MTA.LineTable.7.ForeignEMF");
@@ -175,6 +183,7 @@ else if (isset($_GET['start_diagnostics7']))
 else if (isset($_GET['start_diagnostics8']))
 {
         setStr("Device.X_CISCO_COM_MTA.LineTable.8.TriggerDiagnostics", "true", true);
+        LogStr( " : webui_event:MTA_line8_diag" );
         sleep(15);
         $line8hp        = getStr("Device.X_CISCO_COM_MTA.LineTable.8.HazardousPotential");
         $line8femf      = getStr("Device.X_CISCO_COM_MTA.LineTable.8.ForeignEMF");
