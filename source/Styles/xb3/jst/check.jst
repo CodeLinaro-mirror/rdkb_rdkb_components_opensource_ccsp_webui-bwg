@@ -157,6 +157,11 @@ $clientIp = client_IP();
 
         if ($_POST["username"] == "mso")
 	{
+            if ($iface == "lan_ip" || $iface == "docsis_ip") {
+                LogStr(" : Unauthorized attempt to access the page as " + $_POST["username"] + " user" );
+                sendError('<script type="text/javascript"> alert($.i18n("Incorrect username to access this page!")); history.back(); </script>');
+                exit(0);
+            }
             LogStr( ": webui_event:mso_login" );
             if(typeof $_POST["password"] == "undefined")
             {
@@ -279,6 +284,11 @@ $clientIp = client_IP();
         }
         else if ($_POST["username"] == "cusadmin")
 		{
+                        if ($iface == "cm_ip") {
+                            LogStr(" : Unauthorized attempt to access the page as " + $_POST["username"] + " user" );
+                            sendError('<script type="text/javascript"> alert($.i18n("Incorrect username to access this page!")); history.back(); </script>');
+                            exit(0);
+                        }
                         LogStr( " : webui_event:lanwebui_login" );
                         if(typeof $_POST["password"] == "undefined")
                         {
