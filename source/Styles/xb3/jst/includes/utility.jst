@@ -38,6 +38,36 @@ function php_getstr($str)
 	return getStr($str);
 }
 
+function getFirstUpstreamIpInterface(){
+        $fistUSif = "";
+        $wanManagerVersion = getStr("Device.X_RDK_WanManager.Version");
+        if($wanManagerVersion < 1.5) {
+              $fistUSif = getStr("com.cisco.spvtg.ccsp.pam.Helper.FirstUpstreamIpInterface");
+        }
+        else{
+                        $ids = explode(",", getInstanceIds("Device.X_RDK_WanManager.Interface."));
+                        wanInterfaceLoop: for($key in $ids) { $j = $ids[$key];
+                        $status = getStr("Device.X_RDK_WanManager.Interface."+$j+".Status");
+                        if($status == "true" || $status == "Up" || $status == "Active"){
+                                $fistUSif = getStr("Device.X_RDK_WanManager.Interface."+$j+".VirtualInterface.1.IP.Interface");
+                                $fistUSif = $fistUSif+".";
+                                break wanInterfaceLoop;
+                        }
+                }
+        }
+        return $fistUSif;
+}
+
+function is_docsis_supported()
+{
+        $docsis_status = getenv("DOCSIS_SUPPORTED");
+        if($docsis_status === "false") {
+                return false;
+        } else {
+                return true;
+        }
+}
+
 //wrap for PSM mode
 function php_getinstanceids($str)
 {
@@ -847,6 +877,29 @@ function getBrandProductName(){
         $productName = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_Syndication.RDKB_UIBranding.CloudUI.productname");
         $ret = $brandName+' '+$productName;
         return $ret;
+}
+
+/**
+* Description:
+* return the current operational mode
+*/
+function current_operationalMode()
+{
+        if(getStr("Device.X_RDK_WanManager.Version") < 1.5){
+                  $selectedOperationalMode=getStr("Device.X_RDKCENTRAL-COM_EthernetWAN.SelectedOperationalMode");
+                  }
+        else{
+                  $docsisEnable =getStr("Device.X_RDK_WanManager.Interface.1.Selection.Enable");
+                  $ethernetEnable =getStr("Device.X_RDK_WanManager.Interface.2.Selection.Enable");
+                  if(($ethernetEnable=="true") && ($docsisEnable=="false")){
+                         $selectedOperationalMode="Ethernet";
+                  }else if(($ethernetEnable=="false") && ($docsisEnable=="true")){
+                         $selectedOperationalMode="DOCSIS";
+                  }else if(($ethernetEnable=="true") && ($docsisEnable=="true")){
+                         $selectedOperationalMode="Auto";
+            }
+        }
+         return $selectedOperationalMode;
 }
 ?>
 

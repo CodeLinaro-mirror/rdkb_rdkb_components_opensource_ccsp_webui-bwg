@@ -89,14 +89,14 @@ if (isset($_SESSION['lanMode']) && $_SESSION["lanMode"] != "router") {
 }
 
 if (isset($_SESSION['loginuser']) && $_SESSION['loginuser'] == 'cusadmin') {
-	$wan_static 		= false;
+//	$wan_static 		= false;
 	$routing		= false;
 	$isCusadmin 			= true;
 	$dynamic_dns            = false;
 	$password_change        = true;
 }
 else if (isset($_SESSION['loginuser']) && $_SESSION['loginuser'] == 'admin') {
-	$wan_static 		= false;
+//	$wan_static 		= false;
 	$eMTA 			= false;	
 	$routing 		= false;
 	$init_setup		= false;

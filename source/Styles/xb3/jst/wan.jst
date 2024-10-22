@@ -30,6 +30,37 @@
 <?% include('includes/utility.jst'); ?>
 
 <?%
+$autoWanEnable= getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_AutowanFeatureSupport");
+        $wanPort= getStr("Device.Ethernet.X_RDKCENTRAL-COM_WAN.Port");
+        $portNo= parseInt($wanPort)+1;
+        if(!($autoWanEnable=="true")){
+            die();
+        }
+$mapT ="";
+        $mapT = getStr("Device.DHCPv6.Client.1.X_RDKCENTRAL-COM_RcvOption.MapTransportMode");
+        //$mapT = "MAPT";
+        $jsMapEnable="false";
+        if($mapT=="MAPT"){
+                $jsMapEnable = "true";
+        }
+        $fistUSif = getFirstUpstreamIpInterface();
+        if($jsMapEnable == "true")
+                $WANIPv4 = getStr("Device.DHCPv6.Client.1.X_RDKCENTRAL-COM_RcvOption.MapIpv4Address");
+        else
+                $WANIPv4 = getStr($fistUSif+"IPv4Address.1.IPAddress");
+        $WANIPv6= getStr("Device.DeviceInfo.X_COMCAST-COM_WAN_IPv6");
+        $wan_enable="";
+        $wnStatus="";
+        if($autoWanEnable!="true"){
+                $wan_enable= getStr("Device.Ethernet.X_RDKCENTRAL-COM_WAN.Enabled");
+        $wan_status= getStr("Device.Ethernet.Interface."+$portNo+".Status");
+                $wnStatus= ($wan_enable=="true" && $wan_status=="Down") ? "true" : "false";
+        }
+        $autowan_status= getStr("Device.Ethernet.Interface."+$portNo+".Status");
+        $selectedOperationalMode = current_operationalMode();
+        $bridge_mode = getStr("Device.X_CISCO_COM_DeviceControl.LanManagementEntry.1.LanMode");
+        $currentOpMode = getStr("Device.X_RDKCENTRAL-COM_EthernetWAN.CurrentOperationalMode");
+        $autownStatus = (strtolower($currentOpMode)=="ethernet" && $autowan_status=="Down") ? "true" : "false";
 
 /* To prepare the data used for view */
 
@@ -83,6 +114,110 @@ $addiSubnetTable = fetchAdditionalSubnetTable();
 ?>
 
 <script type="text/javascript">
+$(document).ready(function() {
+    comcast.page.init("Gateway > Connection > WAN", "nav-wan");
+        $("label").addClass("label_wan");
+        $("#wan_switch").radioswitch({
+                id: "wan-switch",
+                radio_name: "wan_network",
+                id_on: "ethernet",
+                id_off: "docsis",
+                label_on:"Ethernet",
+                label_off:"Docsis",
+                title_on: "Ethernet Mode",
+                title_off: "Docsis Mode",
+                state: <?% echo( ($wan_enable === "true" ? "true" : "false")); ?> ? "on" : "off"
+         });
+         <?%
+                if ($bridge_mode == "bridge-static" ) {
+                        echo( '$("#wan_switch").children(".rs_radiolist").addClass("enabled_state");');
+                        echo( '$("#wan_switch").data("radioswitchstates", "true");');
+                        echo( '$("#autowan").prop("enabled", true);');
+                        echo( '$("#save").prop("enabled", true);');
+                }
+        ?>
+        $("#wan_switch").change(function()
+        {
+                var wan_network= $("#wan_switch").radioswitch("getState").on ? "true" : "false";
+                var jsConfig='{"wan_network": "' + wan_network + '"} ';
+                if ($(this).radioswitch("getState").on)
+                {
+                        jConfirm(("Please note that changing the configuration to Ethernet WAN requires connection of an Ethernet cable to a service provider gateway."),("WARNING:")
+                                        ,function(ret) {
+                                        if(ret) {
+                                                changeMode(jsConfig);
+                                        } //end of if ret
+                                        else {
+                                                $("#wan_switch").radioswitch("doSwitch", "on");
+                                        }
+                                });//end of jConfirm
+           }
+                    else{
+                       changeMode(jsConfig);
+                 }
+       });
+});
+function changeAutoWanMode(){
+	var optionNAame = $('#autowan').find(":selected").text();
+	var selectedOptionName = "<?% echo( strtolower($selectedOperationalMode) );?>";
+    	
+	if(optionNAame=="Ethernet"){
+		jConfirm(("Please note that changing the configuration to Ethernet WAN requires connection of an Ethernet cable to a service provider gateway."),("WARNING:")
+				,function(ret) {
+					if(ret) {
+						
+						saveConfig(optionNAame);
+						
+					} //end of if ret
+					else {
+						
+						$("#autowan").val(selectedOptionName);
+						
+					}
+				});//end of jConfirm
+	}else{
+		saveConfig(optionNAame);
+	}
+}
+function saveConfig(jsConfigVal){
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
+	var jsConfig='{"wan_network": "' + jsConfigVal + '"} ';
+	 jProgress(("Waiting for backend to be fully executed, please be patient..."), 100);
+						$.ajax({
+							type: "POST",
+							url: "actionHandler/ajaxSet_WAN_mode.jst",
+							data: { configInfo: jsConfig,csrfp_token: token },
+							success: function() {   
+								setTimeout(function(){
+									jHide();
+									window.location.reload(true);
+								}, 60000);
+							},
+							error: function(){
+								jHide();
+								jAlert("Failure, please try again.");
+							}
+						});	
+}
+function changeMode(jsConfig){
+	var token = "<?% echo(  $_SESSION['Csrf_token'] );?>";
+	jProgress(("Waiting for backend to be fully executed, please be patient..."), 100);
+	$.ajax({
+		type: "POST",
+		url: "actionHandler/ajaxSet_WAN_mode.jst",
+		data: { configInfo: jsConfig,csrfp_token: token },
+		success: function() {   
+			setTimeout(function(){
+				jHide();
+				window.location.reload(true);
+			}, 60000);
+		},
+		error: function(){
+			jHide();
+			jAlert("Failure, please try again.");
+		}
+	});
+}
 var o_wanCurNatIp = "<?% echo( $wanCurNatIP); ?>";
 var o_wanDhcpIp = "<?% echo( $wanDhcpIpAddr); ?>";
 var o_wanDhcpMask = "<?% echo( $wanDhcpSubnetMask); ?>";
@@ -510,7 +645,9 @@ $(document).ready(function() {
 
 <div id="content">
 	<h1>Gateway > Connection > WAN</h1>
-
+	<?%
+        if ("mso" == $_SESSION["loginuser"]) {
+        ?>
     <div id="educational-tip">
         <p class="tip"> Add a rule for adding WAN IP.</p>
         <p class="hidden">WAN IP Method: A Public IP for WAN interface is automatically assigned using DHCP Protocol or Statically assigned by Comcast.</p>
@@ -636,7 +773,136 @@ else {
 		</div> 
 	  	</form>
 		</div> <!-- end .module -->
-
+		<?%
+                }
+                ?>
+                
+          <form id="pageForm3">
+	<fieldset>
+    <legend class="acs-hide" id="wannet">WAN Network</legend>
+<div class="module forms enable">
+        <h2>WAN Network</h2>
+  			        <?%
+        	if (("cusadmin" == $_SESSION["loginuser"]) || ("mso" == $_SESSION["loginuser"])){
+        		if($autoWanEnable=="true"){
+        ?>
+        		<div class="select-row">
+				<label id="wannet">WAN Network:</label>
+				<span id=""><select name="autowan" id="autowan">
+				<?%
+				if(strtolower($selectedOperationalMode)=="ethernet"){
+					echo( "<option value='auto' >Auto</option>\
+					<option value='docsis'>DOCSIS</option>\
+					<option value='ethernet' selected>Ethernet</option>");
+				}else if(strtolower($selectedOperationalMode)=="docsis"){
+					echo( "<option value='auto' >Auto</option>\
+					<option value='docsis' selected>DOCSIS</option>\
+					<option value='ethernet'>Ethernet</option>");
+				}else{
+					echo( "<option value='auto' selected>Auto</option>\
+					<option value='docsis' >DOCSIS</option>\
+					<option value='ethernet' >Ethernet</option>");
+				}
+				?>
+			
+			</select></span>				
+			</div>
+        <?%
+        		}else{
+        ?>
+			<div class="select-row">
+				<label id="wannet">WAN Network:</label>
+				<span id="wan_switch"></span>			
+			</div>
+		<?%
+			} 
+					if($wnStatus=="true" || $autownStatus=="true"){
+						
+				?>
+					<div class="select-row" id="noEth"><p class="error"><span id="wanmess1">No Ethernet WAN Connection is detected on Port </span><?% echo($portNo + ".");?></p></div>
+				<?%
+				}
+		}
+		else{
+		?>
+		<div class="form-row">
+		<span class="readonlyLabel customLabel" id="wannet">WAN Network:</span>
+		<?%
+		if($autoWanEnable=="true"){
+			?>
+			<?% 
+			if(strtolower($selectedOperationalMode)=="ethernet"){
+				echo('<span class="value" id="actethwan">Active Ethernet WAN');
+			}else if(strtolower($selectedOperationalMode)=="docsis"){
+				echo('<span class="value" id="actdocwan">Active Docsis WAN');
+			}else{
+				echo('<span class="value" id="actautwan">Active Auto WAN');
+			}
+			?></span>
+		<?%
+		}else{
+		?>
+			<span class="value"><?% 
+			if($wan_enable=="true"){
+				echo('<span class="value" id="actethwan">Active Ethernet WAN');
+			}else{
+				echo('<span class="value" id="actdocwan">Active Docsis WAN');
+			}
+			?></span>
+		<?%
+		}
+		?>
+		</div>
+		<?%
+		}
+		?>
+		 <?%
+		if($autoWanEnable=="true"){
+			?>
+        <div class="form-row odd">
+		<span class="readonlyLabel customLabel">Current Operational Mode:</span>
+		<span class="value"><?% echo( $currentOpMode);?></span>
+	</div>
+		<div class="form-row ">
+		<?%
+		}else{
+			echo( '<div class="form-row odd">');
+		}
+		?>
+		
+		<span class="readonlyLabel customLabel" id="wanip4">WAN IP Address (IPv4):</span>
+		<span class="value"><?% echo( $WANIPv4);?></span>
+	</div>	
+	 <?%
+		if($autoWanEnable=="true"){
+			echo( '<div class="form-row odd">');
+		}else{
+			echo( '<div class="form-row ">');
+		}
+			?>
+		<span class="readonlyLabel customLabel"  id="wanip6">WAN IP Address (IPv6):</span> <span class="value">
+		<?%
+			echo( $WANIPv6);
+		?>
+		</span>
+	</div>	
+		<?%
+		if ((("cusadmin" == $_SESSION["loginuser"]) || ("mso" == $_SESSION["loginuser"])) && ($autoWanEnable=="true")){ 
+		?>
+		<div class="form-row ">
+		<div class="form-btn">
+		<label for="save" class="acs-hide"></label>
+			<input type="button" id="save" value="Save" class="btn" onclick="changeAutoWanMode();"/>
+		</div>
+	</div>
+	<?%
+	}
+	?>	
+ 			
+			
+	</div> <!-- end .module -->
+</fieldset>
+</form>
 
 	</div><!-- end #content -->
 

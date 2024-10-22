@@ -642,6 +642,13 @@ div.sprite_cont, span.sprite_cont {
 	margin: 4px 5px 0 0;
 }
 
+.forms .customLabel {
+	white-space: nowrap; 
+	display: inline-block;
+	margin-right: 110px;
+	margin-left:1px;
+}
+
 .block label,.block .setLabel,.block .readonlyLabel {
 	width: 125px;
 }

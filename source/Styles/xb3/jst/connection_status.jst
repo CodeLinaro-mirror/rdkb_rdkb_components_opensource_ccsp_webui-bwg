@@ -38,6 +38,7 @@
     $ipv6_local_addr = "";
     $ipv6_global_addr = "";
     $ipv6_DNS = "";
+    $wan_ipv6_addr = "";
 	$DNSv6Index = "";
 
     /*local ipv6 address */
@@ -62,6 +63,7 @@
     }
 
     $ipv6_DNS = php_getstr("Device.DNS.Client.Server."+$DNSv6Index+".DNSServer");
+    $wan_ipv6_addr = php_getstr("Device.DeviceInfo.X_COMCAST-COM_WAN_IPv6");
 
     // $ipv6_local_addr = "fe80::250:f1ff:fe80:0";
     // $ipv6_global_addr = "2018:cafe:aaaa::fccc";
@@ -132,6 +134,17 @@
         "LeaseTimeRemaining"    : "Device.DHCPv4.Client.1.LeaseTimeRemaining" 
       }*//*p2j-array*/;
     //$dhcpv4_value = php_KeyExtGet("Device.DHCPv4.", $dhcpv4_param);
+//-----------------------WAN IPv6 Address - Start
+    $WANIPv6 = "";
+    $fistUSif = getFirstUpstreamIpInterface();
+        $ids = explode(",", getInstanceIds($fistUSif+"IPv6Address."));
+        for(var $keytmp in $ids) { $i=$ids[$keytmp];/*p2j-foreach*/
+            $val = getStr($fistUSif+"IPv6Address."+$i+".IPAddress");
+                if (!strstr($val, "fe80::")){
+                $WANIPv6 = $val;
+            }
+        }
+//-----------------------WAN IPv6 Address - Endn
 
 ?>
 
@@ -178,6 +191,7 @@ $(document).ready(function() {
   var local_v6 = "<?% echo( $ipv6_local_addr); ?>";
   var global_v6 = "<?% echo( $ipv6_global_addr); ?>";
   var ipv6_DNS = "<?% echo( $ipv6_DNS); ?>";
+  var wan_ipv6 = "<?% echo( $wan_ipv6_addr); ?>";
   // console.log(local_v6.length);
   // console.log(global_v6.length);
   // console.log(ipv6_DNS.length);
@@ -197,7 +211,9 @@ $(document).ready(function() {
 });
 
 </script>
-
+<?%
+$wan_enable= getStr("Device.Ethernet.X_RDKCENTRAL-COM_WAN.Enabled");
+?>
 <div id="content" class="connection_content">
 	<h1>Gateway > Connection > Status</h1>
 	<div id="educational-tip">
@@ -327,6 +343,73 @@ $(document).ready(function() {
                   </span>
               </div>
     </div><!-- end .module local ip network-->
+     <?%
+$selectedOperationalMode = current_operationalMode();
+$currentOperationalMode = getStr("Device.X_RDKCENTRAL-COM_EthernetWAN.CurrentOperationalMode");
+if ("cusadmin" != $_SESSION["loginuser"]) {
+        $view="View";
+}else{
+        $view="Edit";
+}
+if(($autoWanEnable=="true")) {
+?>
+    <div class="module forms block noMarginBtm"><!--- WAN Network -->
+      <h2 id="wannet">WAN Network</h2>
+      <?% if(is_docsis_supported()) { ?>
+      <p class="button"><a tabindex='0' href="wan.jst" class="btn wanBtn"><?% echo($view);?></a></p>
+<?% } ?>
+      <div class="form-row odd">
+                    <span class="readonlyLabel" id="wannetstat">WAN Network Status:</span>
+                         <?%
+                         if($autoWanEnable=="true"){
+                            if(strtolower($currentOperationalMode)=="ethernet" && !is_docsis_supported()){
+                                 echo('<span class="value" id="alwaysethwan">Always Ethernet WAN');
+                            }else if(strtolower($selectedOperationalMode)=="ethernet"){
+                                 echo('<span class="value" id="actethwan">Active Ethernet WAN');
+                            }else if(strtolower($selectedOperationalMode)=="docsis"){
+                                 echo('<span class="value" id="actdocwan">Active Docsis WAN');
+                            }else{
+                                 echo('<span class="value" id="actautwan">Active Auto WAN');
+                            }
+                          }else{
+                            $wan_enable= getStr("Device.Ethernet.X_RDKCENTRAL-COM_WAN.Enabled");
+                            if($wan_enable=="true"){
+                                 echo('<span class="value" id="actdocwan">Active Docsis WAN');
+                            }else{
+                                 echo('<span class="value" id="actautwan">Active Auto WAN');
+                            }
+                          }      
+                         ?>
+                    </span>
+                </div>
+                <div class="form-row ">
+                    <span class="readonlyLabel" id="wanip4">WAN IP Address (IPv4):</span> <span class="value">
+                         <?%
+                        $mapT ="";
+                        $mapT = getStr("Device.DHCPv6.Client.1.X_RDKCENTRAL-COM_RcvOption.MapTransportMode");
+                        //$mapT = "MAPT";
+                        $jsMapEnable="false";
+                        if($mapT=="MAPT") {
+                                  $jsMapEnable = "true";
+                        }
+                        if($jsMapEnable == "true")
+                                $WANIPv4 = getStr("Device.DHCPv6.Client.1.X_RDKCENTRAL-COM_RcvOption.MapIpv4Address");
+                        else
+                                $WANIPv4 = getStr($fistUSif+"IPv4Address.1.IPAddress");
+                          echo( $WANIPv4);
+                         ?>
+                    </span>
+                </div>
+                <div class="form-row odd">
+                    <span class="readonlyLabel"  id="wanip6">WAN IP Address (IPv6):</span> <span id="global-v6-addr" class="ipv6-style">
+                        <?% echo( $wan_ipv6_addr); ?>
+                    </span>
+                </div>
+    </div><!-- End of Module -->
+<?%
+}
+?>
+
 
     <div class="module forms block noMarginBtm" >
         <h2>Comcast Network</h2>
