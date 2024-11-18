@@ -647,7 +647,9 @@ wpa2psk ==> 8 to 63 Ascii characters
     	},
 		
 		submitHandler:function(form){
-			click_save();
+                        setTimeout(function () {
+                                click_save();
+                        }, 1500); 
 		}
     });
 });
@@ -830,7 +832,11 @@ function click_save()
 				network_name_2=network_name_2.replace(/&gt;/g,">");
 				network_name_2=network_name_2.replace(/&amp;/g,"&");
 				$("#network_name").val(network_name_2);
-			} else location.href = 'wireless_network_configuration.jst';
+			} else {                                                          
+                                setTimeout(() => {         
+                                        location.href = 'wireless_network_configuration.jst';                                                                                                         
+                                }, 1500); 
+                                } 
 		},
 		error: function(){            
 			jHide();
